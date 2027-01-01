@@ -16,7 +16,7 @@ function run(cmd, args) {
 let errors = 0
 try {
   writeFileSync(join(tmp,'moon.mod'),'name = "test/generated"\n')
-  writeFileSync(join(tmp,'moon.pkg'),'options("is-main": true)\n')
+  writeFileSync(join(tmp,'moon.pkg'),'pkgtype(kind: "executable")\n')
   for (const file of files) {
     const result = {file, status:'unsupported'}
     out.push(result)
@@ -26,7 +26,7 @@ try {
     if (generated.startsWith('ERROR ')) {
       result.reason = generated.slice(6)
       console.log(file, result.reason)
-      if (file in expected || ['guide/hello.lyr','guide/functions.lyr','guide/guards.lyr','guide/packets.lyr','guide/wrappers.lyr'].includes(file)) errors++
+      if (file in expected || ['guide/hello.lyr','guide/functions.lyr','guide/guards.lyr','guide/packets.lyr','guide/streams.lyr','guide/wrappers.lyr'].includes(file)) errors++
       continue
     }
     result.status = 'translated'
@@ -43,7 +43,7 @@ try {
       console.log(file, result.status)
     } catch(error) {
       errors++
-      console.error(file, error.message.slice(0,1500), '\n', generated.slice(0,1400))
+      console.error(file, error.message.slice(-1800), '\n', generated.slice(0,1400))
     }
   }
 } finally { rmSync(tmp,{recursive:true,force:true}) }

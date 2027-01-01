@@ -38,7 +38,7 @@ fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
       other => other
     }
     let rhs = p.expr(prec + 1)
-    let right = if op == "<<" || op == ">>" { "(" + rhs + ").to_int()" } else { rhs }
+    let right = if op == "<<" || op == ">>" { "(" + rhs + ").reinterpret_as_int()" } else { rhs }
     lhs = "(" + lhs + " " + op + " " + right + ")"
   }
   lhs
@@ -60,12 +60,18 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
     ("v_u8", 1) => "(" + a + " & 255U)"
     ("v_div", 2) => "(" + a + " / " + args[1] + ")"
     ("v_mod", 2) => "(" + a + " % " + args[1] + ")"
-    ("slice.get", 2) => args[1] + ".get((" + a + ").to_int())"
-    ("slice.len", 1) => a + ".length().to_uint()"
-    ("slice.count", 2) => args[1] + ".filter(" + a + ").length().to_uint()"
+    ("slice.get", 2) => args[1] + ".get((" + a + ").reinterpret_as_int())"
+    ("slice.len", 1) => a + ".length().reinterpret_as_uint()"
+    ("slice.count", 2) => args[1] + ".filter(" + a + ").length().reinterpret_as_uint()"
     ("str.bytes", 1) => {
       p.helpers["bytes"] = true
       "lm_bytes" + call
+    }
+    ("str.slice", 3) => {
+      p.helpers["slice"] = true
+      p.helpers["bytes"] = true
+      p.helpers["decode"] = true
+      "lm_slice" + call
     }
     ("str.from_utf8", 1) => {
       p.helpers["decode"] = true
@@ -86,6 +92,21 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
   let mut x = match p.take() {
     "(" => {
       if p.eat(")") { return "()" }
+      if p.peek().text == ".." || (p.pos + 1 < p.tokens.length() && p.tokens[p.pos + 1].text == ":=") {
+        let fields = []
+        while true {
+          if p.eat("..") {
+            fields.push(".." + p.atom())
+          } else {
+            let key = p.ident()
+            p.need(":=")
+            fields.push("f_" + key + ": " + p.expr(0))
+          }
+          if p.eat(")") { break }
+          p.need(",")
+        }
+        return "{ " + fields.join(", ") + " }"
+      }
       let parts = []
       let mut tuple = false
       while true {
@@ -122,7 +143,15 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     s if s[0] == 34 => p.literal(s)
     s if digit(s[0].to_int()) => s + "U"
     s if letter(s[0].to_int()) => {
-      if p.eat(".") { s + "." + p.ident() } else if p.constructors.contains(s) {
+      if p.eat(".") {
+        let field = p.ident()
+        match s {
+          "slice" | "str" | "string" | "hex" | "vec" | "text" | "builder" | "utf8" => s + "." + field
+          _ => "v_" + s + ".f_" + field
+        }
+      } else if p.records.contains(s) && p.peek().text == "(" {
+        "Ty_" + s + "::" + p.atom()
+      } else if p.constructors.contains(s) {
         "V_" + s
       } else { "v_" + s }
     }
@@ -131,9 +160,9 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
   while p.peek().text == "[" && p.peek().line == p.tokens[p.pos - 1].line &&
         p.peek().col == p.tokens[p.pos - 1].col + p.tokens[p.pos - 1].text.length() {
     p.need("[")
-    let lo = "(" + p.expr(0) + ").to_int()"
+    let lo = "(" + p.expr(0) + ").reinterpret_as_int()"
     if p.eat("..") {
-      let hi = "(" + p.expr(0) + ").to_int()"
+      let hi = "(" + p.expr(0) + ").reinterpret_as_int()"
       x = x + "[" + lo + ":" + hi + "].to_array()"
     } else { x = x + "[" + lo + "]" }
     p.need("]")

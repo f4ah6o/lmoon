@@ -1,7 +1,7 @@
 ///| Returns a diagnostic without partial output on syntax errors.
 pub fn translate(source : String) -> Result[String, String] {
   try {
-    let p : Parser = { tokens: lex(source), pos: 0, constructors: {}, helpers: {} }
+    let p : Parser = { tokens: lex(source), pos: 0, records: {}, constructors: {}, helpers: {} }
     let decls = []
     while p.peek().text != "<eof>" {
       let code = p.decl()
@@ -39,7 +39,7 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|  #| s => Buffer.from(s, "utf8").toString("latin1")
       #|
       #|fn lm_bytes(s : String) -> Array[UInt] {
-      #|  lm_encoded(s).to_array().map(c => c.to_int().to_uint())
+      #|  lm_encoded(s).to_array().map(c => c.to_int().reinterpret_as_uint())
       #|}
       #|
       #|
@@ -49,7 +49,7 @@ fn runtime(helpers : Map[String, Bool]) -> String {
     buf.write_string((
       #|fn lm_binary(xs : Array[UInt]) -> String {
       #|  let b = StringBuilder()
-      #|  for x in xs { b.write_char(x.to_int().unsafe_to_char()) }
+      #|  for x in xs { b.write_char(x.reinterpret_as_int().unsafe_to_char()) }
       #|  b.to_string()
       #|}
       #|
@@ -67,6 +67,17 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|fn lm_decode(xs : Array[UInt]) -> Result[String, Unit] {
       #|  let s = lm_binary(xs)
       #|  if lm_valid(s) { Ok(lm_utf8(s)) } else { Err(()) }
+      #|}
+      #|
+      #|
+    ))
+  }
+  if helpers.contains("slice") {
+    buf.write_string((
+      #|fn lm_slice(a : UInt, b : UInt, text : String) -> Result[String, Unit] {
+      #|  let xs = lm_bytes(text)
+      #|  if a > b || b > xs.length().reinterpret_as_uint() { return Err(()) }
+      #|  lm_decode(xs[a.reinterpret_as_int():b.reinterpret_as_int()].to_array())
       #|}
       #|
       #|

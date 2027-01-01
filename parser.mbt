@@ -2,6 +2,7 @@
 priv struct Parser {
   tokens : Array[Token]
   mut pos : Int
+  records : Map[String, Bool]
   constructors : Map[String, Bool]
   helpers : Map[String, Bool]
 }
@@ -78,6 +79,17 @@ fn Parser::adt(p : Parser, name : String) -> String raise Syntax {
     variants.push("V_" + name + "(" + p.ty() + ")")
   } else {
     p.need("(")
+    if p.peek().text != "|" {
+      let fields = []
+      while !p.eat(")") {
+        let field = p.ident()
+        p.need(":")
+        fields.push("f_" + field + " : " + p.ty())
+        if !p.eat(",") { p.need(")"); break }
+      }
+      p.records[name] = true
+      return "struct Ty_" + name + " {\n  " + fields.join("\n  ") + "\n}"
+    }
     while p.eat("|") {
       let v = p.ident()
       let has_arg = p.peek().text != "|" && p.peek().text != ")"
@@ -127,7 +139,7 @@ fn Parser::clauses(p : Parser, arity : Int) -> String raise Syntax {
     let cond = if p.eat("when") { " if " + p.expr(0) } else { "" }
     p.need("->")
     let body = p.steps(col)
-    cases.push(pat + cond + " => { " + body + " }")
+    cases.push(pat + cond + " => " + body)
   }
   "{\n  " + cases.join("\n  ") + "\n}"
 }
@@ -150,7 +162,7 @@ fn Parser::steps(p : Parser, col : Int) -> String raise Syntax {
     if next.col <= col || next.line == p.tokens[p.pos - 1].line ||
        next.text == "|" || next.text == ")" || next.text == "<eof>" { break }
   }
-  lines.join(";\n  ")
+  if lines.length() == 1 { lines[0] } else { "{ " + lines.join(";\n  ") + " }" }
 }
 
 ///|
@@ -192,9 +204,14 @@ fn Parser::decl(p : Parser) -> String raise Syntax {
     p.need(")")
     p.need("->")
     let body = p.steps(1)
-    return "fn main {\n  ignore({ " + body + " })\n}"
+    return "fn main {\n  ignore(" + body + ")\n}"
   }
-  if types.length() == 0 { return p.adt(name) }
+  if types.length() == 0 {
+    if p.peek().text[0] == 34 {
+      return "let v_" + name + " : String = " + p.expr(0)
+    }
+    return p.adt(name)
+  }
   if types.length() == 1 {
     return "let v_" + name + " : " + types[0] + " = " + p.expr(0)
   }

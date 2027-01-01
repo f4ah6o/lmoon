@@ -14,5 +14,8 @@
   "next/arrays.lyr": "28\n",
   "next/frames.lyr": "the frame has 300 bytes\nthe packet is too short\n",
   "next/steps.lyr": "a purse of 460\nmany\n",
-  "next/tables.lyr": ""
+  "next/tables.lyr": "",
+  "next/owners.lyr": "Lyra\nLyra\n",
+  "next/sounds.lyr": "so\na rest of 2\nmi for 4 beats\n",
+  "next/tune.lyr": "(rest 1, mi 1, so 2 | do 4)\n4 beats\nIt opens with mi.\n"
 }

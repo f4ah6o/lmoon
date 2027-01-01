@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lmoon · Lyren → MoonBit</title>
+<style>
+:root{--ink:#192949;--fade:#52617a;--blue:#3455c9;--green:#087867;--line:#d9e0ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:var(--ink);font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1080px;padding:0 28px;margin:auto}
+header{background:#172749;color:white}
+nav,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-block:15px}
+nav strong{font-size:21px;letter-spacing:-.5px}
+nav strong:before{content:"";display:inline-block;width:19px;height:19px;border-radius:50%;box-shadow:inset 7px -3px #a1ceff;margin-right:9px;vertical-align:-2px}
+a{color:var(--blue);text-underline-offset:3px}nav a{color:#e6efff;text-decoration:none;font-size:14px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-1.8px}
+h2{font-size:21px;letter-spacing:-.5px}
+.intro{padding:30px 0 20px}
+p,small{color:var(--fade);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+section,article{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 25px;min-width:0}
+section{margin-top:18px}
+article small{font-weight:650}
+.metric{font-size:clamp(28px,4vw,39px);font-weight:740;letter-spacing:-1.3px;line-height:1.45}
+progress{border:0;width:100%;height:9px;appearance:none;background:#e5ebf6;border-radius:10px;overflow:hidden;vertical-align:middle}
+progress::-webkit-progress-bar{background:#e5ebf6}progress::-webkit-progress-value{background:var(--color,var(--blue));border-radius:10px}
+progress::-moz-progress-bar{background:var(--color,var(--blue))}
+table{border-collapse:collapse;width:100%;margin:14px 0;text-align:right;white-space:nowrap;font-size:14px}
+td,th{padding:10px 8px;border-bottom:1px solid #e8edf6}
+th{color:var(--fade);font-weight:550;background:#f6f8fd;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}.bar{width:28%}.bar progress{height:13px}
+button,input{font:inherit;color:var(--ink);border:1px solid #c6d2e6;background:white;padding:6px 12px;border-radius:7px;font-size:13px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+#cases td,#cases th{text-align:left;font-size:13px}
+#cases td:last-child{white-space:normal;overflow-wrap:anywhere}
+.good{color:var(--green)}.bad{color:#975314}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:14px 0}
+footer{padding:25px 0 45px;color:var(--fade);font-size:13px}
+@media(max-width:700px){
+main,nav{padding-inline:14px}.cards,.grid{grid-template-columns:1fr;gap:10px}
+section,article{padding:15px}.intro{padding:17px 0 12px}.metric{font-size:26px}article .metric{float:right;margin-top:-4px}
+article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
+#cases tr{display:grid;grid-template-columns:1fr auto}#cases thead{display:none}
+#cases td{border:0;padding-bottom:0}#cases td:last-child{grid-column:1/-1;padding:0 4px 8px;border-bottom:1px solid var(--line)}
+.links{gap:9px}nav a{font-size:12px}
+}
+</style>
+<header><nav><strong>lmoon</strong><div class="links"><a href="#bench">速度</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
+<main>
+<div class="intro">
+<h1>Lyren → MoonBit</h1>
+<div class="row"><p id="meta"></p><a href="report.json">計測データ JSON ↓</a></div>
+</div>
+<div class="cards">
+<article><small>10 万行の変換時間</small><div class="metric" id="time"></div><p id="rate"></p></article>
+<article style="--color:var(--green)"><small>実行結果が一致した例</small><div class="metric" id="pass"></div><progress id="matchbar"></progress><p id="oracles"></p></article>
+<article><small>変換器のコードカバレッジ</small><div class="metric" id="cov"></div><progress id="covbar"></progress><p id="count"></p></article>
+</div>
+<section id="bench"><div class="row"><h2>変換ベンチマーク</h2><small>MoonBit / JS · インメモリ</small></div>
+<div class="scroll"><table><thead><tr><th>入力</th><th>行数</th><th>中央値 ms</th><th>P90 ms</th><th>行 / 秒</th><th class="bar">処理速度</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>実例は出力が一致した全ファイルを順に変換。合成入力は 2 行の算術関数を連ねた単一ファイルです。事前に出力サイズを確認し、3 回のウォームアップ後に 15 サンプルを採取。短い処理は繰り返して 1 回あたりに換算しています。ファイルの読み書き、起動、生成物のビルド・実行は計測対象外です。</p>
+<p id="machine"></p>
+</section>
+<section id="coverage"><h2>コードカバレッジ</h2>
+<div class="grid" id="modules"></div>
+<p><code>moon test --enable-coverage</code> の実行箇所数を計測。個別表示は未実行箇所のあるファイルです。上流サンプルの対応率は下表で確認できます。</p>
+</section>
+<section id="examples"><div class="row"><h2>上流サンプルの変換結果</h2><a id="up">Lyren の固定版 ↗</a></div>
+<p id="stages" style="margin:8px 0 15px"></p>
+<div class="row"><div class="filters"><button data-filter="all" aria-pressed="true">すべて</button><button data-filter="matched">出力一致</button><button data-filter="unsupported">未対応</button></div><input type="search" id="search" aria-label="ファイル名で検索" placeholder="ファイル名で検索"></div>
+<div class="scroll"><table id="cases"><thead><tr><th>入力ファイル</th><th>結果</th><th>照合元 / 診断</th></tr></thead><tbody id="list"></tbody></table></div>
+<p id="shown" aria-live="polite"></p>
+<p>guide と next の直下にある非隠し .lyr 全件が対象です。標準出力を改行まで比較し、数値を返す一部の例は戻り値も別途検証します。所有権やエフェクトの証明は評価しません。repair-* は元の誤った挙動を保持します。</p>
+</section>
+<footer class="row"><span>lyren2moon · f4ah6o/lmoon</span><a href="https://github.com/f4ah6o/lmoon/blob/main/scripts/bench.mjs">計測コード ↗</a></footer>
+</main>
+<script type="application/json" id="report">{"sha":"167168e55e8161e31fe70b24759a97d9fa9292ae","run":"53160320599","date":"2027-01-01T15:41:27.074Z","upstream":"86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4","cpu":"AMD EPYC 7763 64-Core Processor","os":"linux x64","moon":"moon 0.1.20261218","node":"v24.24.0","coverage":[{"name":"expr.mbt","hit":220,"count":228},{"name":"parser.mbt","hit":253,"count":258},{"name":"Total","hit":582,"count":595}],"cases":[{"file":"guide/ex-browser.lyr","status":"unsupported","reason":"14:16: unterminated string"},{"file":"guide/ex-buffer.lyr","status":"matched","oracle":"local"},{"file":"guide/ex-compiler.lyr","status":"unsupported","reason":"14:16: unterminated string"},{"file":"guide/ex-count.lyr","status":"matched","oracle":"local"},{"file":"guide/ex-galois.lyr","status":"unsupported","reason":"21:44: unsupported application text.cut"},{"file":"guide/ex-hex.lyr","status":"matched","oracle":"local"},{"file":"guide/ex-js.lyr","status":"unsupported","reason":"15:16: unterminated string"},{"file":"guide/ex-letter.lyr","status":"matched","oracle":"local"},{"file":"guide/ex-os.lyr","status":"unsupported","reason":"35:9: expected identifier near '('"},{"file":"guide/ex-pair.lyr","status":"unsupported","reason":"16:17: unsupported arena"},{"file":"guide/ex-rotate.lyr","status":"unsupported","reason":"13:19: unsupported arena"},{"file":"guide/ex-run.lyr","status":"matched","oracle":"local"},{"file":"guide/ex-tree.lyr","status":"matched","oracle":"local"},{"file":"guide/functions.lyr","status":"matched","oracle":"upstream"},{"file":"guide/guards.lyr","status":"matched","oracle":"upstream"},{"file":"guide/hello.lyr","status":"matched","oracle":"upstream"},{"file":"guide/packets.lyr","status":"matched","oracle":"upstream"},{"file":"guide/repair-byte.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-call.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-guard.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-list.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-loop.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-order.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-pair.lyr","status":"matched","oracle":"local"},{"file":"guide/repair-wrap.lyr","status":"matched","oracle":"local"},{"file":"guide/streams.lyr","status":"matched","oracle":"upstream"},{"file":"guide/wrappers.lyr","status":"matched","oracle":"upstream"},{"file":"next/arenas.lyr","status":"unsupported","reason":"7:20: unsupported arena"},{"file":"next/arrays.lyr","status":"matched","value":28,"oracle":"local"},{"file":"next/effects.lyr","status":"unsupported","reason":"8:23: expected attempt near 'taxed'"},{"file":"next/failures.lyr","status":"matched","oracle":"local"},{"file":"next/frames.lyr","status":"matched","oracle":"local"},{"file":"next/functions.lyr","status":"matched","value":48,"oracle":"local"},{"file":"next/owners.lyr","status":"matched","value":212,"oracle":"local"},{"file":"next/sounds.lyr","status":"matched","oracle":"local"},{"file":"next/steps.lyr","status":"matched","value":460,"oracle":"local"},{"file":"next/tables.lyr","status":"matched","value":2310,"oracle":"local"},{"file":"next/tasks.lyr","status":"unsupported","reason":"13:16: expected attempt near 'scope'"},{"file":"next/tune.lyr","status":"matched","oracle":"local"}],"benchmarks":[{"name":"Verified corpus","lines":724,"files":29,"loops":10,"samples":[2.2507311999999997,2.223737,1.5708366999999996,1.2111953,1.1237867000000024,1.5843959999999981,1.4962157999999988,1.330317100000002,1.946010100000001,1.0155853000000008,1.1511045999999994,1.129737700000001,1.0107773000000009,1.0008127000000002,1.6839992999999993],"median":1.330317100000002,"p90":2.223737,"rate":544231},{"name":"Synthetic","lines":100,"files":1,"loops":20,"samples":[0.24704430000000172,0.24339905000000214,0.3161103499999996,0.16125465000000078,0.18587895000000004,0.21493505000000254,0.19358030000000212,0.14731720000000054,0.1452152500000011,0.1490915000000001,0.15027269999999932,0.14660784999999804,0.1573919499999988,0.14698209999999962,0.14462919999999996],"median":0.1573919499999988,"p90":0.24704430000000172,"rate":635357},{"name":"Synthetic","lines":1000,"files":1,"loops":2,"samples":[1.7127979999999923,1.8868219999999951,2.7088719999999853,1.825011499999988,2.119049000000018,1.4098189999999988,1.6223599999999863,1.6832630000000108,1.4069889999999816,1.6410495000000083,1.392476500000015,1.4857154999999977,1.6417754999999943,1.3969700000000103,1.6644929999999931],"median":1.6417754999999943,"p90":2.119049000000018,"rate":609097},{"name":"Synthetic","lines":10000,"files":1,"loops":1,"samples":[25.968494000000078,16.915734000000043,23.366661000000022,28.48197200000004,16.37540899999999,27.474657999999977,26.75697100000002,16.57543200000009,16.60335299999997,23.525844000000006,16.634971999999948,16.666200000000003,22.23962400000005,16.93437999999992,16.832769999999982],"median":16.93437999999992,"p90":27.474657999999977,"rate":590515},{"name":"Synthetic","lines":100000,"files":1,"loops":1,"samples":[295.45301800000016,237.4633920000001,248.3013219999998,301.3512539999997,233.99854600000026,236.17045199999984,247.17622399999982,250.08886799999982,329.8969119999997,250.00791300000037,272.6233000000002,254.07471999999962,323.2857589999994,262.12368699999934,245.7615310000001],"median":250.08886799999982,"p90":323.2857589999994,"rate":399858}]}</script>
+<script src="dashboard.js"></script>
+</html>

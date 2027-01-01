@@ -4,7 +4,7 @@ const repo = 'https://github.com/f4ah6o/lmoon'
 const num = n => n.toLocaleString('en-US')
 const pct = (a,b) => (100*a/b).toFixed(1)+'%'
 const matched = r.cases.filter(c=>c.status==='matched')
-const upstream = matched.filter(c=>c.oracle==='upstream').length
+const upstream = matched.filter(c=>c.oracle!=='local').length
 const total = r.coverage.find(x=>x.name==='Total')
 const big = r.benchmarks.at(-1)
 function link(url, text) {
@@ -63,7 +63,7 @@ function render() {
     const status = row.insertCell()
     status.textContent = {matched:'一致',unsupported:'未対応',compiled:'ビルド済み',translated:'変換済み'}[c.status]
     status.className = c.status==='matched'?'good':'bad'
-    row.insertCell().textContent = c.reason || ({upstream:'上流の .out',local:'プロジェクトの期待値'}[c.oracle] || '未照合')
+    row.insertCell().textContent = c.reason || ({upstream:'上流の .out',transcript:'上流の実行記録',local:'プロジェクトの期待値'}[c.oracle] || '未照合') + (c.value===undefined?'':' · 戻り値 '+c.value)
   }
   $('shown').textContent = $('list').rows.length+' 件を表示'
 }

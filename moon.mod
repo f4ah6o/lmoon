@@ -1,0 +1,5 @@
+name = "f4ah6o/lmoon"
+version = "0.1.0"
+preferred_target = "js"
+repository = "https://github.com/f4ah6o/lmoon"
+description = "Lyren to MoonBit source translator"

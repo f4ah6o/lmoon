@@ -26,15 +26,15 @@ pub fn transpile(source : String) -> String {
 fn runtime(helpers : Map[String, Bool]) -> String {
   let buf = StringBuilder()
   if helpers.contains("print") {
-    buf.write_string(
+    buf.write_string((
       #|extern "js" fn lm_print(s : String) -> Unit =
       #|  #| s => { process.stdout.write(s) }
       #|
       #|
-    )
+    ))
   }
   if helpers.contains("bytes") {
-    buf.write_string(
+    buf.write_string((
       #|extern "js" fn lm_encoded(s : String) -> String =
       #|  #| s => Buffer.from(s, "utf8").toString("latin1")
       #|
@@ -43,10 +43,10 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|}
       #|
       #|
-    )
+    ))
   }
   if helpers.contains("decode") || helpers.contains("hex") {
-    buf.write_string(
+    buf.write_string((
       #|fn lm_binary(xs : Array[UInt]) -> String {
       #|  let b = StringBuilder()
       #|  for x in xs { b.write_char(x.to_int().unsafe_to_char()) }
@@ -54,10 +54,10 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|}
       #|
       #|
-    )
+    ))
   }
   if helpers.contains("decode") {
-    buf.write_string(
+    buf.write_string((
       #|extern "js" fn lm_utf8(s : String) -> String =
       #|  #| s => Buffer.from(s, "latin1").toString("utf8")
       #|
@@ -70,17 +70,17 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|}
       #|
       #|
-    )
+    ))
   }
   if helpers.contains("hex") {
-    buf.write_string(
+    buf.write_string((
       #|extern "js" fn lm_upper(s : String) -> String =
       #|  #| s => Buffer.from(s, "latin1").toString("hex").toUpperCase()
       #|
       #|fn lm_hex(xs : Array[UInt]) -> String { lm_upper(lm_binary(xs)) }
       #|
       #|
-    )
+    ))
   }
   buf.to_string()
 }

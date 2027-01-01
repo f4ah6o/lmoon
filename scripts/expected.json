@@ -1,0 +1,18 @@
+{
+  "guide/ex-count.lyr": "3\n",
+  "guide/ex-letter.lyr": "UL..U\n",
+  "guide/ex-run.lyr": "5\n",
+  "guide/ex-tree.lyr": "ABC\n",
+  "guide/repair-byte.lyr": "F",
+  "guide/repair-call.lyr": "F",
+  "guide/repair-guard.lyr": "F",
+  "guide/repair-list.lyr": "F",
+  "guide/repair-loop.lyr": "F",
+  "guide/repair-order.lyr": "F",
+  "guide/repair-pair.lyr": "F",
+  "guide/repair-wrap.lyr": "F",
+  "next/arrays.lyr": "28\n",
+  "next/frames.lyr": "the frame has 300 bytes\nthe packet is too short\n",
+  "next/steps.lyr": "a purse of 460\nmany\n",
+  "next/tables.lyr": ""
+}

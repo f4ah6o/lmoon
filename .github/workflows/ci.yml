@@ -14,17 +14,4 @@ jobs:
       - uses: actions/checkout@v6
       - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
       - run: moon version --all
-      - run: node scripts/fixtures.mjs --embed
-      - run: moon test --target js --enable-coverage
-      - run: moon coverage report -f summary
-      - run: moon build --target js --release && find _build -name '*.js' | head
-      - run: |
-          node --input-type=module <<'JS'
-          import {transpile} from './_build/js/release/build/lmoon.js'
-          import {files,source} from './scripts/fixtures.mjs'
-          for(const f of files) {
-            const r = transpile(source(f))
-            console.log(f, r.startsWith('ERROR ') ? r : 'OK')
-            if (f.endsWith('/frames.lyr')) console.log(r)
-          }
-          JS
+      - run: bash scripts/verify.sh

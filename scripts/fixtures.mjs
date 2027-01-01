@@ -6,5 +6,5 @@ if (process.argv.includes('--embed')) {
   writeFileSync('corpus_test.mbt', files.map(f =>
     '///|\ntest "' + f + ' terminates" {\n  let src =\n' +
     source(f).split('\n').map(s => '    #|' + s).join('\n') +
-    '\n  assert_true(transpile(src).length() > 0)\n}\n').join('\n'))
+    '\n  assert_true(@lmoon.transpile(src).length() > 0)\n}\n').join('\n'))
 }

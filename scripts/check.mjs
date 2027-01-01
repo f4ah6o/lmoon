@@ -1,0 +1,53 @@
+import {readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawnSync} from 'node:child_process'
+import {transpile} from '../_build/js/release/build/lmoon.js'
+import {files, source} from './fixtures.mjs'
+
+const expected = JSON.parse(readFileSync('scripts/expected.json'))
+const out = []
+const tmp = mkdtempSync(join(tmpdir(), 'lmoon-'))
+function run(cmd, args) {
+  const r = spawnSync(cmd,args,{cwd:tmp,encoding:'utf8',timeout:10000,maxBuffer:1024*1024})
+  if (r.status !== 0) throw Error(r.error?.message || r.stderr || r.stdout || String(r.signal))
+  return r.stdout
+}
+let errors = 0
+try {
+  writeFileSync(join(tmp,'moon.mod'),'name = "test/generated"\n')
+  writeFileSync(join(tmp,'moon.pkg'),'options("is-main": true)\n')
+  for (const file of files) {
+    const result = {file, status:'unsupported'}
+    out.push(result)
+    const generated = transpile(source(file))
+    const path = 'corpus/' + file.replace(/\.lyr$/, '.out')
+    const golden = existsSync(path) ? readFileSync(path,'utf8') : expected[file]
+    if (generated.startsWith('ERROR ')) {
+      result.reason = generated.slice(6)
+      console.log(file, result.reason)
+      if (file in expected || ['guide/hello.lyr','guide/functions.lyr','guide/guards.lyr','guide/packets.lyr','guide/wrappers.lyr'].includes(file)) errors++
+      continue
+    }
+    result.status = 'translated'
+    try {
+      writeFileSync(join(tmp,'main.mbt'),generated)
+      run('moon',['build','--target','js','--release'])
+      result.status = 'compiled'
+      const stdout = run(process.execPath,['_build/js/release/build/generated.js'])
+      if (golden !== undefined) {
+        if (stdout !== golden) throw Error('expected ' + JSON.stringify(golden) + ', got ' + JSON.stringify(stdout))
+        result.status = 'matched'
+        result.oracle = existsSync(path) ? 'upstream' : 'local'
+      }
+      console.log(file, result.status)
+    } catch(error) {
+      errors++
+      console.error(file, error.message.slice(0,1500), '\n', generated.slice(0,1400))
+    }
+  }
+} finally { rmSync(tmp,{recursive:true,force:true}) }
+mkdirSync('dist',{recursive:true})
+writeFileSync('dist/cases.json', JSON.stringify(out))
+console.log('Matched', out.filter(r=>r.status==='matched').length, '/', files.length)
+if (errors) process.exitCode = 1

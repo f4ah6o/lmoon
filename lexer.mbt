@@ -1,12 +1,12 @@
 ///|
-struct Token {
+priv struct Token {
   text : String
   line : Int
   col : Int
 }
 
 ///|
-suberror Syntax {
+priv suberror Syntax {
   Invalid(String)
 }
 
@@ -59,12 +59,12 @@ fn lex(s : String) -> Array[Token] raise Syntax {
       }
       i += 1
     } else if i < s.length() {
-      match s[from:i + 1].to_string() {
+      match s[from:i + 1].to_owned() {
         ":=" | "->" | "<=" | ">=" | "!=" | "==" | ".." | "<<" | ">>" | "&&" | "||" => i += 1
         _ => ()
       }
     }
-    out.push({ text: s[from:i].to_string(), line, col: from - base + 1 })
+    out.push({ text: s[from:i].to_owned(), line, col: from - base + 1 })
   }
   out.push({ text: "<eof>", line, col: i - base + 1 })
   out

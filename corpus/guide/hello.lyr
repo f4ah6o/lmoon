@@ -1,0 +1,7 @@
+let env.core.(io.(println), text.(str))
+
+let letter : str := "L"
+
+let main :=
+  | () -> println letter
+               // ^?

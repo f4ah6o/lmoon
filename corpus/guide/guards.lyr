@@ -1,0 +1,22 @@
+let env.core.(
+  array.(slice),
+  mem.(ref),
+  num.(u8),
+  option.(none, option, some),
+  text.(str, string),
+)
+
+let env.std.io.(println)
+
+let main :=
+  | () -> (
+    let input := str.bytes "7";
+    println (classify (slice.get 0 input))
+          // ^?
+  )
+
+let classify : option (ref u8) -> str :=
+  | none               -> "-"
+  | some b when b < 48 -> "?"
+  | some b when b < 58 -> "D"
+  | some _             -> "?"

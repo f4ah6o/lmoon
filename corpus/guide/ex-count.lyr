@@ -1,0 +1,18 @@
+let env.core.(
+  bool.(bool, false, true),
+  mem.(ref),
+  num.(u8),
+  text.(str),
+)
+
+let env.std.(io.(println), slice)
+
+let main :=
+  | () -> (
+    let input := str.bytes "red\n\nblue\n";
+    println "${slice.count line_feed input}"
+  )
+
+let line_feed : ref u8 -> bool :=
+  | 10 -> true
+  | _  -> false

@@ -1,0 +1,16 @@
+let env.core.(
+  bool.(bool, false, true),
+  io.(print, println),
+  text.(str),
+)
+
+let main :=
+  | () -> (
+    print (signal true);
+        // ^?
+    println (signal false)
+  )
+
+let signal : bool -> str :=
+  | true  -> "+"
+  | false -> "-"

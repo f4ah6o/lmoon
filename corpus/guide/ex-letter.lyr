@@ -1,0 +1,29 @@
+let env.core.(
+  array.(slice),
+  effect.(log),
+  num.(u8, u32),
+  text.(bytes, str, string),
+)
+
+let env.std.io.(print, println)
+
+let main :=
+  | () -> scan (str.bytes "Az9_B\n") 0
+
+let scan : bytes -> u32 -> () / log :=
+  | input i when i < slice.len input -> (
+    match input[i] with
+      | 10 -> println ""
+      | b  -> (
+        print (label b);
+        scan input (i + 1)
+      )
+  )
+  | _ _ -> println ""
+
+let label : u8 -> str :=
+  | b when b < 65  -> "."
+  | b when b < 91  -> "U"
+  | b when b < 97  -> "."
+  | b when b < 123 -> "L"
+  | _              -> "."

@@ -1,0 +1,10 @@
+{
+  "name": "lyren2moon",
+  "private": true,
+  "type": "module",
+  "bin": { "lyren2moon": "./lyren2moon.mjs" },
+  "scripts": {
+    "build": "moon build --target js --release",
+    "test": "bash scripts/verify.sh"
+  }
+}

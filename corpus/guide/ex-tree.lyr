@@ -1,0 +1,25 @@
+let env.core.(
+  effect.(log),
+  io.(print, println),
+  text.(string),
+)
+
+let tree := (
+  | leaf   string
+  | branch (tree, tree)
+)
+
+let main :=
+  | () -> (
+    let left := branch (leaf "A", leaf "B");
+    let root := branch (left, leaf "C");
+    walk root;
+    println ""
+  )
+
+let walk : tree -> () / log :=
+  | leaf text     -> print text
+  | branch (a, b) -> (
+    walk a;
+    walk b
+  )

@@ -1,0 +1,36 @@
+let env.core.(
+  array.(slice),
+  num.(u8),
+  option.(none, some),
+  result.(err, ok),
+  text.(bytes, str),
+)
+
+let env.std.(encoding.hex, io.(println))
+
+let packet := (
+  | complete u8
+  | missing
+)
+
+let main :=
+  | () -> match first_two (str.bytes "AZ") with
+             // ^?
+    | missing    -> println "?"
+    | complete n -> (
+      let data := [n];
+      match str.from_utf8 data[0..1] with
+        | ok letter -> println "${letter}"
+        | err _     -> println (hex.encode hex.upper data[0..1])
+    )
+
+let first_two : bytes -> packet :=
+  | input -> match slice.get 0 input with
+    | none   -> missing
+    | some a -> match slice.get 1 input with
+      | none   -> missing
+      | some b -> complete (larger (u8 a) (u8 b))
+
+let larger : u8 -> u8 -> u8 :=
+  | a b when a < b -> b
+  | a _            -> a

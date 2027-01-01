@@ -1,0 +1,47 @@
+// A sum says one of these, and a product says all of these.
+let env.core.(
+  effect.(fail),
+  failure.(oom),
+  io.(println),
+  mem.(alloc),
+  num.(u32),
+  text.(string),
+)
+
+let pitch := (
+  | do
+  | re
+  | mi
+  | so
+  | la
+)
+
+let sound := (
+  | rest u32
+  | tone pitch
+)
+
+let note := (
+  pitch : pitch,
+  beats : u32,
+)
+
+let main :=
+  | () ->
+    println (spoken (tone so))
+    println (spoken (rest 2))
+    let short : note := (pitch := mi, beats := 1)
+    let long := (..short, beats := 4)
+    println "${name long.pitch} for ${long.beats} beats"
+
+let spoken : sound -> string / alloc, fail oom :=
+  | rest 1 -> "a short rest"
+  | rest n -> "a rest of ${n}"
+  | tone p -> name p
+
+let name : pitch -> string / alloc, fail oom :=
+  | do -> "do"
+  | re -> "re"
+  | mi -> "mi"
+  | so -> "so"
+  | la -> "la"

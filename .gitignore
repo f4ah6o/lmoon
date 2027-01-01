@@ -3,3 +3,4 @@ _build/
 *.coverprofile
 dist/
 coverage/
+/corpus_test.mbt

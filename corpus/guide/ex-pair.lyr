@@ -1,0 +1,44 @@
+let env.core.(
+  array.(slice, vec),
+  effect.(fail, state),
+  failure.(oom),
+  mem.(alloc, arena, mut),
+  num.(u8, u32),
+  option.(none, option, some),
+  result.(err, ok),
+  text.(bytes, str),
+)
+
+let env.std.(encoding.hex, io.(println))
+
+let main :=
+  | () -> (
+    let room := arena 4294967295;
+    let out : vec u8 := mut (vec.empty_in room ());
+    pairs (str.bytes "ABCDE\n") 0 none out;
+    match str.from_utf8 (vec.view out) with
+      | ok line -> println "${line}"
+      | err _   -> println (hex.encode hex.upper (vec.view out))
+  )
+
+let pairs : bytes -> u32 -> option u8 -> mut (vec u8) -> () / state, alloc, fail oom :=
+  | input i pending out when i < slice.len input -> (
+    match (input[i], pending) with
+      | (10, _)     -> finish pending out
+      | (a, none)   -> pairs input (i + 1) (some a) out
+      | (b, some a) -> (
+        add b out;
+        add a out;
+        pairs input (i + 1) none out
+      )
+  )
+  | _ _ pending out -> finish pending out
+
+let finish : option u8 -> mut (vec u8) -> () / state, alloc, fail oom :=
+  | (some a) out -> add a out
+  | none _       -> ()
+
+let add : u8 -> mut (vec u8) -> () / state, alloc, fail oom :=
+  | byte out -> match vec.push byte out with
+    | ok _  -> ()
+    | err _ -> fail (oom ())

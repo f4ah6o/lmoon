@@ -1,0 +1,26 @@
+// A record has one owner. A loan reads it, and a function that takes the
+// record itself is its next owner and drops it at the end.
+let env.core.(
+  mem.(ref),
+  num.(u32),
+  text.(str, string),
+)
+let env.std.io.(println)
+
+let book := (
+  title : string,
+  pages : u32,
+)
+
+let main :=
+  | () ->
+    let novel := book (title := "Lyra", pages := 212)
+    println "${title novel}"
+    println "${title novel}"
+    shred novel
+
+let title : ref book -> str :=
+  | b -> string.view b.title
+
+let shred : book -> u32 :=
+  | b -> b.pages

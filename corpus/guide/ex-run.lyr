@@ -1,0 +1,22 @@
+let env.core.(
+  array.(slice),
+  num.(u8, u32),
+  text.(str),
+)
+
+let env.std.io.(println)
+
+let main :=
+  | () -> (
+    let input := str.bytes "aaabbacca\n";
+    println "${runs input 0 256 0}"
+  )
+
+let runs : slice u8 -> u32 -> u32 -> u32 -> u32 :=
+  | input i prev n when i < slice.len input -> (
+    match u32 input[i] with
+      | 10              -> n
+      | b when b = prev -> runs input (i + 1) b n
+      | b               -> runs input (i + 1) b (n + 1)
+  )
+  | _ _ _ n -> n

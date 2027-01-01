@@ -1,0 +1,51 @@
+let env.core.(
+  array.(array, slice),
+  effect.(fail, log, state),
+  failure.(oom),
+  mem.(alloc, mut),
+  num.(u8, u32),
+  option.(none, some),
+  result.(err, ok),
+  text.(bytes, str),
+)
+
+let env.std.(encoding.hex, io.(println))
+
+let main :=
+  | () -> (
+    let buf := mut [u8 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    let n   := fill (str.bytes "straw\n") buf 0;
+    reverse buf 0 n;
+    show buf[0..16] n
+  )
+
+let fill : bytes -> mut (array u8 16) -> u32 -> u32 / state :=
+  | input buf i when i < 16 -> (
+    match slice.get i input with
+      | none    -> i
+      | some 10 -> i
+      | some b  -> (
+        buf[i] := u8 b;
+        fill input buf (i + 1)
+      )
+  )
+  | _ _ i -> i
+
+let reverse : mut (array u8 16) -> u32 -> u32 -> () / state :=
+  | buf lo hi when 1 < hi ∧ lo < hi - 1 ∧ hi ≤ 16 -> (
+    let last  := hi - 1;
+    let saved := buf[lo];
+    buf[lo] := buf[last];
+    buf[last] := saved;
+    reverse buf (lo + 1) (hi - 1)
+  )
+  | _ _ _ -> ()
+
+let show : bytes -> u32 -> () / log, alloc, fail oom :=
+  | data n when n ≤ slice.len data -> (
+    let result := data[0..n];
+    match str.from_utf8 result with
+      | ok line -> println "${line}"
+      | err _   -> println (hex.encode hex.upper result)
+  )
+  | _ _ -> println "invalid length"

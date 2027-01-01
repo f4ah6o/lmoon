@@ -1,0 +1,18 @@
+let env.core.(io.(print), num.(u32))
+
+let chain := (
+  | empty
+  | link (u32, chain)
+)
+
+let main :=
+  | () -> (
+    let three := link (0, link (0, link (3, empty)));
+    match (count empty, count (link (7, empty)), count three) with
+      | (0, 1, 3) -> print "P"
+      | _         -> print "F"
+  )
+
+let count : chain -> u32 :=
+  | empty          -> 0
+  | link (x, rest) -> x + count rest

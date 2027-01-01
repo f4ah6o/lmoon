@@ -1,0 +1,73 @@
+// A tune holds notes, rests and smaller tunes.
+let env.core.(
+  effect.(fail),
+  failure.(oom),
+  io.(println),
+  mem.(alloc, ref),
+  num.(u32),
+  option.(none, option, some),
+  text.(string),
+)
+
+let pitch := (
+  | do
+  | re
+  | mi
+  | so
+  | la
+)
+
+let note := (
+  pitch : pitch,
+  beats : u32,
+)
+
+let tune := (
+  | rest     u32
+  | play     note
+  | after    (tune, tune)
+  | together (tune, tune)
+)
+
+let main :=
+  | () ->
+    let low  := play (pitch := do, beats := 4)
+    let mid  := play (pitch := mi, beats := 1)
+    let high := play (pitch := so, beats := 2)
+    let song := together (after (rest 1, after (mid, high)), low)
+    println (score song)
+    println "${length song} beats"
+    match opening song with
+      | some n -> println "It opens with ${name n.pitch}."
+      | none   -> println "Nobody plays."
+
+let score : ref tune -> string / alloc, fail oom :=
+  | rest n          -> "rest ${n}"
+  | play n          -> "${name n.pitch} ${n.beats}"
+  | after (x, y)    -> "${score x}, ${score y}"
+  | together (x, y) -> "(${score x} | ${score y})"
+
+let name : pitch -> string / alloc, fail oom :=
+  | do -> "do"
+  | re -> "re"
+  | mi -> "mi"
+  | so -> "so"
+  | la -> "la"
+
+let length : ref tune -> u32 :=
+  | rest n          -> n
+  | play n          -> n.beats
+  | after (x, y)    -> length x + length y
+  | together (x, y) -> longer (length x) (length y)
+
+let longer : u32 -> u32 -> u32 :=
+  | x y when x < y -> y
+  | x _            -> x
+
+let opening : ref tune -> option note :=
+  | rest _          -> none
+  | play n          -> some n
+  | together (x, _) -> opening x
+  | after (x, y) -> match opening x with
+    | some n -> some n
+    | none   -> opening y

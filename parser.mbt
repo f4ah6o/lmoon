@@ -1,0 +1,211 @@
+///|
+priv struct Parser {
+  tokens : Array[Token]
+  mut pos : Int
+  constructors : Map[String, Bool]
+  helpers : Map[String, Bool]
+}
+
+///|
+fn Parser::peek(p : Parser) -> Token {
+  p.tokens[p.pos]
+}
+
+///|
+fn Parser::take(p : Parser) -> String raise Syntax {
+  let t = p.peek()
+  if t.text == "<eof>" { fail(t, "unexpected end of input") }
+  p.pos += 1
+  t.text
+}
+
+///|
+fn Parser::eat(p : Parser, s : String) -> Bool {
+  if p.peek().text == s {
+    p.pos += 1
+    true
+  } else {
+    false
+  }
+}
+
+///|
+fn Parser::need(p : Parser, s : String) -> Unit raise Syntax {
+  if !p.eat(s) { fail(p.peek(), "expected \{s}") }
+}
+
+///|
+fn Parser::ident(p : Parser) -> String raise Syntax {
+  if !letter(p.peek().text[0].to_int()) { fail(p.peek(), "expected identifier") }
+  p.take()
+}
+
+///|
+fn Parser::ty(p : Parser) -> String raise Syntax {
+  let t = p.peek()
+  match p.take() {
+    "str" | "string" => "String"
+    "u32" | "u16" | "u8" => "UInt"
+    "bytes" => "Array[UInt]"
+    "bool" => "Bool"
+    "ref" => p.ty()
+    "slice" => "Array[" + p.ty() + "]"
+    "array" => {
+      let elem = p.ty()
+      if !digit(p.peek().text[0].to_int()) { fail(p.peek(), "expected array length") }
+      ignore(p.take())
+      "Array[" + elem + "]"
+    }
+    "option" => p.ty() + "?"
+    "(" => {
+      if p.eat(")") { return "Unit" }
+      let fields = [p.ty()]
+      while p.eat(",") { fields.push(p.ty()) }
+      p.need(")")
+      if fields.length() == 1 { fields[0] } else { "(" + fields.join(", ") + ")" }
+    }
+    "mut" | "vec" | "arena" | "future" | "result" => raise Invalid("\{t.line}:\{t.col}: unsupported type \{t.text}")
+    s if letter(s[0].to_int()) => "Ty_" + s
+    _ => raise Invalid("\{t.line}:\{t.col}: invalid type")
+  }
+}
+
+///|
+fn Parser::adt(p : Parser, name : String) -> String raise Syntax {
+  let variants = []
+  if p.eat("new") {
+    p.constructors[name] = true
+    variants.push("V_" + name + "(" + p.ty() + ")")
+  } else {
+    p.need("(")
+    while p.eat("|") {
+      let v = p.ident()
+      let has_arg = p.peek().text != "|" && p.peek().text != ")"
+      p.constructors[v] = has_arg
+      let arg = if has_arg { "(" + p.ty() + ")" } else { "" }
+      variants.push("V_" + v + arg)
+    }
+    p.need(")")
+  }
+  "enum Ty_" + name + " {\n  " + variants.join("\n  ") + "\n}"
+}
+
+///|
+fn Parser::pattern(p : Parser) -> String raise Syntax {
+  if p.eat("(") {
+    if p.eat(")") { return "()" }
+    let parts = [p.pattern()]
+    while p.eat(",") { parts.push(p.pattern()) }
+    p.need(")")
+    return if parts.length() == 1 { parts[0] } else { "(" + parts.join(", ") + ")" }
+  }
+  if digit(p.peek().text[0].to_int()) { return p.take() + "U" }
+  let v = p.ident()
+  match v {
+    "_" | "true" | "false" => v
+    "none" => "None"
+    "some" => "Some(" + p.pattern() + ")"
+    "ok" => "Ok(" + p.pattern() + ")"
+    "err" => "Err(" + p.pattern() + ")"
+    _ => match p.constructors.get(v) {
+      Some(true) => "V_" + v + "(" + p.pattern() + ")"
+      Some(false) => "V_" + v
+      None => "v_" + v
+    }
+  }
+}
+
+///|
+fn Parser::clauses(p : Parser, arity : Int) -> String raise Syntax {
+  let col = p.peek().col
+  let cases = []
+  if p.peek().text != "|" { fail(p.peek(), "expected clause") }
+  while p.peek().col == col && p.eat("|") {
+    let patterns = []
+    for i = 0; i < arity; i = i + 1 { patterns.push(p.pattern()) }
+    let pat = if arity == 1 { patterns[0] } else { "(" + patterns.join(", ") + ")" }
+    let cond = if p.eat("when") { " if " + p.expr(0) } else { "" }
+    p.need("->")
+    let body = p.steps(col)
+    cases.push(pat + cond + " => { " + body + " }")
+  }
+  "{\n  " + cases.join("\n  ") + "\n}"
+}
+
+///|
+fn Parser::binding(p : Parser) -> String raise Syntax {
+  let name = p.ident()
+  let ann = if p.eat(":") { " : " + p.ty() } else { "" }
+  p.need(":=")
+  "let v_" + name + ann + " = " + p.expr(0)
+}
+
+///|
+fn Parser::steps(p : Parser, col : Int) -> String raise Syntax {
+  let lines = []
+  while true {
+    let code = if p.eat("let") { p.binding() } else { p.expr(0) }
+    lines.push(code)
+    let next = p.peek()
+    if next.col <= col || next.line == p.tokens[p.pos - 1].line ||
+       next.text == "|" || next.text == ")" || next.text == "<eof>" { break }
+  }
+  lines.join(";\n  ")
+}
+
+///|
+fn Parser::decl(p : Parser) -> String raise Syntax {
+  p.need("let")
+  let name = p.ident()
+  if name == "env" {
+    while !p.eat("(") {
+      p.need(".")
+      if p.peek().text != "(" { ignore(p.ident()) }
+    }
+    let mut depth = 1
+    while depth > 0 {
+      match p.take() {
+        "(" => depth += 1
+        ")" => depth -= 1
+        _ => ()
+      }
+    }
+    return ""
+  }
+  let types = []
+  if p.eat(":") {
+    types.push(p.ty())
+    while p.eat("->") { types.push(p.ty()) }
+    if p.eat("/") {
+      while p.peek().text != ":=" {
+        match p.peek().text {
+          "log" | "alloc" | "fail" | "oom" | "out_of_range" | "diverge" | "," => ignore(p.take())
+          _ => fail(p.peek(), "unsupported effect")
+        }
+      }
+    }
+  }
+  p.need(":=")
+  if name == "main" {
+    p.need("|")
+    p.need("(")
+    p.need(")")
+    p.need("->")
+    let body = p.steps(1)
+    return "fn main {\n  ignore({ " + body + " })\n}"
+  }
+  if types.length() == 0 { return p.adt(name) }
+  if types.length() == 1 {
+    return "let v_" + name + " : " + types[0] + " = " + p.expr(0)
+  }
+  let params = []
+  let args = []
+  let arity = types.length() - 1
+  for i = 0; i < arity; i = i + 1 {
+    params.push("a\{i} : " + types[i])
+    args.push("a\{i}")
+  }
+  let value = if arity == 1 { "a0" } else { "(" + args.join(", ") + ")" }
+  "fn v_" + name + "(" + params.join(", ") + ") -> " + types[arity] +
+    " {\n  match " + value + " " + p.clauses(arity) + "\n}"
+}

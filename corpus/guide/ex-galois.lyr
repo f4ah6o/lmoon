@@ -1,0 +1,127 @@
+let env.core.(
+  array.(slice),
+  bool.(bool, decide_bool, false, true),
+  effect.(fail, log),
+  failure.(oom),
+  mem.(alloc),
+  num.(i32, u8, u32),
+  option.(none, option, some),
+  text.(bytes, str, string),
+)
+
+let env.std.(io.(print, println), text)
+
+let element := (
+  | q (i32, i32, i32, i32)
+)
+
+let main :=
+  | () -> (
+    let input := "0110\n";
+    let line  := match text.cut "\n" input with
+      | some (first, _) -> first
+      | none            -> input;
+    read (str.bytes line)
+  )
+
+let read : bytes -> () / log, alloc, fail oom :=
+  | data when slice.len data = 4 -> (
+    match (digit data[0], digit data[1], digit data[2], digit data[3]) with
+      | (some a, some b, some c, some d) -> analyze (q (a, b, c, d))
+      | _                                -> invalid ()
+  )
+  | _                            -> invalid ()
+
+let digit : u8 -> option i32 :=
+  | b when 48 ≤ b ∧ b < 58 -> some (i32 b - 48)
+  | _                      -> none
+
+let invalid : () -> () / log :=
+  | () -> println "Expected four digits followed by LF or EOF."
+
+let analyze : element -> () / log, alloc, fail oom :=
+  | x -> (
+    println "map   image in basis [1,r2,r3,r6]";
+    let (degree, stable) := orbit x 4;
+    println "degree ${degree} / stabilizer size ${stable}";
+    print "minimal polynomial, leading first:";
+    coefficients x degree 0
+  )
+
+// Count distinct images and maps fixing the input independently.
+let orbit : element -> u32 -> (u32, u32) / log, alloc, fail oom :=
+  | _ 0    -> (0, 0)
+  | x left -> (
+    let i := 4 - left;
+    let y := image x i;
+    let q (a, b, c, d) := y;
+    let (mark, fixes) := match same x y with
+      | true  -> ("  fixes input", u32 1)
+      | false -> ("", u32 0);
+    println "${signs i}    ${a} ${b} ${c} ${d}${mark}";
+    let count := match fresh x i i with
+      | true  -> u32 1
+      | false -> u32 0;
+    let (degree, stable) := orbit x (left - 1);
+    (count + degree, fixes + stable)
+  )
+
+let signs : u32 -> str :=
+  | 0 -> "++"
+  | 1 -> "-+"
+  | 2 -> "+-"
+  | _ -> "--"
+
+let coefficients : element -> u32 -> u32 -> () / log, alloc, fail oom :=
+  | x left k -> (
+    match coefficient x 4 k with
+      | q (a, 0, 0, 0) -> print " ${a}"
+      | _              -> print " NONRATIONAL";
+    match left with
+      | 0 -> println ""
+      | _ -> coefficients x (left - 1) (k + 1)
+  )
+
+// Choose k distinct images to supply the constant terms of the factors.
+let coefficient : element -> u32 -> u32 -> element :=
+  | _ _ 0    -> q (1, 0, 0, 0)
+  | _ 0 _    -> q (0, 0, 0, 0)
+  | x left k -> (
+    let i    := left - 1;
+    let skip := coefficient x (left - 1) k;
+    match fresh x i i with
+      | false -> skip
+      | true  -> (
+        let rest := coefficient x (left - 1) (k - 1);
+        subtract skip (multiply (image x i) rest)
+      )
+  )
+
+let subtract : element -> element -> element :=
+  | (q (a, b, c, d)) (q (e, f, g, h)) -> q (a - e, b - f, c - g, d - h)
+
+let multiply : element -> element -> element :=
+  | (q (a, b, c, d)) (q (e, f, g, h)) -> (
+    let r := a * e + 2 * b * f + 3 * c * g + 6 * d * h;
+    let s := a * f + b * e + 3 * c * h + 3 * d * g;
+    let t := a * g + c * e + 2 * b * h + 2 * d * f;
+    let u := a * h + d * e + b * g + c * f;
+    q (r, s, t, u)
+  )
+
+// Compare this image with the n earlier ones before counting it.
+let fresh : element -> u32 -> u32 -> bool :=
+  | _ _ 0 -> true
+  | x i n -> match same (image x i) (image x (n - 1)) with
+    | true  -> false
+    | false -> fresh x i (n - 1)
+
+let same : element -> element -> bool :=
+  | (q (a, b, c, d)) (q (e, f, g, h)) ->
+    decide_bool ((a = e) ∧ (b = f) ∧ (c = g) ∧ (d = h))
+
+let image : element -> u32 -> element :=
+  | x 0                -> x
+  | (q (a, b, c, d)) 1 -> q (a, 0 - b, c, 0 - d)
+  | (q (a, b, c, d)) 2 -> q (a, b, 0 - c, 0 - d)
+  | (q (a, b, c, d)) _ -> q (a, 0 - b, 0 - c, d)

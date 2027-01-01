@@ -1,0 +1,24 @@
+// An effect is a question that a function leaves to its caller. The row behind
+// the slash names it, so a type hides nothing, and a handler gives the answer.
+let env.core.(arith.(div), num.(u32))
+let env.std.io.(println)
+
+let main :=
+  | () ->
+    let japan := with taxed 10
+      total 200
+    let germany := with taxed 19
+      total 200
+    println "Japan:   ${japan}"
+    println "Germany: ${germany}"
+
+let total : u32 -> u32 / rate :=
+  | net -> net + div (net * rate ()) 100
+
+let rate : () -> u32 / rate
+
+let taxed : u32 -> (() -> a / (rate, e)) -> a / e :=
+  | percent -> (
+    | (rate () k) -> k percent
+    | x           -> x
+  )

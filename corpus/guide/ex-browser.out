@@ -1,0 +1,34 @@
+--- A / 32 cols ---
+# Harbor guide
+Follow the blue tiles from the
+pier to the old town.
+[1]Ferry or [2]Market
+> 1
+--- B / 32 cols ---
+# Ferry
+Boats leave at noon & dusk.
+Gate 4 faces the lighthouse.
+[1]Market
+> w
+--- B / 20 cols ---
+# Ferry
+Boats leave at noon
+& dusk.
+Gate 4 faces the
+lighthouse.
+[1]Market
+> b
+--- A / 20 cols ---
+# Harbor guide
+Follow the blue
+tiles from the pier
+to the old town.
+[1]Ferry or
+[2]Market
+> 2
+--- C / 20 cols ---
+# Market
+Try the lemon bread
+while it is warm.
+> f
+No later page.

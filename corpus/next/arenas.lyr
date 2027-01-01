@@ -1,0 +1,14 @@
+// Both boxes get their storage from the arena, which gives all of it back at
+// once. A program can say where its memory comes from.
+let env.core.(mem.(alloc, arena, box), num.(u32))
+
+let main :=
+  | () ->
+    let scratch := arena 4
+    with alloc scratch
+      let first  := box 1
+      let second := box 2
+      count first second
+
+let count : box u32 -> box u32 -> u32 :=
+  | a b -> 2

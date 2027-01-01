@@ -1,0 +1,32 @@
+// What a function does besides giving a result stands in its type, behind the
+// slash. attempt turns a failure into a value.
+let env.core.(
+  effect.(attempt, fail),
+  failure.(oom),
+  mem.(alloc),
+  num.(u32),
+  result.(err, ok, result),
+  text.(string),
+)
+let env.std.io.(println)
+
+let main :=
+  | () ->
+    let twelve := with attempt string
+      quarter 12
+    let six := with attempt string
+      quarter 6
+    println (told twelve)
+    println (told six)
+
+let told : result u32 string -> string / alloc, fail oom :=
+  | ok n      -> "a quarter is ${n}"
+  | err cause -> cause
+
+let quarter : u32 -> u32 / fail string, alloc, fail oom :=
+  | n -> halve (halve n)
+
+let halve : u32 -> u32 / fail string, alloc, fail oom :=
+  | n -> match n & 1 with
+    | 0 -> n >> 1
+    | _ -> fail "${n} is odd"

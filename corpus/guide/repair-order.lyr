@@ -1,0 +1,12 @@
+let env.core.(io.(print), num.(u32))
+
+let main :=
+  | () -> match (boxes 0, boxes 4, boxes 5) with
+    | (0, 1, 2) -> print "P"
+    | _         -> print "F"
+
+let boxes : u32 -> u32 :=
+  | n -> match n with
+    | _ when n < 5 -> 1
+    | 0            -> 0
+    | _            -> 2

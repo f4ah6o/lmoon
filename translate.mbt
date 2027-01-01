@@ -1,0 +1,86 @@
+///| Returns a diagnostic without partial output on syntax errors.
+pub fn translate(source : String) -> Result[String, String] {
+  try {
+    let p : Parser = { tokens: lex(source), pos: 0, constructors: {}, helpers: {} }
+    let decls = []
+    while p.peek().text != "<eof>" {
+      let code = p.decl()
+      if code != "" { decls.push(code) }
+    }
+    if decls.is_empty() { fail(p.peek(), "expected declaration") }
+    Ok(runtime(p.helpers) + decls.join("\n\n") + "\n")
+  } catch {
+    Invalid(msg) => Err(msg)
+  }
+}
+
+///| JavaScript boundary. MoonBit callers should use translate.
+pub fn transpile(source : String) -> String {
+  match translate(source) {
+    Ok(code) => code
+    Err(msg) => "ERROR " + msg
+  }
+}
+
+///|
+fn runtime(helpers : Map[String, Bool]) -> String {
+  let buf = StringBuilder()
+  if helpers.contains("print") {
+    buf.write_string(
+      #|extern "js" fn lm_print(s : String) -> Unit =
+      #|  #| s => { process.stdout.write(s) }
+      #|
+      #|
+    )
+  }
+  if helpers.contains("bytes") {
+    buf.write_string(
+      #|extern "js" fn lm_encoded(s : String) -> String =
+      #|  #| s => Buffer.from(s, "utf8").toString("latin1")
+      #|
+      #|fn lm_bytes(s : String) -> Array[UInt] {
+      #|  lm_encoded(s).to_array().map(c => c.to_int().to_uint())
+      #|}
+      #|
+      #|
+    )
+  }
+  if helpers.contains("decode") || helpers.contains("hex") {
+    buf.write_string(
+      #|fn lm_binary(xs : Array[UInt]) -> String {
+      #|  let b = StringBuilder()
+      #|  for x in xs { b.write_char(x.to_int().unsafe_to_char()) }
+      #|  b.to_string()
+      #|}
+      #|
+      #|
+    )
+  }
+  if helpers.contains("decode") {
+    buf.write_string(
+      #|extern "js" fn lm_utf8(s : String) -> String =
+      #|  #| s => Buffer.from(s, "latin1").toString("utf8")
+      #|
+      #|extern "js" fn lm_valid(s : String) -> Bool =
+      #|  #| s => { const b = Buffer.from(s, "latin1"); return b.equals(Buffer.from(b.toString("utf8"))) }
+      #|
+      #|fn lm_decode(xs : Array[UInt]) -> Result[String, Unit] {
+      #|  let s = lm_binary(xs)
+      #|  if lm_valid(s) { Ok(lm_utf8(s)) } else { Err(()) }
+      #|}
+      #|
+      #|
+    )
+  }
+  if helpers.contains("hex") {
+    buf.write_string(
+      #|extern "js" fn lm_upper(s : String) -> String =
+      #|  #| s => Buffer.from(s, "latin1").toString("hex").toUpperCase()
+      #|
+      #|fn lm_hex(xs : Array[UInt]) -> String { lm_upper(lm_binary(xs)) }
+      #|
+      #|
+    )
+  }
+  buf.to_string()
+}

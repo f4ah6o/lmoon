@@ -1,0 +1,10 @@
+emit x2+3*5- ok peak=2 value=13
+emit x2- ok peak=2 value=0
+test reject different tree
+emit 1x3*+ ok peak=3 value=22
+test ok peak=3 value=22
+emit 01- ok peak=2 value=4294967295
+test reject underflow
+bad expression
+emit x3*1+ ok peak=2 value=22
+test ok peak=2 value=22

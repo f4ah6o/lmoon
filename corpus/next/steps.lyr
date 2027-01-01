@@ -1,0 +1,32 @@
+// Steps stand below each other, and a function has one clause for each case.
+let env.core.(
+  effect.(fail),
+  failure.(oom),
+  mem.(alloc),
+  num.(u32),
+  text.(string),
+)
+let env.std.io.(println)
+
+let coin := (
+  | copper
+  | silver
+  | gold
+)
+
+let main :=
+  | () ->
+    let total := worth gold + worth silver * 3
+    println "a purse of ${total}"
+    println (spoken total)
+    total
+
+let worth : coin -> u32 :=
+  | copper -> 1
+  | silver -> 20
+  | gold   -> 400
+
+let spoken : u32 -> string / alloc, fail oom :=
+  | 0 -> "nothing"
+  | 1 -> "one"
+  | _ -> "many"

@@ -1,0 +1,21 @@
+// A scope ends when all of its tasks have ended, so none outlives it.
+let env.core.(
+  effect.(fail, log),
+  failure.(oom),
+  mem.(alloc),
+  num.(u32),
+  task.(future, scope, spawn),
+  text.(string),
+)
+let env.std.io.(println)
+
+let main :=
+  | () -> with scope
+    let left  := spawn (future (work "left"  3))
+    let right := spawn (future (work "right" 4))
+    left.await + right.await
+
+let work : string -> u32 -> u32 / log, alloc, fail oom :=
+  | name n ->
+    println "${name} works"
+    n * n

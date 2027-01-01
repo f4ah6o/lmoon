@@ -1,0 +1,39 @@
+let env.core.(
+  effect.(fail, log),
+  failure.(oom, out_of_range),
+  io.(print, println),
+  mem.(alloc),
+  num.(u8, u32),
+  result.(err, ok),
+  text.(str, string),
+)
+
+let pitch := (
+  | note_of u32
+)
+
+let volume := (
+  | volume_of u32
+)
+
+let main :=
+  | () -> (
+    let note := note_of 65;
+    let loud := volume_of 65;
+    play note;
+ // ^?
+    println (level loud)
+  )
+
+let play : pitch -> () / log, fail out_of_range, alloc, fail oom :=
+  | (note_of n) -> (
+    let data := [u8 n];
+    match str.from_utf8 data[0..1] with
+      | ok s  -> print "${s}"
+      | err _ -> print "�"
+  )
+
+let level : volume -> str :=
+  | (volume_of n) -> match n with
+    | _ when n < 64 -> "-"
+    | _             -> "+"

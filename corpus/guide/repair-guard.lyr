@@ -1,0 +1,15 @@
+let env.core.(
+  bool.(bool, false, true),
+  io.(print),
+  num.(u32),
+)
+
+let main :=
+  | () -> match (fits 7, fits 8, fits 9) with
+    | (true, true, false) -> print "P"
+    | _                   -> print "F"
+
+let fits : u32 -> bool :=
+  | n -> match n with
+    | _ when n < 8 -> true
+    | _            -> false

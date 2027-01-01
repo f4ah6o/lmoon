@@ -1,0 +1,27 @@
+// The first two bytes of a packet hold its length. The guard proves that both are
+// there, so no read is checked while the program runs.
+let env.core.(
+  array.(array, slice),
+  effect.(fail),
+  failure.(oom),
+  mem.(alloc, ref),
+  num.(u8, u16),
+  option.(none, option, some),
+  text.(string),
+)
+let env.std.io.(println)
+
+let main :=
+  | () ->
+    let packet : array u8 4 := [1, 44, 7, 9]
+    println (told packet[0..4])
+    println (told packet[0..1])
+
+let told : ref (slice u8) -> string / alloc, fail oom :=
+  | packet -> match length packet with
+    | some n -> "the frame has ${n} bytes"
+    | none   -> "the packet is too short"
+
+let length : ref (slice u8) -> option u16 :=
+  | xs when 2 ≤ slice.len xs -> some ((u16 xs[0] << 8) | u16 xs[1])
+  | _                        -> none

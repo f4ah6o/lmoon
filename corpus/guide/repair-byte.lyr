@@ -1,0 +1,9 @@
+let env.core.(io.(print), num.(u32))
+
+let main :=
+  | () -> match (digit 0, digit 5, digit 9) with
+    | (48, 53, 57) -> print "P"
+    | _            -> print "F"
+
+let digit : u32 -> u32 :=
+  | n -> 49 + n

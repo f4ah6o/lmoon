@@ -1,0 +1,31 @@
+1 A@0 ? wait empty
+2 B@0 ? wait empty
+3 C@0 7 r=7
+4 C@1 ! 7 -> A wake A
+5 C@2 + r=8
+6 C@3 ! wait full
+7 A@0 ? r=7 wake C
+8 A@1 + r=8
+9 A@2 ! 8 -> B wake B
+10 A@3 ? wait empty
+11 B@0 ? r=8
+12 B@1 * r=16
+13 B@2 ! 16 -> C
+14 B@3 ? wait empty
+15 C@3 ! 8 -> A wake A
+16 C@4 ? r=16
+17 C@5 ? wait empty
+18 A@3 ? r=8
+19 A@4 + r=9
+20 A@5 ! 9 -> B wake B
+21 A@6 halt
+22 B@3 ? r=9
+23 B@4 * r=18
+24 B@5 ! 18 -> C wake C
+25 B@6 halt
+26 C@5 ? r=18
+27 C@6 halt
+complete
+A pc=6 r=9 halted
+B pc=6 r=18 halted
+C pc=6 r=18 halted

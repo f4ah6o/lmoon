@@ -1,0 +1,12 @@
+let env.core.(io.(print), num.(u32))
+
+let main :=
+  | () -> match (minutes 0 7, minutes 1 0, minutes 2 15) with
+    | (7, 60, 135) -> print "P"
+    | _            -> print "F"
+
+let minutes : u32 -> u32 -> u32 :=
+  | hours extra -> convert extra + extra
+
+let convert : u32 -> u32 :=
+  | hours -> hours * 60

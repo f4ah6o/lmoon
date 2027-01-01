@@ -1,0 +1,166 @@
+///|
+fn precedence(s : String) -> Int {
+  match s {
+    "∨" | "||" => 1
+    "∧" | "&&" => 2
+    "=" | "==" | "!=" | "≠" | "<" | ">" | "≤" | "≥" | "<=" | ">=" => 3
+    "|" => 4
+    "^" => 5
+    "&" => 6
+    "<<" | ">>" => 7
+    "+" | "-" => 8
+    "*" | "/" | "%" => 9
+    _ => -1
+  }
+}
+
+///|
+fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
+  let mut lhs = p.atom()
+  let args = []
+  while p.peek().line == p.tokens[p.pos - 1].line {
+    let s = p.peek().text
+    if s == "with" || s == "when" || s == "let" { break }
+    if !(s == "(" || s == "[" || s[0] == 34 || letter(s[0].to_int()) || digit(s[0].to_int())) { break }
+    args.push(p.atom())
+  }
+  if args.length() > 0 { lhs = p.call(lhs, args) }
+  while p.peek().line == p.tokens[p.pos - 1].line {
+    let prec = precedence(p.peek().text)
+    if prec < min_prec { break }
+    let op = match p.take() {
+      "=" => "=="
+      "≤" => "<="
+      "≥" => ">="
+      "≠" => "!="
+      "∧" => "&&"
+      "∨" => "||"
+      other => other
+    }
+    let rhs = p.expr(prec + 1)
+    let right = if op == "<<" || op == ">>" { "(" + rhs + ").to_int()" } else { rhs }
+    lhs = "(" + lhs + " " + op + " " + right + ")"
+  }
+  lhs
+}
+
+///|
+fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Syntax {
+  let a = args[0]
+  let call = "(" + args.join(", ") + ")"
+  match (f, args.length()) {
+    ("v_println", 1) => "println" + call
+    ("v_print", 1) => {
+      p.helpers["print"] = true
+      "lm_print" + call
+    }
+    ("v_some", 1) => "Some" + call
+    ("v_u32", 1) | ("string.view", 1) | ("v_comptime", 1) => a
+    ("v_u16", 1) => "(" + a + " & 65535U)"
+    ("v_u8", 1) => "(" + a + " & 255U)"
+    ("v_div", 2) => "(" + a + " / " + args[1] + ")"
+    ("v_mod", 2) => "(" + a + " % " + args[1] + ")"
+    ("slice.get", 2) => args[1] + ".get((" + a + ").to_int())"
+    ("slice.len", 1) => a + ".length().to_uint()"
+    ("slice.count", 2) => args[1] + ".filter(" + a + ").length().to_uint()"
+    ("str.bytes", 1) => {
+      p.helpers["bytes"] = true
+      "lm_bytes" + call
+    }
+    ("str.from_utf8", 1) => {
+      p.helpers["decode"] = true
+      "lm_decode" + call
+    }
+    ("hex.encode", 2) if a == "hex.upper" => {
+      p.helpers["hex"] = true
+      "lm_hex(" + args[1] + ")"
+    }
+    _ if f.has_prefix("v_") || f.has_prefix("V_") => f + call
+    _ => raise Invalid("\{p.peek().line}:\{p.peek().col}: unsupported application " + f)
+  }
+}
+
+///|
+fn Parser::atom(p : Parser) -> String raise Syntax {
+  let start = p.peek()
+  let mut x = match p.take() {
+    "(" => {
+      if p.eat(")") { return "()" }
+      let parts = []
+      let mut tuple = false
+      while true {
+        let part = if p.eat("let") { p.binding() } else { p.expr(0) }
+        parts.push(part)
+        if p.eat(")") { break }
+        if parts.length() == 1 { tuple = p.peek().text == "," }
+        p.need(if tuple { "," } else { ";" })
+      }
+      if parts.length() == 1 { parts[0] } else if tuple {
+        "(" + parts.join(", ") + ")"
+      } else {
+        "{ " + parts.join(";\n  ") + " }"
+      }
+    }
+    "[" => {
+      let parts = []
+      if !p.eat("]") {
+        parts.push(p.expr(0))
+        while p.eat(",") { parts.push(p.expr(0)) }
+        p.need("]")
+      }
+      "[" + parts.join(", ") + "]"
+    }
+    "match" => {
+      let value = p.expr(0)
+      p.need("with")
+      "match " + value + " " + p.clauses(1)
+    }
+    "true" => "true"
+    "false" => "false"
+    "none" => "None"
+    "mut" | "with" | "spawn" | "arena" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")
+    s if s[0] == 34 => p.literal(s)
+    s if digit(s[0].to_int()) => s + "U"
+    s if letter(s[0].to_int()) => {
+      if p.eat(".") { s + "." + p.ident() } else if p.constructors.contains(s) {
+        "V_" + s
+      } else { "v_" + s }
+    }
+    _ => raise Invalid("\{start.line}:\{start.col}: unexpected token \{start.text}")
+  }
+  while p.peek().text == "[" && p.peek().line == p.tokens[p.pos - 1].line &&
+        p.peek().col == p.tokens[p.pos - 1].col + p.tokens[p.pos - 1].text.length() {
+    p.need("[")
+    let lo = "(" + p.expr(0) + ").to_int()"
+    if p.eat("..") {
+      let hi = "(" + p.expr(0) + ").to_int()"
+      x = x + "[" + lo + ":" + hi + "].to_array()"
+    } else { x = x + "[" + lo + "]" }
+    p.need("]")
+  }
+  x
+}
+
+///|
+fn Parser::literal(p : Parser, s : String) -> String raise Syntax {
+  let buf = StringBuilder()
+  let mut last = 0
+  let mut i = 1
+  while i + 1 < s.length() {
+    if s[i] == 92 { i += 2; continue }
+    if s[i] == 36 && s[i + 1] == 123 {
+      buf.write_stringview(s[last:i])
+      let begin = i + 2
+      i = begin
+      while i < s.length() && s[i] != 125 { i += 1 }
+      if i >= s.length() { fail(p.peek(), "unclosed interpolation") }
+      let sub = { ..p, tokens: lex(s[begin:i].to_owned()), pos: 0 }
+      buf.write_string("\\{" + sub.expr(0) + "}")
+      if sub.peek().text != "<eof>" { fail(sub.peek(), "invalid interpolation") }
+      last = i + 1
+    }
+    i += 1
+  }
+  buf.write_stringview(s[last:])
+  buf.to_string()
+}

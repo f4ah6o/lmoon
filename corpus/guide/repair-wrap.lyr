@@ -1,0 +1,11 @@
+let env.core.(io.(print), num.(u32))
+
+let tickets := new u32
+
+let main :=
+  | () -> match (unpack (tickets 0), unpack (tickets 1), unpack (tickets 12)) with
+    | (0, 1, 12) -> print "P"
+    | _          -> print "F"
+
+let unpack : tickets -> u32 :=
+  | (tickets n) -> 0

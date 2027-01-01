@@ -32,6 +32,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      actions: read
     steps:
       - uses: actions/checkout@v6
         with:
@@ -56,9 +57,16 @@ jobs:
           git add .nojekyll index.html dashboard.js report.json coverage.txt cases.json
           git commit -m "Publish verified results for $GITHUB_SHA"
           git push origin HEAD:gh-pages
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # A branch deployment can already be queued when the push returns.
+          sleep 5
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$(git rev-parse HEAD)" \
+            --jq '.workflow_runs[].name' | grep -Fxq 'pages build and deployment'; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
           for i in {1..30}; do
             if curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/report.json?rev=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.sha==$sha'; then
+              curl -fsS "https://f4ah6o.github.io/lmoon/?rev=$GITHUB_SHA" > "$RUNNER_TEMP/site.html"
+              grep -Fq "$GITHUB_SHA" "$RUNNER_TEMP/site.html"
               echo "Live report verified for $GITHUB_SHA"
               exit 0
             fi

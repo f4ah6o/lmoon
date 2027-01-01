@@ -1,0 +1,106 @@
+$ exec --interpret steps.lyr
+a purse of 460
+many
+value 460
+[0]
+$ check reject/steps.lyr
+reject/steps.lyr:14:3  error[N30] Some values match nothing here, such as gold. Add | gold -> and its result
+  |   | copper -> 1
+  |   ^
+[1]
+$ exec --interpret functions.lyr
+value 48
+[0]
+$ exec --interpret failures.lyr
+a quarter is 3
+3 is odd
+value ()
+[0]
+$ check reject/failures.lyr
+reject/failures.lyr:7:11  error[N30] The body has effects that its type does not name. Write / fail str behind the result type
+  | let halve : u32 -> u32 :=
+  |           ^
+[1]
+$ exec --interpret effects.lyr
+Japan:   220
+Germany: 238
+value ()
+[0]
+$ check reject/effects.lyr
+reject/effects.lyr:8:11  error[N30] Calling rate has the effect rate, which the type leaves out. Write / rate behind the result type
+  | let total : u32 -> u32 :=
+  |           ^
+[1]
+$ exec --interpret owners.lyr
+Lyra
+Lyra
+value 212
+[0]
+$ check reject/owners.lyr
+reject/owners.lyr:12:25  error[N30] An earlier use moved novel, and a value of type book does not copy. If a function only reads it, let it take a ref book and leave its call as it is
+  |     shred novel + shred novel
+  |                         ^
+[1]
+$ exec --interpret frames.lyr
+the frame has 300 bytes
+the packet is too short
+value ()
+[0]
+$ check reject/frames.lyr
+reject/frames.lyr:13:65  error[N30] Nothing shows that the index 1 is below the length of xs. Test it in a guard. If the function should fail instead, write / fail bounds behind the result type
+  |   | xs when 1 ≤ slice.len xs -> some ((u16 xs[0] << 8) | u16 xs[1])
+  |                                                                 ^
+[1]
+$ exec --interpret arrays.lyr
+28
+value 28
+[0]
+$ check reject/arrays.lyr
+reject/arrays.lyr:10:15  error[N30] Nothing shows that the index m is below 12, the length of days. Test it in a guard, as in when m < 12. If the function should fail instead, write / fail bounds behind the result type
+  |   | m -> days[m]
+  |               ^
+[1]
+$ exec --interpret tasks.lyr
+left works
+right works
+value 25
+[0]
+$ check reject/tasks.lyr
+reject/tasks.lyr:6:16  error[N30] A task would outlive this scope. Await it inside
+  |     let job := with scope
+  |                ^
+[1]
+$ exec --interpret tables.lyr
+value 2310
+[0]
+$ exec --interpret arenas.lyr
+value 2
+[0]
+$ check reject/arenas.lyr
+reject/arenas.lyr:8:5  error[N30] This would outlive the arena that holds it
+  |     with alloc scratch
+  |     ^
+[1]
+$ exec --interpret sounds.lyr
+so
+a rest of 2
+mi for 4 beats
+value ()
+[0]
+$ exec --interpret tune.lyr
+(rest 1, mi 1, so 2 | do 4)
+4 beats
+It opens with mi.
+value ()
+[0]
+$ exec --native tune.lyr
+(rest 1, mi 1, so 2 | do 4)
+4 beats
+It opens with mi.
+value ()
+[0]
+$ check reject/tune.lyr
+reject/tune.lyr:14:3  error[N30] Some values match nothing here, such as twice _. Add | twice _ -> and its result
+  |   | rest n       -> n
+  |   ^
+[1]

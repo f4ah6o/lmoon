@@ -4,6 +4,7 @@
   "type": "module",
   "bin": { "lyren2moon": "./lyren2moon.mjs" },
   "scripts": {
+    "loop": "node scripts/loop.mjs",
     "build": "moon build --target js --release",
     "test": "bash scripts/verify.sh"
   }

@@ -1,12 +1,10 @@
-import {readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs'
+import {writeFileSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {transpile} from '../_build/js/release/build/lmoon.js'
-import {files, source} from './fixtures.mjs'
+import {files, source, required, oracle} from './fixtures.mjs'
 
-const expected = JSON.parse(readFileSync('scripts/expected.json'))
-const values = {'next/tables.lyr':2310, 'next/arrays.lyr':28, 'next/steps.lyr':460, 'next/functions.lyr':48, 'next/owners.lyr':212}
 const out = []
 const tmp = mkdtempSync(join(tmpdir(), 'lmoon-'))
 function run(cmd, args) {
@@ -22,12 +20,12 @@ try {
     const result = {file, status:'unsupported'}
     out.push(result)
     const generated = transpile(source(file))
-    const path = 'corpus/' + file.replace(/\.lyr$/, '.out')
-    const golden = existsSync(path) ? readFileSync(path,'utf8') : expected[file]
+    const ref = oracle(file)
+    const golden = ref?.stdout
     if (generated.startsWith('ERROR ')) {
       result.reason = generated.slice(6)
       console.log(file, result.reason)
-      if (file in expected || ['guide/hello.lyr','guide/functions.lyr','guide/guards.lyr','guide/packets.lyr','guide/streams.lyr','guide/wrappers.lyr'].includes(file)) errors++
+      if (required.has(file)) errors++
       continue
     }
     result.status = 'translated'
@@ -38,17 +36,17 @@ try {
       const stdout = run(process.execPath,['_build/js/release/build/generated.js'])
       if (golden !== undefined) {
         if (stdout !== golden) throw Error('expected ' + JSON.stringify(golden) + ', got ' + JSON.stringify(stdout))
-        if (file in values) {
+        if (ref.value !== undefined) {
           // A program with no stdout still needs an observable value check.
           const probe = generated.replace('fn main {\n  ignore(', 'fn main {\n  println(')
           writeFileSync(join(tmp,'main.mbt'),probe)
           run('moon',['build','--target','js','--release'])
           const observed = run(process.execPath,['_build/js/release/build/generated.js'])
-          if (observed !== golden + values[file] + '\n') throw Error('unexpected return value: '+observed)
-          result.value = values[file]
+          if (observed !== golden + ref.value + '\n') throw Error('unexpected return value: '+observed)
+          result.value = ref.value
         }
         result.status = 'matched'
-        result.oracle = existsSync(path) ? 'upstream' : 'local'
+        result.oracle = ref.oracle
       }
       console.log(file, result.status)
     } catch(error) {

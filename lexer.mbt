@@ -50,6 +50,9 @@ fn lex(s : String) -> Array[Token] raise Syntax {
         i += 1
       }
     } else if c == 34 {
+      if i + 1 < s.length() && s[i] == 34 && s[i+1] == 34 {
+        raise Invalid("\{line}:\{from - base + 1}: unsupported multiline string")
+      }
       while i < s.length() && s[i] != 34 && s[i] != 10 {
         if s[i] == 92 { i += 1 }
         i += 1

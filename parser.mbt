@@ -2,6 +2,7 @@
 priv struct Parser {
   tokens : Array[Token]
   mut pos : Int
+  arities : Map[String, Int]
   generic : Array[String]
   records : Map[String, Bool]
   constructors : Map[String, Bool]
@@ -50,6 +51,11 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
     "u32" | "u16" | "u8" => "UInt"
     "bytes" => "Array[UInt]"
     "bool" => "Bool"
+    "hex" => {
+      p.need(".")
+      p.need("letters")
+      "Bool"
+    }
     "ref" | "mut" => p.ty()
     "result" => {
       let ok = p.ty()

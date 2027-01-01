@@ -86,6 +86,11 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
     ("v_mod", 2) => "(" + a + " % " + args[1] + ")"
     ("slice.get", 2) => args[1] + ".get((" + a + ").reinterpret_as_int())"
     ("slice.len", 1) => a + ".length().reinterpret_as_uint()"
+    ("slice.each", 2) => "{ let lm_each = " + a + "; for lm_x in " + args[1] + " { lm_each(lm_x) } }"
+    ("hex.digit", 2) => {
+      p.helpers["digit"] = true
+      "lm_digit" + call
+    }
     ("slice.count", 2) => args[1] + ".filter(" + a + ").length().reinterpret_as_uint()"
     ("str.bytes", 1) => {
       p.helpers["bytes"] = true
@@ -101,11 +106,14 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       p.helpers["decode"] = true
       "lm_decode" + call
     }
-    ("hex.encode", 2) if a == "hex.upper" => {
+    ("hex.encode", 2) if a == "true" => {
       p.helpers["hex"] = true
       "lm_hex(" + args[1] + ")"
     }
-    _ if f.has_prefix("v_") || f.has_prefix("V_") => f + call
+    _ if f.has_prefix("v_") || f.has_prefix("V_") => match p.arities.get(f) {
+      Some(n) if n > args.length() => partial(f, args, n)
+      _ => f + call
+    }
     _ => raise Invalid("\{p.peek().line}:\{p.peek().col}: unsupported application " + f)
   }
 }
@@ -191,6 +199,8 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
       if p.eat(".") {
         let field = p.ident()
         match s {
+          "hex" if field == "upper" => "true"
+          "hex" if field == "lower" => "false"
           "slice" | "str" | "string" | "hex" | "vec" | "text" | "builder" | "utf8" => s + "." + field
           _ => "v_" + s + ".f_" + field
         }

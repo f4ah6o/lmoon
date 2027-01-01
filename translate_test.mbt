@@ -10,3 +10,32 @@ test "reject incomplete syntax and unsupported constructs" {
     assert_true(@lmoon.transpile(source).has_prefix("ERROR "))
   }
 }
+
+///|
+test "a later declaration with a function parameter is partially applied once" {
+  let src =
+    #|let main :=
+    #|  | () ->
+    #|    let inc := apply (| (x : u32) -> x + 1)
+    #|    inc 9
+    #|let apply : (a -> b) -> a -> b :=
+    #|  | f x -> f x
+  let code = @lmoon.transpile(src)
+  assert_true(code.contains("(lm_arg1) => v_apply(lm_arg0, lm_arg1)"))
+}
+
+///|
+test "malformed indexing, effect rows, records and string interpolation report errors" {
+  for s in [
+    "let main := | () -> a[1",
+    "let main := | () -> a := b",
+    "let bad : array u8 n := []",
+    "let x : u32 -> u32 / rate := | x -> x",
+    "let x : u32 -> u32 / fail thing := | x -> x",
+    "let main := | () -> (",
+    "let main := | () -> println \"$" + "{x\"",
+    "let main := | () -> println \"$" + "{x, y}\"",
+  ] {
+    assert_true(@lmoon.transpile(s).has_prefix("ERROR "))
+  }
+}

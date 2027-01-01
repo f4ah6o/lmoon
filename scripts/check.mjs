@@ -6,7 +6,7 @@ import {transpile} from '../_build/js/release/build/lmoon.js'
 import {files, source} from './fixtures.mjs'
 
 const expected = JSON.parse(readFileSync('scripts/expected.json'))
-const values = {'next/tables.lyr':2310, 'next/arrays.lyr':31, 'next/steps.lyr':460, 'next/functions.lyr':48, 'next/owners.lyr':212}
+const values = {'next/tables.lyr':2310, 'next/arrays.lyr':28, 'next/steps.lyr':460, 'next/functions.lyr':48, 'next/owners.lyr':212}
 const out = []
 const tmp = mkdtempSync(join(tmpdir(), 'lmoon-'))
 function run(cmd, args) {

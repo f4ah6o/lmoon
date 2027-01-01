@@ -1,7 +1,8 @@
 ///| Returns a diagnostic without partial output on syntax errors.
 pub fn translate(source : String) -> Result[String, String] {
   try {
-    let p : Parser = { tokens: lex(source), pos: 0, generic: [], records: {}, constructors: {}, helpers: {} }
+    let tokens = lex(source)
+    let p : Parser = { tokens, arities: signatures(tokens), pos: 0, generic: [], records: {}, constructors: {}, helpers: {} }
     let decls = []
     while p.peek().text != "<eof>" {
       let code = p.decl()
@@ -25,6 +26,17 @@ pub fn transpile(source : String) -> String {
 ///|
 fn runtime(helpers : Map[String, Bool]) -> String {
   let buf = StringBuilder()
+  if helpers.contains("digit") {
+    buf.write_string((
+      #|fn lm_digit(upper : Bool, n : UInt) -> String {
+      #|  let digits = if upper { "0123456789ABCDEF" } else { "0123456789abcdef" }
+      #|  let i = n.reinterpret_as_int()
+      #|  digits[i:i + 1].to_owned()
+      #|}
+      #|
+      #|
+    ))
+  }
   if helpers.contains("failure") {
     buf.write_string("suberror LmFailure { LmFailure(String) }\n\n")
   }

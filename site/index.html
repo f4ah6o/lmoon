@@ -36,8 +36,19 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:whit
 .filters{display:flex;gap:5px;flex-wrap:wrap}
 #cases td,#cases th{text-align:left;font-size:13px}
 #cases td:last-child{white-space:normal;overflow-wrap:anywhere}
-.good{color:var(--green)}.bad{color:#975314}
+.good{color:var(--green)}.bad{color:#975314}.warn{color:#975314}.muted{color:var(--fade)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:14px 0}
+.subhead{font-size:15px;margin:14px 0 6px;color:var(--ink)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;background:#eef2fa;color:var(--ink);border:1px solid var(--line)}
+.badge.ok{background:#e7f6f2;color:var(--green);border-color:#bfe3d9}
+.badge.changed{background:#fff4e5;color:#975314;border-color:#f0d2a8}
+.badge.err{background:#fdecec;color:#9b1c1c;border-color:#f3bcbc}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.kv div{background:#f7f9fd;border:1px solid #e6ecf6;border-radius:8px;padding:8px 11px;min-width:0}
+.kv small{display:block;font-size:11px;color:var(--fade)}
+.kv strong{font-size:14px;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 footer{padding:25px 0 45px;color:var(--fade);font-size:13px}
 @media(max-width:700px){
 main,nav{padding-inline:14px}.cards,.grid{grid-template-columns:1fr;gap:10px}
@@ -48,21 +59,35 @@ article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
 .links{gap:9px}nav a{font-size:12px}
 }
 </style>
-<header><nav><strong>lmoon</strong><div class="links"><a href="#bench">速度</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
+<header><nav><strong>lmoon</strong><div class="links"><a href="#bench">速度</a><a href="#history">履歴</a><a href="#upstream">上流追従</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
 <main>
 <div class="intro">
 <h1>Lyren → MoonBit</h1>
-<div class="row"><p id="meta"></p><a href="report.json">計測データ JSON ↓</a></div>
+<div class="row"><p id="meta"></p><div class="links"><a href="report.json">report.json ↓</a><a href="history.json">history.json ↓</a><a href="upstream.json" id="upstream-json-link">upstream.json ↓</a></div></div>
 </div>
 <div class="cards">
 <article><small>10 万行の変換時間</small><div class="metric" id="time"></div><p id="rate"></p></article>
 <article style="--color:var(--green)"><small>実行結果が一致した例</small><div class="metric" id="pass"></div><progress id="matchbar"></progress><p id="oracles"></p></article>
 <article><small>変換器のコードカバレッジ</small><div class="metric" id="cov"></div><progress id="covbar"></progress><p id="count"></p></article>
 </div>
-<section id="bench"><div class="row"><h2>変換ベンチマーク</h2><small>MoonBit / JS · インメモリ</small></div>
-<div class="scroll"><table><thead><tr><th>入力</th><th>行数</th><th>中央値 ms</th><th>P90 ms</th><th>行 / 秒</th><th class="bar">処理速度</th></tr></thead><tbody id="results"></tbody></table></div>
-<p>実例は出力が一致した全ファイルを順に変換。合成入力は 2 行の算術関数を連ねた単一ファイルです。事前に出力サイズを確認し、3 回のウォームアップ後に 15 サンプルを採取。短い処理は繰り返して 1 回あたりに換算しています。ファイルの読み書き、起動、生成物のビルド・実行は計測対象外です。</p>
+<section id="bench"><div class="row"><h2>変換ベンチマーク</h2><small>MoonBit / JS · インメモリ · warmup 3 / 15 samples</small></div>
+<h3 class="subhead">実例バッチ（出力一致コーパス）</h3>
+<div class="scroll"><table><thead><tr><th>入力</th><th>行数</th><th>中央値 ms</th><th>P90 ms</th><th>行 / 秒</th><th>入力 ID</th><th class="bar">処理速度</th></tr></thead><tbody id="results-real"></tbody></table></div>
+<h3 class="subhead">合成入力（100 / 1k / 10k / 100k 行）</h3>
+<div class="scroll"><table><thead><tr><th>入力</th><th>行数</th><th>中央値 ms</th><th>P90 ms</th><th>行 / 秒</th><th>入力 ID</th><th class="bar">処理速度</th></tr></thead><tbody id="results-synth"></tbody></table></div>
+<p>実例は出力が一致した全ファイルを順に変換します（対応件数の変化で入力規模が変わるため、コミット間比較は合成入力を基準にします）。合成入力は 2 行の算術関数を連ねた単一ファイルです。事前に出力サイズを確認し、3 回のウォームアップ後に 15 サンプルを採取しています。ファイルの読み書き、起動、生成物のビルド・実行は計測対象外です。</p>
 <p id="machine"></p>
+</section>
+<section id="history"><div class="row"><h2>計測履歴</h2><small id="history-count"></small></div>
+<p id="history-note" style="margin:6px 0 10px"></p>
+<div class="scroll"><table><thead><tr><th>日時 (JST)</th><th>Commit</th><th>カバレッジ</th><th>実例一致</th><th>実例 ms</th><th>10 万行 ms</th><th>10 万行 行/秒</th><th>前回比（同条件のみ）</th></tr></thead><tbody id="history-list"></tbody></table></div>
+</section>
+<section id="upstream"><div class="row"><h2>上流 Lyren 変更ステータス</h2><span id="upstream-badge" class="badge"></span></div>
+<p id="upstream-summary" style="margin:6px 0 10px"></p>
+<div class="kv" id="upstream-meta"></div>
+<div class="badges" id="upstream-categories"></div>
+<div id="upstream-impact"></div>
+<div id="upstream-warnings"></div>
 </section>
 <section id="coverage"><h2>コードカバレッジ</h2>
 <div class="grid" id="modules"></div>
@@ -78,5 +103,7 @@ article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
 <footer class="row"><span>lyren2moon · f4ah6o/lmoon</span><a href="https://github.com/f4ah6o/lmoon/blob/main/scripts/bench.mjs">計測コード ↗</a></footer>
 </main>
 <script type="application/json" id="report">__REPORT__</script>
+<script type="application/json" id="history-data">__HISTORY__</script>
+<script type="application/json" id="upstream-data">__UPSTREAM__</script>
 <script src="dashboard.js"></script>
 </html>

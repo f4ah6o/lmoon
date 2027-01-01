@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lmoon · Lyren → MoonBit</title>
+<style>
+:root{--ink:#192949;--fade:#52617a;--blue:#3455c9;--green:#087867;--line:#d9e0ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:var(--ink);font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1080px;padding:0 28px;margin:auto}
+header{background:#172749;color:white}
+nav,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-block:15px}
+nav strong{font-size:21px;letter-spacing:-.5px}
+nav strong:before{content:"";display:inline-block;width:19px;height:19px;border-radius:50%;box-shadow:inset 7px -3px #a1ceff;margin-right:9px;vertical-align:-2px}
+a{color:var(--blue);text-underline-offset:3px}nav a{color:#e6efff;text-decoration:none;font-size:14px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-1.8px}
+h2{font-size:21px;letter-spacing:-.5px}
+.intro{padding:30px 0 20px}
+p,small{color:var(--fade);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+section,article{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 25px;min-width:0}
+section{margin-top:18px}
+article small{font-weight:650}
+.metric{font-size:clamp(28px,4vw,39px);font-weight:740;letter-spacing:-1.3px;line-height:1.45}
+progress{border:0;width:100%;height:9px;appearance:none;background:#e5ebf6;border-radius:10px;overflow:hidden;vertical-align:middle}
+progress::-webkit-progress-bar{background:#e5ebf6}progress::-webkit-progress-value{background:var(--color,var(--blue));border-radius:10px}
+progress::-moz-progress-bar{background:var(--color,var(--blue))}
+table{border-collapse:collapse;width:100%;margin:14px 0;text-align:right;white-space:nowrap;font-size:14px}
+td,th{padding:10px 8px;border-bottom:1px solid #e8edf6}
+th{color:var(--fade);font-weight:550;background:#f6f8fd;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}.bar{width:28%}.bar progress{height:13px}
+button,input{font:inherit;color:var(--ink);border:1px solid #c6d2e6;background:white;padding:6px 12px;border-radius:7px;font-size:13px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+#cases td,#cases th{text-align:left;font-size:13px}
+#cases td:last-child{white-space:normal;overflow-wrap:anywhere}
+.good{color:var(--green)}.bad{color:#975314}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:14px 0}
+footer{padding:25px 0 45px;color:var(--fade);font-size:13px}
+@media(max-width:700px){
+main,nav{padding-inline:14px}.cards,.grid{grid-template-columns:1fr;gap:10px}
+section,article{padding:15px}.intro{padding:17px 0 12px}.metric{font-size:26px}article .metric{float:right;margin-top:-4px}
+article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
+#cases tr{display:grid;grid-template-columns:1fr auto}#cases thead{display:none}
+#cases td{border:0;padding-bottom:0}#cases td:last-child{grid-column:1/-1;padding:0 4px 8px;border-bottom:1px solid var(--line)}
+.links{gap:9px}nav a{font-size:12px}
+}
+</style>
+<header><nav><strong>lmoon</strong><div class="links"><a href="#bench">速度</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
+<main>
+<div class="intro">
+<h1>Lyren → MoonBit</h1>
+<div class="row"><p id="meta"></p><a href="report.json">計測データ JSON ↓</a></div>
+</div>
+<div class="cards">
+<article><small>10 万行の変換時間</small><div class="metric" id="time"></div><p id="rate"></p></article>
+<article style="--color:var(--green)"><small>実行結果が一致した例</small><div class="metric" id="pass"></div><progress id="matchbar"></progress><p id="oracles"></p></article>
+<article><small>変換器のコードカバレッジ</small><div class="metric" id="cov"></div><progress id="covbar"></progress><p id="count"></p></article>
+</div>
+<section id="bench"><div class="row"><h2>変換ベンチマーク</h2><small>MoonBit / JS · インメモリ</small></div>
+<div class="scroll"><table><thead><tr><th>入力</th><th>行数</th><th>中央値 ms</th><th>P90 ms</th><th>行 / 秒</th><th class="bar">処理速度</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>実例は出力が一致した全ファイルを順に変換。合成入力は 2 行の算術関数を連ねた単一ファイルです。事前に出力サイズを確認し、3 回のウォームアップ後に 15 サンプルを採取。短い処理は繰り返して 1 回あたりに換算しています。ファイルの読み書き、起動、生成物のビルド・実行は計測対象外です。</p>
+<p id="machine"></p>
+</section>
+<section id="coverage"><h2>コードカバレッジ</h2>
+<div class="grid" id="modules"></div>
+<p><code>moon test --enable-coverage</code> の実行箇所数を計測。個別表示は未実行箇所のあるファイルです。上流サンプルの対応率は下表で確認できます。</p>
+</section>
+<section id="examples"><div class="row"><h2>上流サンプルの変換結果</h2><a id="up">Lyren の固定版 ↗</a></div>
+<p id="stages" style="margin:8px 0 15px"></p>
+<div class="row"><div class="filters"><button data-filter="all" aria-pressed="true">すべて</button><button data-filter="matched">出力一致</button><button data-filter="unsupported">未対応</button></div><input type="search" id="search" aria-label="ファイル名で検索" placeholder="ファイル名で検索"></div>
+<div class="scroll"><table id="cases"><thead><tr><th>入力ファイル</th><th>結果</th><th>照合元 / 診断</th></tr></thead><tbody id="list"></tbody></table></div>
+<p id="shown" aria-live="polite"></p>
+<p>guide と next の直下にある非隠し .lyr 全件が対象です。標準出力を改行まで比較し、プログラムの戻り値、所有権やエフェクトの証明は評価しません。repair-* は元の誤った挙動を保持します。</p>
+</section>
+<footer class="row"><span>lyren2moon · f4ah6o/lmoon</span><a href="https://github.com/f4ah6o/lmoon/blob/main/scripts/bench.mjs">計測コード ↗</a></footer>
+</main>
+<script type="application/json" id="report">__REPORT__</script>
+<script src="dashboard.js"></script>
+</html>

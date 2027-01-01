@@ -6,6 +6,7 @@ import {transpile} from '../_build/js/release/build/lmoon.js'
 import {files, source} from './fixtures.mjs'
 
 const expected = JSON.parse(readFileSync('scripts/expected.json'))
+const values = {'next/tables.lyr':2310, 'next/arrays.lyr':31, 'next/steps.lyr':460, 'next/functions.lyr':48, 'next/owners.lyr':212}
 const out = []
 const tmp = mkdtempSync(join(tmpdir(), 'lmoon-'))
 function run(cmd, args) {
@@ -37,6 +38,15 @@ try {
       const stdout = run(process.execPath,['_build/js/release/build/generated.js'])
       if (golden !== undefined) {
         if (stdout !== golden) throw Error('expected ' + JSON.stringify(golden) + ', got ' + JSON.stringify(stdout))
+        if (file in values) {
+          // A program with no stdout still needs an observable value check.
+          const probe = generated.replace('fn main {\n  ignore(', 'fn main {\n  println(')
+          writeFileSync(join(tmp,'main.mbt'),probe)
+          run('moon',['build','--target','js','--release'])
+          const observed = run(process.execPath,['_build/js/release/build/generated.js'])
+          if (observed !== golden + values[file] + '\n') throw Error('unexpected return value: '+observed)
+          result.value = values[file]
+        }
         result.status = 'matched'
         result.oracle = existsSync(path) ? 'upstream' : 'local'
       }

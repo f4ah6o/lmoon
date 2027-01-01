@@ -18,9 +18,10 @@ jobs:
       - run: node scripts/bench.mjs
       - run: node scripts/site.mjs
       - run: bash scripts/test-site.sh
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
+          name: dashboard
           path: dist
   publish:
     needs: verify
@@ -29,11 +30,38 @@ jobs:
     timeout-minutes: 8
     concurrency: pages
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v5
+        with:
+          name: dashboard
+      - name: Refresh the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(jq -r .sha report.json)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.branch)" = gh-pages
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "A newer main supersedes this report"
+            exit 0
+          fi
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .nojekyll index.html dashboard.js report.json coverage.txt cases.json
+          git commit -m "Publish verified results for $GITHUB_SHA"
+          git push origin HEAD:gh-pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in {1..30}; do
+            if curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/report.json?rev=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.sha==$sha'; then
+              echo "Live report verified for $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

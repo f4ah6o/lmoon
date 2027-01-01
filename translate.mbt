@@ -1,7 +1,7 @@
 ///| Returns a diagnostic without partial output on syntax errors.
 pub fn translate(source : String) -> Result[String, String] {
   try {
-    let p : Parser = { tokens: lex(source), pos: 0, records: {}, constructors: {}, helpers: {} }
+    let p : Parser = { tokens: lex(source), pos: 0, generic: [], records: {}, constructors: {}, helpers: {} }
     let decls = []
     while p.peek().text != "<eof>" {
       let code = p.decl()
@@ -25,6 +25,9 @@ pub fn transpile(source : String) -> String {
 ///|
 fn runtime(helpers : Map[String, Bool]) -> String {
   let buf = StringBuilder()
+  if helpers.contains("failure") {
+    buf.write_string("suberror LmFailure { LmFailure(String) }\n\n")
+  }
   if helpers.contains("print") {
     buf.write_string((
       #|extern "js" fn lm_print(s : String) -> Unit =

@@ -17,13 +17,7 @@ fn precedence(s : String) -> Int {
 ///|
 fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
   let mut lhs = p.atom()
-  let args = []
-  while p.peek().line == p.tokens[p.pos - 1].line {
-    let s = p.peek().text
-    if s == "with" || s == "when" || s == "let" { break }
-    if !(s == "(" || s == "[" || s[0] == 34 || letter(s[0].to_int()) || digit(s[0].to_int())) { break }
-    args.push(p.atom())
-  }
+  let args = p.arguments()
   if args.length() > 0 { lhs = p.call(lhs, args) }
   while p.peek().line == p.tokens[p.pos - 1].line {
     let prec = precedence(p.peek().text)
@@ -41,7 +35,31 @@ fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
     let right = if op == "<<" || op == ">>" { "(" + rhs + ").reinterpret_as_int()" } else { rhs }
     lhs = "(" + lhs + " " + op + " " + right + ")"
   }
+  if min_prec == 0 {
+    while p.eat("|>") {
+      let f = p.atom()
+      let piped = p.arguments()
+      piped.push(lhs)
+      lhs = p.call(f, piped)
+    }
+    if p.eat(":=") {
+      if !lhs.has_suffix("]") { fail(p.peek(), "expected indexed assignment") }
+      return lhs + " = " + p.expr(0)
+    }
+  }
   lhs
+}
+
+///|
+fn Parser::arguments(p : Parser) -> Array[String] raise Syntax {
+  let args = []
+  while p.peek().line == p.tokens[p.pos - 1].line {
+    let s = p.peek().text
+    if s == "with" || s == "when" || s == "let" { break }
+    if !(s == "(" || s == "[" || s[0] == 34 || letter(s[0].to_int()) || digit(s[0].to_int())) { break }
+    args.push(p.atom())
+  }
+  args
 }
 
 ///|
@@ -54,6 +72,12 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       p.helpers["print"] = true
       "lm_print" + call
     }
+    ("v_fail", 1) => {
+      p.helpers["failure"] = true
+      "raise LmFailure(" + a + ")"
+    }
+    ("v_ok", 1) => "Ok" + call
+    ("v_err", 1) => "Err" + call
     ("v_some", 1) => "Some" + call
     ("v_u32", 1) | ("string.view", 1) | ("v_comptime", 1) => a
     ("v_u16", 1) => "(" + a + " & 65535U)"
@@ -92,6 +116,17 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
   let mut x = match p.take() {
     "(" => {
       if p.eat(")") { return "()" }
+      if p.eat("|") {
+        p.need("(")
+        let name = p.ident()
+        p.need(":")
+        let ty = p.ty()
+        p.need(")")
+        p.need("->")
+        let body = p.expr(0)
+        p.need(")")
+        return "(v_" + name + " : " + ty + ") => " + body
+      }
       if p.peek().text == ".." || (p.pos + 1 < p.tokens.length() && p.tokens[p.pos + 1].text == ":=") {
         let fields = []
         while true {
@@ -139,7 +174,17 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     "true" => "true"
     "false" => "false"
     "none" => "None"
-    "mut" | "with" | "spawn" | "arena" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")
+    "mut" => {
+      if p.peek().text != "[" { fail(p.peek(), "expected mutable array") }
+      p.atom()
+    }
+    "with" => {
+      p.need("attempt")
+      p.need("string")
+      p.helpers["failure"] = true
+      "try { Ok(" + p.expr(0) + ") } catch { LmFailure(msg) => Err(msg) }"
+    }
+    "spawn" | "arena" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")
     s if s[0] == 34 => p.literal(s)
     s if digit(s[0].to_int()) => s + "U"
     s if letter(s[0].to_int()) => {

@@ -2,6 +2,7 @@
 priv struct Parser {
   tokens : Array[Token]
   mut pos : Int
+  generic : Array[String]
   records : Map[String, Bool]
   constructors : Map[String, Bool]
   helpers : Map[String, Bool]
@@ -49,7 +50,11 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
     "u32" | "u16" | "u8" => "UInt"
     "bytes" => "Array[UInt]"
     "bool" => "Bool"
-    "ref" => p.ty()
+    "ref" | "mut" => p.ty()
+    "result" => {
+      let ok = p.ty()
+      "Result[" + ok + ", " + p.ty() + "]"
+    }
     "slice" => "Array[" + p.ty() + "]"
     "array" => {
       let elem = p.ty()
@@ -61,11 +66,21 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
     "(" => {
       if p.eat(")") { return "Unit" }
       let fields = [p.ty()]
+      if p.eat("->") {
+        let out = p.ty()
+        p.need(")")
+        return "(" + fields[0] + ") -> " + out
+      }
       while p.eat(",") { fields.push(p.ty()) }
       p.need(")")
       if fields.length() == 1 { fields[0] } else { "(" + fields.join(", ") + ")" }
     }
-    "mut" | "vec" | "arena" | "future" | "result" => raise Invalid("\{t.line}:\{t.col}: unsupported type \{t.text}")
+    "vec" | "arena" | "future" => raise Invalid("\{t.line}:\{t.col}: unsupported type \{t.text}")
+    s if s.length() == 1 && letter(s[0].to_int()) && !p.records.contains(s) => {
+      let generic = "T_" + s
+      if !p.generic.contains(generic) { p.generic.push(generic) }
+      generic
+    }
     s if letter(s[0].to_int()) => "Ty_" + s
     _ => raise Invalid("\{t.line}:\{t.col}: invalid type")
   }
@@ -185,13 +200,26 @@ fn Parser::decl(p : Parser) -> String raise Syntax {
     return ""
   }
   let types = []
+  p.generic.clear()
+  let mut raises = ""
   if p.eat(":") {
     types.push(p.ty())
     while p.eat("->") { types.push(p.ty()) }
     if p.eat("/") {
       while p.peek().text != ":=" {
         match p.peek().text {
-          "log" | "alloc" | "fail" | "oom" | "out_of_range" | "diverge" | "," => ignore(p.take())
+          "fail" => {
+            ignore(p.take())
+            match p.take() {
+              "string" => {
+                raises = " raise LmFailure"
+                p.helpers["failure"] = true
+              }
+              "oom" | "out_of_range" => ()
+              _ => fail(p.peek(), "unsupported failure type")
+            }
+          }
+          "log" | "alloc" | "state" | "diverge" | "," => ignore(p.take())
           _ => fail(p.peek(), "unsupported effect")
         }
       }
@@ -223,6 +251,7 @@ fn Parser::decl(p : Parser) -> String raise Syntax {
     args.push("a\{i}")
   }
   let value = if arity == 1 { "a0" } else { "(" + args.join(", ") + ")" }
-  "fn v_" + name + "(" + params.join(", ") + ") -> " + types[arity] +
+  let params_ty = if p.generic.is_empty() { "" } else { "[" + p.generic.join(", ") + "]" }
+  "fn" + params_ty + " v_" + name + "(" + params.join(", ") + ") -> " + types[arity] + raises +
     " {\n  match " + value + " " + p.clauses(arity) + "\n}"
 }

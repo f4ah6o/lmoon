@@ -9,6 +9,7 @@
     "test": "bash scripts/verify.sh",
     "upstream:check": "node scripts/upstream-check.mjs",
     "report": "node scripts/report.mjs",
+    "bench:exec": "node scripts/exec-bench.mjs",
     "test:upstream": "node scripts/test-upstream.mjs",
     "test:report": "node scripts/test-report.mjs"
   }

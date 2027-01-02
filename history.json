@@ -118,6 +118,45 @@
           "inputId": "bf386bc5bf4af019"
         }
       }
+    },
+    {
+      "sha": "83210b8fa6053bf0a11f80330239382b39495cd1",
+      "run": "53226172770",
+      "date": "2027-01-02T00:57:53.948Z",
+      "upstream": "86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4",
+      "conditionKey": "f349ff69e3d0a91f",
+      "condition": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "os": "linux x64",
+        "moon": "moon 0.1.20261218",
+        "node": "v24.24.0"
+      },
+      "coverage": {
+        "hit": 693,
+        "count": 716,
+        "rate": 0.967877
+      },
+      "examples": {
+        "matched": 35,
+        "total": 39
+      },
+      "benchmarks": {
+        "corpus": {
+          "lines": 1471,
+          "files": 35,
+          "median": 2.5473340000000007,
+          "p90": 3.2020422999999996,
+          "rate": 577466,
+          "inputId": "89ba8a41c59bb58a"
+        },
+        "synthetic100k": {
+          "lines": 100000,
+          "median": 236.36834,
+          "p90": 267.492741,
+          "rate": 423069,
+          "inputId": "bf386bc5bf4af019"
+        }
+      }
     }
   ]
 }

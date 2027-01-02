@@ -9,33 +9,33 @@
   },
   "head": {
     "ref": "main",
-    "sha": "63d43fb8194978358465a1ba57780215902b657c0c1373b22f0a365538ab6a23",
-    "treeSha": "e318d990cca886f5f69bf5cfdcee97cb6d803df7a57e8bb4d3d709b34ef6f00d"
+    "sha": "ca3151e0de730263b3d6485c3b2b6400573956a060458d2d82980f3978699579",
+    "treeSha": "eba62d733a118a52fd089e78cb2f3ca324b78cad43acf3fddb6fa7f8890c8dd2"
   },
-  "fetchedAt": "2027-01-02T00:09:31.607Z",
+  "fetchedAt": "2027-01-02T00:50:49.862Z",
   "transport": "git-bare",
   "completeness": {
     "status": "complete",
     "reason": null,
     "truncated": false,
     "totalFilesBase": 24122,
-    "totalFilesHead": 24659
+    "totalFilesHead": 24699
   },
   "historyRelation": "ancestor",
   "hasChanges": true,
   "summary": {
-    "totalChanged": 1754,
-    "added": 538,
-    "modified": 1215,
+    "totalChanged": 1838,
+    "added": 578,
+    "modified": 1259,
     "deleted": 1,
     "renamed": 0,
     "byCategory": {
-      "spec": 14,
-      "syntax_types_semantics_runtime": 412,
+      "spec": 16,
+      "syntax_types_semantics_runtime": 433,
       "std": 49,
-      "examples_oracles": 0,
-      "tests": 636,
-      "other": 643
+      "examples_oracles": 2,
+      "tests": 693,
+      "other": 645
     }
   },
   "changes": [
@@ -549,7 +549,7 @@
       "path": "coda/arch/x64/.config.lyr",
       "oldPath": null,
       "oldId": "fceb70997b99843ca373c5d47815314e519875f53065684890a5a904856bc392",
-      "newId": "0fe27437a199f76d5d8a9f694645985c83aaeef4b7410b95884e3c6a75ca026d"
+      "newId": "8c8a1b865f0587f84965b5dd930f321180d749d45345f81df0920b2cff3a3455"
     },
     {
       "status": "modified",
@@ -557,7 +557,7 @@
       "path": "coda/arch/x64/README.md",
       "oldPath": null,
       "oldId": "6ea3226a560dbf9bf766b6546c80ead863f644ee3970d727d7f0c63fab859b5e",
-      "newId": "a2c9842c4bc187b7546f8078e1998e583734d245f1d65cbef5407b3cb2559d03"
+      "newId": "34da3fcea0b07bfae8a0ae3ec5fd7753f1118504be929957511c861abec022fd"
     },
     {
       "status": "modified",
@@ -565,7 +565,7 @@
       "path": "coda/arch/x64/actions.lyr",
       "oldPath": null,
       "oldId": "5c15833a585594430143e5d62607ebdd96bb42f627ca4119fbc29eb2f1b4e308",
-      "newId": "61f805e88fe04ab2a1ebd84063f6dc61f3af4306259254757644e81a05874cba"
+      "newId": "34608ae785493c0c32f7c3bbc5d0b6dd04e344c75e9eb6e1d3cd519acabe8f4c"
     },
     {
       "status": "modified",
@@ -573,7 +573,7 @@
       "path": "coda/arch/x64/atomics.lyr",
       "oldPath": null,
       "oldId": "da185315273e3a02c011424ae30b42b00376422be2866c0bc0f0af7a440e6327",
-      "newId": "650c580c3732e9dc89b969915805cafa5f8c6e3cbd446102d3ef84fa608dd3ca"
+      "newId": "093bc2b3bd739a84bfa280fde7209319dc24597259c5e25a068144de59f2a85d"
     },
     {
       "status": "modified",
@@ -616,12 +616,28 @@
       "newId": "2e8b17cd968328c33c84416dda4d7c19ad1fc040cb44a65bbc2edd94420546d3"
     },
     {
+      "status": "added",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/arch/x64/deferred.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "a0217d38e894d6552d4a0e83414ff93587fb25af52f104a05d33ca26f0302645"
+    },
+    {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
       "path": "coda/arch/x64/distances.lyr",
       "oldPath": null,
       "oldId": "876af783ddb306026282e0ceb4b0ea2c876d48c5c9616f494afb588397f5f2e0",
-      "newId": "002cc90044c2637104669b1cae7e48c9e89152e5b7779e9b0ea16691dfcb8da3"
+      "newId": "5b46e12455f6e2f72c920d721221864f5f10e75daf726939e714b0278a5413a5"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/arch/x64/encoder.lyr",
+      "oldPath": null,
+      "oldId": "5845b0d80b37c438a1e92c7ed1a18f753673cef4a8d87207dce783863609f1c3",
+      "newId": "44ef9b003eaa18b7294440453e34363b655bb7e6ccf679daa486ffc118bc82b9"
     },
     {
       "status": "modified",
@@ -637,7 +653,7 @@
       "path": "coda/arch/x64/fused.lyr",
       "oldPath": null,
       "oldId": "b7529122dedc09f82473e50a8f02e5b7bd672d76528ac0c16d70d1d6f47a246f",
-      "newId": "57eaec1760afd88ecc6c01c4abc74e0d12b08ee6d27c1f4c140ef09da6c7aa27"
+      "newId": "f214efe4d046c38753c5ce2d9722b1f52b5051bd8a95561fe7428efe816d9c24"
     },
     {
       "status": "modified",
@@ -669,7 +685,7 @@
       "path": "coda/arch/x64/linux.lyr",
       "oldPath": null,
       "oldId": "799762a58fa175657010dc4eec27337d837554cceabe77a6d47e708030bbab15",
-      "newId": "a4009fbf950eea1350dc0cd355c4fb94ff2d7aee6a67b1cdb76dba9e171ee76a"
+      "newId": "d583403ad1efbafec3d5cb2397162f6eb8f90de5d47f31d82a8d6712485afde3"
     },
     {
       "status": "modified",
@@ -693,7 +709,7 @@
       "path": "coda/arch/x64/packed.lyr",
       "oldPath": null,
       "oldId": "5ef5154422fc520d091cbcec2e5eeac7b5dcc7f07421f0941f1fc7740b926592",
-      "newId": "dbc674f00fbbaa676e4951f5d8f46ab030e0c20c2658ee0340a83e27ddea4120"
+      "newId": "8f73f31be739636fd64ec71421f41ef273bd03006c48ba344ee0738fc4337192"
     },
     {
       "status": "modified",
@@ -702,6 +718,22 @@
       "oldPath": null,
       "oldId": "859051a5ae70d918236c63490556f2274d69f33917217417b70aa5d1bb7ca479",
       "newId": "d6029840ddc753f866841e4b7987a9fe82b54610c327b7b495cff90ed97a21e4"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/arch/x64/scales.lyr",
+      "oldPath": null,
+      "oldId": "027e84ddb4a69f753f816deda273f4281c80fd4dec8055cb74c031e5b89be5bd",
+      "newId": "79b8478b9e55056007835c05919ab72815d173cfbc29a87c5bed0fd55a1829d3"
+    },
+    {
+      "status": "added",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/arch/x64/segments.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "58f0552d8fb3afedd2126197e9816ede94a216638c1014787a1a29f8e823129f"
     },
     {
       "status": "modified",
@@ -733,7 +765,7 @@
       "path": "coda/arch/x64/values.lyr",
       "oldPath": null,
       "oldId": "c937f0fdad224e7736e0cecda0c55688cd53a00bebd9c0769613e31e9d945117",
-      "newId": "4636c16752494e699970ab1241ab12a71c7f5c7847578c46b754835f06c21573"
+      "newId": "f5bed5ebdbfe124e70d1f83dbaccebe2f86f87673707c50f7014c5fdf4cb7b4e"
     },
     {
       "status": "modified",
@@ -749,7 +781,7 @@
       "path": "coda/arch/x64/wide_distances.lyr",
       "oldPath": null,
       "oldId": null,
-      "newId": "619cdd090f08565c1a219e9bff8e7cad6e1604714fc814a721b22f2299209904"
+      "newId": "252a3bdc1569200ec94640c4551d13698816e16daa665178b0fb295ee94b377e"
     },
     {
       "status": "modified",
@@ -1077,7 +1109,7 @@
       "path": "coda/graph/.config.lyr",
       "oldPath": null,
       "oldId": "939cfefd083cb6dc33787050edca5ed1ff04f4d4555d033e6d0cc7028832ef94",
-      "newId": "522fb041c7eeaf3892c7a6db48ea62fcb6341a7b03d6f7e84e0110da8de77e56"
+      "newId": "f5bd4e9b22f046d164120928d7b5b22ef9228232ec6a7f93168a9d9f7aa2e2d7"
     },
     {
       "status": "modified",
@@ -1085,7 +1117,7 @@
       "path": "coda/graph/README.md",
       "oldPath": null,
       "oldId": "a81d41e23296c8bf7465754a11daccded1df4e03e96646953fc9f15655c7c5f7",
-      "newId": "59d55cab7afff4bf2fc512ab62c71972654c3371b39f9cf45263b09bd533b8b3"
+      "newId": "9f236e73e220ee85a0c7cc0519f8eefb7e49426fbd45da33202d5dc37de1e455"
     },
     {
       "status": "modified",
@@ -1125,7 +1157,7 @@
       "path": "coda/graph/asm_cost.lyr",
       "oldPath": null,
       "oldId": "cceeddfbe2601f5f8a5b83fac6f4686a58dd7f2b11d8251b5d2f82b3aa439d43",
-      "newId": "7c91d2369c6c3b181cb227d47303111383148643097b43b0ed3da44d7268da6c"
+      "newId": "3577df571d4207619d719a13fb3f9c735526af8548c317619a8b79a3e7b820d9"
     },
     {
       "status": "modified",
@@ -1189,7 +1221,7 @@
       "path": "coda/graph/checks.md",
       "oldPath": null,
       "oldId": "d095eba6c63e4a292107e71c24f9e6a3d47b70c1a5a219722563c87a4c58f366",
-      "newId": "93958014f65be16656891d1c31d22caa9d742f0cc339feb19e72773de102737c"
+      "newId": "4fa2b27c408a49e83ea97f298e712139d51a379904a8e0af318c704d4e1a69f6"
     },
     {
       "status": "modified",
@@ -1240,6 +1272,14 @@
       "newId": "a8bcb331aed06231ae5011b26e962610fe57b36b7ea6e830abe051b50184cce2"
     },
     {
+      "status": "added",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/early_reads.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "de082d8c5d62635ae2460cea06f4e3f59a8a03c3ce0b279fb9453b2b1c3644f2"
+    },
+    {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
       "path": "coda/graph/elements.lyr",
@@ -1261,7 +1301,7 @@
       "path": "coda/graph/files.md",
       "oldPath": null,
       "oldId": "898424862ee2a4e289a9d64b84c044751368b27f6bd87813a08f55fec38b18c0",
-      "newId": "7cab31bd42c61f66477b1e5e9304fac64a8e555bf450bb96d8a61d8d0368c74b"
+      "newId": "1f16aeae446fb2fa388b992f11ddcec7523a9836fc144fc94bfdc7a747c8b4d6"
     },
     {
       "status": "modified",
@@ -1286,6 +1326,14 @@
       "oldPath": null,
       "oldId": "5a28740836e760c5a8919e13924a796efc5cd91642c4da70a1920dcd7d4b0308",
       "newId": "7121af92a0ac57e373dcbe91067c45798fd9196c804500d2390cab385cfa60f0"
+    },
+    {
+      "status": "added",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/frame_depths.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "e038a1fd192bbb32e527cd735e82a9b5c44e9e6905a1306170a640de0abea7b9"
     },
     {
       "status": "modified",
@@ -1326,6 +1374,14 @@
       "oldPath": null,
       "oldId": "e93eb6a9b163835c87a7f2e36bd1e94a8955e9ca730358be1c98a0ec7696b295",
       "newId": "9181c06e845ce081f3c1876f63060168de80581b4cd2efcd14f6e404d97542bd"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/hoist.lyr",
+      "oldPath": null,
+      "oldId": "935f16e001f0aa334247959cc62d5df1fcf9d1aa10cc9efe4e54ba1d72e76079",
+      "newId": "29ca0647c4da36af28bc1974b45ba8b6f75f4c8ac2e269146ac34b95b2088413"
     },
     {
       "status": "modified",
@@ -1389,7 +1445,7 @@
       "path": "coda/graph/loads.lyr",
       "oldPath": null,
       "oldId": "cb37c8673dbe81dbfc410023d2e4d4802a1acd43e480b779514f7a09b471ba8e",
-      "newId": "f5d8884f575d486be95434f918ab9809517083bae22b8a766df7b1034c8a0771"
+      "newId": "11d615ccef90e4d76f5b7ca213ae05d86e6c2f7c180772ea836ec1e2948000e1"
     },
     {
       "status": "modified",
@@ -1405,7 +1461,7 @@
       "path": "coda/graph/memory_versions.lyr",
       "oldPath": null,
       "oldId": "f823c698ba9751dc53f3a2be8b513e5e8cea402a4b4048ec0574ba32bd115870",
-      "newId": "d1d6dd9fcb25581634bfc19abb5e0298f5afb1d086f223f3587347217ffcbac8"
+      "newId": "1239d61c5edda3c25ca71f769b960a31bbc91f2029b2f76ea5bb6d5174c38b9c"
     },
     {
       "status": "modified",
@@ -1454,6 +1510,14 @@
       "oldPath": null,
       "oldId": "55e9bf82912131d1d0655f83572589971484145c116c22b782eb0192694a3a90",
       "newId": "fb3eacdbc1c7c10e6998a2d100a1c9b5f2dfd7afa1e780f3934eedd00f4d1e35"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/owned.md",
+      "oldPath": null,
+      "oldId": "b4493fb92d8329fb4239ba686233634b77771f2e8b5520304661ba6d89a018e4",
+      "newId": "f4666b2a04372193f9f393e93f088b222f91191e8ad6879a45ce8f9bdae62b88"
     },
     {
       "status": "modified",
@@ -1546,6 +1610,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/reduction.md",
+      "oldPath": null,
+      "oldId": "23d82f2258b32358ce05c43a6463a2f7df144e9dbdc24df1f4403a2f27ac8904",
+      "newId": "7e5a1f1ccc55eb2c18c9a5a00420ec0f9433977a18e12b2239a6757be8089c0c"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "coda/graph/repeats.lyr",
       "oldPath": null,
       "oldId": "0fc56d60135b54eeb455633e33c46b8453f434bcf04745306447e77b213af428",
@@ -1589,7 +1661,7 @@
       "path": "coda/graph/run_main.lyr",
       "oldPath": null,
       "oldId": "ac5fccdd20076b83365895ee21dbbf25c33e30ffeb40c10fddd93395c5018d0a",
-      "newId": "5923706b3e1b6495b42b342ff99ebf4658b77bb37b475e5fee32a38f7b2609fa"
+      "newId": "48fee134f24923837482842bd39d8f64a007684758d0d61d79b34bbad88e6dfa"
     },
     {
       "status": "modified",
@@ -1626,6 +1698,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/sink.lyr",
+      "oldPath": null,
+      "oldId": "2b27c45a3e2bfdaff992dc07c37ec54ab6785bf225c5efc8935c517779973647",
+      "newId": "97d9bfd2d98bd827e866d0cb02ad79d12ca03fdf62d137b6428584a48710036e"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "coda/graph/slp.lyr",
       "oldPath": null,
       "oldId": "b253dc42f3ba6eecb4dc870c1e1ddc5fa7ece37e8cb519f12f6f977bde2ea195",
@@ -1653,7 +1733,7 @@
       "path": "coda/graph/state.lyr",
       "oldPath": null,
       "oldId": "04a504801220a0e6dff8a7632d6703fc8b41cb2f4e39b838fc1353e56728d10b",
-      "newId": "f2a296c3edc450061dd147ab96e322e267378fed06af1dc85ed3dd4098335a60"
+      "newId": "ffbf8e20aa7cbf39c14911d551496bf2396c9186d8a7c59d9fe8cedff29a3238"
     },
     {
       "status": "modified",
@@ -1661,7 +1741,7 @@
       "path": "coda/graph/steady.lyr",
       "oldPath": null,
       "oldId": "13c85f6d11782ef9498bdd35d000085b10ba83a639f2ad5539ce7b945e64819c",
-      "newId": "c51eea3f475940808e5404c1873510d7809d1be9761c512f658355c037a09f97"
+      "newId": "b46248c5dbea1b5501a3f9376bf6ba9a1a97ec8e93d92df83cf444a3d579db71"
     },
     {
       "status": "modified",
@@ -1702,6 +1782,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "3827582ea558d2ece69c65849d158c56acc93934383048ab70080a50de3bb3de"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/graph/vectors.md",
+      "oldPath": null,
+      "oldId": "1b4e47837047a2b292fbec878b97e661c9cb740e1a17307a6e3c229027771fb0",
+      "newId": "994811710b284c2414df82c8a45fac5b4be6fe77df5dfc3aa6b84bbd3ac83d0c"
     },
     {
       "status": "modified",
@@ -1786,6 +1874,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "coda/machine/README.md",
+      "oldPath": null,
+      "oldId": "1f39ba1bc954900374621e7b8bdbf001f9e291c7c28c4f9322e845d3640b92e7",
+      "newId": "3a790bd0d2b83f272a10e009b545824f7fe9f973d71651fe7e18973b8ecb3da4"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "coda/machine/actions.lyr",
       "oldPath": null,
       "oldId": "6c689347277d41e866fdd390bda5d93cf69d49a5d08ccaf035debf7b9f605177",
@@ -1853,7 +1949,15 @@
       "path": "coda/machine/tables.lyr",
       "oldPath": null,
       "oldId": "5be4ee49412f5f2f44230e37298b825a9fb3f475882128412738ee90abfbfd8d",
-      "newId": "f2f5c453614ef953aea96334b6587743a3b0aaad887bb572c280db03eeb72494"
+      "newId": "18b51af9fd1041034b325ec7145cd8783169ef75fdbc53107554aaa69a0d849f"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/machine/weights.lyr",
+      "oldPath": null,
+      "oldId": "11f4bb23111199727d2678bc65fa461e737fdaad94d9f260c2975b749fd9e5ce",
+      "newId": "03ebf9ba09bb2044a3c4fc59f869be84b3dfcfec7abcdfa83fae7554caba1b6a"
     },
     {
       "status": "added",
@@ -1878,6 +1982,14 @@
       "oldPath": null,
       "oldId": "1e18c4b83ff14e6065aea4c73ef59258a47091ff06389421903a59d84fc3c908",
       "newId": "ff1705ecac8126669ea584f5fdf6fee85eb89a9632359e88e5056b69d1e8f8fb"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/optimizations/loops.md",
+      "oldPath": null,
+      "oldId": "c13904a2660c115321abed1370c4ac3fc90e64a15d165ffa78d94201a50b8608",
+      "newId": "2650745b76212d72e5e24b249155daddbd3499b514937623e1ee68d54638ed26"
     },
     {
       "status": "modified",
@@ -1962,6 +2074,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "coda/system/linux/addresses.lyr",
+      "oldPath": null,
+      "oldId": "6a4d33574f93599b093fcc8554796082f21d90551a5a352064e8a51fd39a4daf",
+      "newId": "9c6dee8f70c9631fa6b21e5f4c1d7442bac888dace52a52abfd58bf628425290"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "coda/system/linux/object.lyr",
       "oldPath": null,
       "oldId": "f39a198c71874f3a1ecea62ebcbde962f5dc8aa8dbc4d816fa25c32bdaa0335f",
@@ -1982,6 +2102,14 @@
       "oldPath": null,
       "oldId": "06d1e7e1ce43db68d8c84c102d0b14d19c98eea95018f99b40d49d5b6ffd5dd7",
       "newId": "550988505a831b677589cb154652b41444624a99507f4602e3e84363ba2198ce"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "coda/system/windows/addresses.lyr",
+      "oldPath": null,
+      "oldId": "f908d465f93300f90e22baaa9e6124f2d4303ed992df17970ca627efc2789fce",
+      "newId": "7c0dbb1811f2f3cc03a79034968350eab3c291f034b3fbd1749a56c68b3344ab"
     },
     {
       "status": "modified",
@@ -2413,7 +2541,7 @@
       "path": "lyren/.x/tests/evidence/goals/reports.lyr",
       "oldPath": null,
       "oldId": "7f0ed0f2d71da714a53fb305fa5b8dc5a0451371bf57ec49cd6f66b514c4fd01",
-      "newId": "b89acb0d6beb51a145b0fe3db434ab7965b17fac5dd45cb8036826c9d378a7da"
+      "newId": "988418b3b1b208babc30cecd279192dedbd8d4cc00cb791fe0df123af62a2c76"
     },
     {
       "status": "modified",
@@ -2493,7 +2621,7 @@
       "path": "lyren/.x/tests/evidence/sums/functions.lyr",
       "oldPath": null,
       "oldId": "fe57a89d8dcd74d61210c3f446dfa59bf852f566e38669cab79b13f01fa8a1fd",
-      "newId": "5ef298198109885d09ece92373d6d251faed4fa00925c74750cc22e527c7cf9f"
+      "newId": "ba4a01c5a481735aab3d5ae107faedcdde2ef0498ed0d705f7afe3dd2388371a"
     },
     {
       "status": "modified",
@@ -2541,7 +2669,7 @@
       "path": "lyren/.x/tests/evidence/sums/nested.lyr",
       "oldPath": null,
       "oldId": "041fd82ea60fa310d99649ecc9df6b838b7f6d6041e122694b9bde3329ec6c51",
-      "newId": "7d0948a74cee923c6e7b82dc9101ff6141f6ac9692c4c240a95894586ef14f2c"
+      "newId": "cc38c344d4cca85af09c15b75cfc86db15d25f3df722965f33493070d1b877e0"
     },
     {
       "status": "modified",
@@ -2557,7 +2685,7 @@
       "path": "lyren/.x/tests/evidence/sums/nested_paths.lyr",
       "oldPath": null,
       "oldId": "1bb8bf5da7cddb665590ae264b4dcdc9540b904cd51969b2d6350172157e8657",
-      "newId": "e375cdd9169a4a6593e2d879df24486754b77a5ce1e336b0c02f4afb97758d80"
+      "newId": "8219932f41105f1223a29531ec547e92df09016235fc1c4b7624f665578f4142"
     },
     {
       "status": "modified",
@@ -3030,6 +3158,14 @@
       "oldPath": null,
       "oldId": "16975ac83c51801f9a2d1b28d98cc13869ccbf9ed513ed5b4a78d99f3c9f42d4",
       "newId": "1c16584b780e2f6d83de0c8ab294b3cf49b7696650e5aa5466d02eb36c4d1b56"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": "lyren/.x/tests/types/levels/instances.lyr",
+      "oldPath": null,
+      "oldId": "61611bcf1d3227a35bc4c650ee1e8e206718d8cca2670c7fd5f39b815bd5bbcb",
+      "newId": "93ea9af086cfd17093bda5da1dd3b3b818da6ab37d0e2bec98771c2be5907fb9"
     },
     {
       "status": "modified",
@@ -3814,6 +3950,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "af2547c987c80caf3b31df3e35585176fa78fbf7781e652831f1fef4a2c301ad"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": "lyren/build/tests/handoff.lyr",
+      "oldPath": null,
+      "oldId": "9843eb27a5d6b4fd265e8dcc8eafc613d7f4a6e1f856b335269685abefe22da0",
+      "newId": "f9778057a5ef43aa2dcf0932c50980287bc3451ecb68629eb9bfe017fb09a501"
     },
     {
       "status": "modified",
@@ -5277,7 +5421,7 @@
       "path": "lyren/coda/program_print.lyr",
       "oldPath": null,
       "oldId": "cac95fa5eaf95da46801f58e0943720119129cef9895c84b2e577cfedf151297",
-      "newId": "019931483955a56722372582dbaa3b93892d6def794e9802bf74dd81356d9378"
+      "newId": "abe46ae5b6ddd6bded4780df03d298d394a38a948fc6e05794b211a9b880c6aa"
     },
     {
       "status": "modified",
@@ -6053,7 +6197,7 @@
       "path": "lyren/compiler/dependent/README.md",
       "oldPath": null,
       "oldId": "71a49395fc246fa8fa4d21c786c48c3167bd7152581e18f57cae285efd466dda",
-      "newId": "ffd9dbea73189aa54a7f329210eb10300881958fa9571339b67ab3bcf907d1f0"
+      "newId": "f36719902cddc2b191c8458096ec5e462fca1522fff4c1b0ff883354824bc376"
     },
     {
       "status": "modified",
@@ -6077,7 +6221,7 @@
       "path": "lyren/compiler/dependent/check.lyr",
       "oldPath": null,
       "oldId": "05db49b4b3cf0b86dd5e5c08fc999c6d190e00fa7ee5948dcb06f95868cd2be0",
-      "newId": "c40ee33dc631845c97cfafb408c1430fad709de6c5b4f214880fa4220786a7d9"
+      "newId": "3ef9acbab5f2f34f95b63672607d1da68b955d6b997c3bf2d4f37c1a13be8c57"
     },
     {
       "status": "modified",
@@ -6298,6 +6442,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/compiler/dependent/sums.md",
+      "oldPath": null,
+      "oldId": "4ffc5e943209993794562f174fcf2a48be07d2250232c426ed4c06d575b88c09",
+      "newId": "8dd85de5a79fa1331ff1d847e4147e39b83bcaa2ead86335ebfcccc58bdcedfe"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/compiler/dependent/syntax.lyr",
       "oldPath": null,
       "oldId": "f64871a3803b9e76f6e72248693f272580ea686fb7812bd4ca89f1eb8019cfa7",
@@ -6377,6 +6529,14 @@
     },
     {
       "status": "modified",
+      "category": "examples_oracles",
+      "path": "lyren/compiler/examples/dependent/transcript.txt",
+      "oldPath": null,
+      "oldId": "6a72800084d4016e6c25d5853a6a55e987d52759ddb7731d0283413e599bfd81",
+      "newId": "d4fc1c8c702412120a5415db16e033cced94178e205ab262a58793b40515210d"
+    },
+    {
+      "status": "modified",
       "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/README.md",
       "oldPath": null,
@@ -6405,7 +6565,7 @@
       "path": "lyren/elaborate/arena.lyr",
       "oldPath": null,
       "oldId": "98606755f94ce9f4b8edfbbe88a9d0728e1c50223cc91edb0daaf5b1601315be",
-      "newId": "431bd71eeeda7263c8f2a4b8e360260111db041954f8f12729f47e26d9c170b3"
+      "newId": "2c9357ed3b675313990ca3824e57cb9cc2694e4e55cc9b97576746c9fa4db411"
     },
     {
       "status": "modified",
@@ -6450,6 +6610,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/call_terms.lyr",
+      "oldPath": null,
+      "oldId": "923793def99c709001eae9e43c2661da92d96760c774d09179a6f7c0b22d96ec",
+      "newId": "1e4702d4895f985f2dfc2ea93c0ee4c891e839d2df91068bc6d712bb9be93b62"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/callbacks.lyr",
       "oldPath": null,
       "oldId": "fec2f4ad2b96adfbde0a8a02f83588b219b376a8a49d75de19d2a2e866d64951",
@@ -6485,7 +6653,7 @@
       "path": "lyren/elaborate/candidates.lyr",
       "oldPath": null,
       "oldId": "53a6b448575bee237ee8485cc9d8e0c7848f1429de187099e41ff9d71ac3be39",
-      "newId": "e0d5c622feecacc1befa229e144e78a03aa0c3b4da6beafeb150834fbe9f0307"
+      "newId": "9addb4c5080b343a60616b7d2b0c185cf54e72e57a29314d6a0a805a259c84f0"
     },
     {
       "status": "added",
@@ -6642,6 +6810,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/endpoints.lyr",
+      "oldPath": null,
+      "oldId": "b2d7c4497ce45d2fd1e2f4c8eeda07a38863636fb4c1bed79e703aa37a5f448f",
+      "newId": "03633def854c521d22e2b7f3c11e630767c71c558f6b735763c18e7e50a3a149"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/entries.lyr",
       "oldPath": null,
       "oldId": "c23d26a5dfbc6e3e75f906c91714a348bd10ab1e32c2f1b43cb2265bbccc3454",
@@ -6693,7 +6869,7 @@
       "path": "lyren/elaborate/exposed.lyr",
       "oldPath": null,
       "oldId": "94525c0db48aba171ef28a6f7a848c4673dd120ee3681ced033c7304dc8f57eb",
-      "newId": "6af5e044a5d3e42a610a04ae9789876cc374235d918c83bc6e4b13c0cb13f74c"
+      "newId": "5f090166a670b0a14a44db811e3699c2d699229397daf33d212a407072b62ff4"
     },
     {
       "status": "modified",
@@ -6701,7 +6877,7 @@
       "path": "lyren/elaborate/expressions.lyr",
       "oldPath": null,
       "oldId": "7a512cbde5556c546fff478806e06f56764916b8121d6986df167841a1a71968",
-      "newId": "024f2b47555fe062079ed5425db73af4e7d9d6a2482fafa96123566738142839"
+      "newId": "b22287c62aa15bf0dd742f0a52c49e813d692254fc8af32eb610432c965dcac8"
     },
     {
       "status": "modified",
@@ -6837,7 +7013,7 @@
       "path": "lyren/elaborate/guards.lyr",
       "oldPath": null,
       "oldId": "111cd09ae1fea7687796658a0914f6a28aa83139364c496e75ad160c572b278b",
-      "newId": "57e957f543b2d25f0e778422c0b8c955693447b1512513354a79b9661c712703"
+      "newId": "9dc35d7f1fdea83069bb8ffed0450228b17ad92503ae94eeaa6cd72a6b37b309"
     },
     {
       "status": "modified",
@@ -7122,6 +7298,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/openings.lyr",
+      "oldPath": null,
+      "oldId": "b0ce106601d01fe9516c46d6e0cb93e17380ab1ed9807bc5b3ef9df43bcd2be3",
+      "newId": "751096118313550c51f143c4df88aaaaabe6034f6370182aa636c5d5153ee81b"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/owned_discards.lyr",
       "oldPath": null,
       "oldId": "4e73b1a97a47f9989f7aa23d2c5abfea8a40530a72b02ad3862cdf43ccc6b33b",
@@ -7213,7 +7397,7 @@
       "path": "lyren/elaborate/places.lyr",
       "oldPath": null,
       "oldId": "8a3e7b2af13fa65a967743c8792919cc46893933a328c57c1761ed051bb96f21",
-      "newId": "a26c70dce72edbcac3d298d90f09b54e9d89c791eb7ec38b6af5d5822b78ad4e"
+      "newId": "06d69b0fae3979601f356b96167e1f297201208aa9b34a7491fe0779eca25349"
     },
     {
       "status": "modified",
@@ -7221,7 +7405,7 @@
       "path": "lyren/elaborate/products.lyr",
       "oldPath": null,
       "oldId": "c618c2aae08a50ca66857c66685d0a67aa56b988c21c92428f1d8a40d42bb2b7",
-      "newId": "a5212cd3149f63606de6af5e002da240db40952b74b94b1a7f0e119085793fa7"
+      "newId": "6cbc3c988f8d2106d4ac6c624850511e24ee03b8f1df89e42e92ff173d82f09b"
     },
     {
       "status": "modified",
@@ -7357,7 +7541,7 @@
       "path": "lyren/elaborate/runtime_indices.lyr",
       "oldPath": null,
       "oldId": "2ea078d52bd418329658a3d9bbebf02514c5cb3364c69c56c7e211895ec4bc81",
-      "newId": "b798b37bada744699e2d872d5a405293ef40c79075306e379348e5d7f2349ec1"
+      "newId": "77a5d1ea14ee2e4d84b602c0dbb2a804b84c6ca15b25057af589af7d64e6e29d"
     },
     {
       "status": "modified",
@@ -7502,6 +7686,14 @@
       "oldPath": null,
       "oldId": "4c6bc0055959fbac986ba4bf1d809374f9071aae2d4a1f0d83aa0b476d1d4618",
       "newId": "febc447a3fddc855b06937ba8b802132d58eb386bf0f5b02372fe57bca479b3a"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/taken.lyr",
+      "oldPath": null,
+      "oldId": "aac115a7b8a5d0b91e552909d133485b32f1d72080f17221b9d8dea54a59b896",
+      "newId": "3f76b98b9ccf17461d87ec38b9eea7d3254f897db2fbe7af031deccfc5bd0341"
     },
     {
       "status": "modified",
@@ -7725,7 +7917,7 @@
       "path": "lyren/fmt/README.md",
       "oldPath": null,
       "oldId": "1129929a5c561f9b5b04bcf96f8969fb972ec4a755d634d23dbcdb399d987bb8",
-      "newId": "94d13cbe12218ee521b2ed5697fb416a743263cbfef0f99d44e51d8910125d37"
+      "newId": "485fdf2680abd703b6ed9d74a7514443c98c405fcfb9329b9a5d9542d665d631"
     },
     {
       "status": "added",
@@ -7733,7 +7925,7 @@
       "path": "lyren/fmt/commas.lyr",
       "oldPath": null,
       "oldId": null,
-      "newId": "ab350496076022446c62db59eb16fec3aa461aeafcef5fc488c8b27e6a3eaaac"
+      "newId": "1051da967a629e18967862b4e9dd690970ba6ca58fe597ed33796ef075fdf369"
     },
     {
       "status": "modified",
@@ -8961,6 +9153,30 @@
     },
     {
       "status": "modified",
+      "category": "examples_oracles",
+      "path": "site/guide/examples/proofs/transcript.txt",
+      "oldPath": null,
+      "oldId": "9c855dbb09bdd3266e8755a0c763111c41f35fef1474524877519b483d8396ea",
+      "newId": "4185e574acc68259246dfe98d8f515d402aa355d28c6d929548cb63c891cbcc7"
+    },
+    {
+      "status": "modified",
+      "category": "spec",
+      "path": "site/guide/proof-length.en.md",
+      "oldPath": null,
+      "oldId": "2181f4625136bdbb9913599d73f6ae8a697854b736b6d63975d559318234dccf",
+      "newId": "7ebe3180f477bc051751cd4bf720c596cc5ee053f86392bae9fdedcc3ad2cc5a"
+    },
+    {
+      "status": "modified",
+      "category": "spec",
+      "path": "site/guide/proof-length.ja.md",
+      "oldPath": null,
+      "oldId": "992de9ac2417d2281306c240851daee7be85312b9b4cbcba8e59ca19202651ea",
+      "newId": "d3b7d17066cac1afaf1603f7bd8a5f2f82ea8fe21ce382abf3460f3807c78cba"
+    },
+    {
+      "status": "modified",
       "category": "other",
       "path": "site/tests/resolution.lyr",
       "oldPath": null,
@@ -9405,7 +9621,7 @@
       "path": "tests/compiler/coda/graph/README.md",
       "oldPath": null,
       "oldId": "b6038e4284762e9f95abeeebe2b192957d03cf6450619faba8bf15742911418a",
-      "newId": "51fa7938b680c1df6e1c8b0615fc440c76cef16f3c93d3353245ccc164973f6c"
+      "newId": "a21c34664a206c46ecd48f80e387a3ba31b405448f24e2d4e8ecbe6eca5f8b1a"
     },
     {
       "status": "modified",
@@ -9501,7 +9717,7 @@
       "path": "tests/compiler/coda/graph/forwarding.txt",
       "oldPath": null,
       "oldId": "b52d851918362b3eaeb23cc6befe7a3bec48117b77bfa4307d46c3f90770fa25",
-      "newId": "45bf77e6c7e8819b5082fbaee451c837e019c2f5c002d5a4d1cdbae277fc1740"
+      "newId": "bae554c9876647b877194c17048bea2d1ed3f0d4c2dfa3bd19b2b44b30eaa6e0"
     },
     {
       "status": "modified",
@@ -9518,6 +9734,14 @@
       "oldPath": null,
       "oldId": "e105209357be5c9f9d2525503d1a10c263968c87e043688eea503a9513f8fb48",
       "newId": "1f3d483d4fdbd3986d243cce59e886ff47b40897e48006792a9c7064bb042489"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/loop_actions.txt",
+      "oldPath": null,
+      "oldId": "f27794b5a131cff236d067c958cf00bdbed952e06d5b21b281f487207e295913",
+      "newId": "5dbf744aaed88e9a463c50cb7e5257de9a1fdaeb514df9d17854fe208eb4fb49"
     },
     {
       "status": "modified",
@@ -9550,6 +9774,22 @@
       "oldPath": null,
       "oldId": null,
       "newId": "1790fabc308983bdaef39a04e5d8f0ce22aa3358ec4478f04b35e1e3c32e6979"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/arm_reads.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "49ce76d47f816d562ecf4dee26b0777f9dae75354657eed0fc046bca8556ad76"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/arm_reads_less.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "55d70c5620dd12153290157f5c4293a084f7702131e1328f505b31ad6f231e1e"
     },
     {
       "status": "added",
@@ -9730,6 +9970,22 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/loop_headers.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "675692f8be55ddc1c4769ac1cf7987360f6e76c2bcd26d0128e586ab4c27450e"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/loop_headers_less.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "75c269f53f5bb423c47c3ce3eeeb49efecc1a868b0c00d798a455e24f00a421c"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/compiler/coda/graph/modules/near_reads.coda",
       "oldPath": null,
       "oldId": null,
@@ -9742,6 +9998,22 @@
       "oldPath": null,
       "oldId": null,
       "newId": "c815d26580807eaf30510baec1b771d0d5d1446c9eff6b56f8d55ac2606bbc09"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/often_called.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "efaa12f7927c980e3993b71daaf220329caae876206e163e47cc264bafa33912"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/often_called_less.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "331493cd2ffbd5cbe02c0a13e111cdf24d4738013be1f103ba2731600e59fbdc"
     },
     {
       "status": "added",
@@ -9770,6 +10042,14 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/rare_names.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "1aa44dc40bee1f89254e454841e09607d3064c91d9d322ebd1589316d1550f82"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/compiler/coda/graph/modules/real_literals.coda",
       "oldPath": null,
       "oldId": null,
@@ -9794,6 +10074,22 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/segment_lanes.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "f12c6b745345f96f7c00b753c6694fddee7c8faa6b32274b364a95adb0b5fe51"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/segments.coda",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "7265eadc12774eed1a66e8095d7e6c378fe65400603c3135671eeb11c1e4e0f6"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/compiler/coda/graph/modules/shifts_back.coda",
       "oldPath": null,
       "oldId": null,
@@ -9806,6 +10102,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "51ded1782e83e0d93e725ecc30b916d3927d26e19ecf70b3ea9e5a5bd5a1beb6"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/threads.coda",
+      "oldPath": null,
+      "oldId": "5fde0edc0c1a8e80792f4a3f23bfd15ac79fbf55892c94101904d8d25977017e",
+      "newId": "c36c03ad50abfb3cfc0f909e784c089b3b316436802b455721f032207d4dfdf9"
     },
     {
       "status": "modified",
@@ -9830,6 +10134,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "4b06ff169d665a45d2c095eca8db5e64e3d0905b500cdbc5d465c7314db84b09"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/vectors_carried.coda",
+      "oldPath": null,
+      "oldId": "a56ee4615d53d229d5916ba698fd88279fcc2a27a028b040627e6f985eb5c778",
+      "newId": "70ed8528542634465650864b6a1d1e80f94394ff8114ae6bdcb9df2b99212fa9"
     },
     {
       "status": "added",
@@ -9866,6 +10178,14 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/worker_pages.coda",
+      "oldPath": null,
+      "oldId": "f5600d27f5b1d6f2109b519dedc20ff5feb1d6d1762361f28a68f4637db946ae",
+      "newId": "0ca6277fc263cd4b38df80a530c5d65299894a19e517f80ee9344a5bd18d4455"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/compiler/coda/graph/numbers.lyr",
       "oldPath": null,
       "oldId": "d761118a585a7ec739bceb23836934235a0ebdde239edeff480873095101458a",
@@ -9893,7 +10213,7 @@
       "path": "tests/compiler/coda/graph/pages.txt",
       "oldPath": null,
       "oldId": "945b612f476fd2894dafa13445700b35225646c1b555118eb0862ef70a5222b1",
-      "newId": "57e1d612cb06b1d16ddab3b917edae678e60952c056686b5d19d19f15ad47589"
+      "newId": "bcd24b66eb6ce7fda4480f774b7b0b47c835135c1b73ccaddd72f64f2aedce37"
     },
     {
       "status": "modified",
@@ -9957,7 +10277,7 @@
       "path": "tests/compiler/coda/graph/result_paths.txt",
       "oldPath": null,
       "oldId": "d8f7d562cac5f5ef390abd70b9991bbc2300b7ea38be1cfcb7eeb1e2b955e65c",
-      "newId": "b93f75ee9b120ba87f2efd7787105216dfe8fcde072dadd78e108abdd0e3dd1b"
+      "newId": "eaecee42d60f8107ae6cdf475607ff6662f24bbe62e0e597b79c72d1080ee6cd"
     },
     {
       "status": "modified",
@@ -9965,7 +10285,7 @@
       "path": "tests/compiler/coda/graph/rewrites.txt",
       "oldPath": null,
       "oldId": "1fe017aaf574bfe47ca3a66efee1862ed873f004bf57aa5efedf6e676836091f",
-      "newId": "ce4fa8e2c76ac73c0e5b9162876ab8b24d5c5d1911c1e3bb41d2421bd64c347d"
+      "newId": "21c457c28630952be3aec5154b9e333df3207ed824c4aa09bdd895869ff7e09f"
     },
     {
       "status": "modified",
@@ -10026,6 +10346,22 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/compiler/coda/graph/threads.txt",
+      "oldPath": null,
+      "oldId": "b2e505b2c38dc815d42a0a9e6a88b4b49a2f7c4ab1097a612493a8503a802354",
+      "newId": "418c56b80a759b50c9a2a450088e6b9a7f9d13aa78b91eb61002077337bbe215"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/vectors.txt",
+      "oldPath": null,
+      "oldId": "171bf68ce99937a04e1c7c50db08e7a907b56fb5245f2417856fbd006435986d",
+      "newId": "41010c03ff59c105854cc60015d288f84f9256a6914f63c56f0b79bbede26fbb"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/compiler/coda/graph/wasi.txt",
       "oldPath": null,
       "oldId": "e663efa105def7052781a35c958a72214ab1bd5390a636204d9936928d6613f5",
@@ -10061,7 +10397,7 @@
       "path": "tests/compiler/coda/linux/README.md",
       "oldPath": null,
       "oldId": "e820275b7c3adea64befd8cd387d2174084a6c9fa518e3f738b235a00149acbd",
-      "newId": "07551637802d587cafc26a7fcb9a3007f74e62f2f902e9ca48a37e308582c631"
+      "newId": "3938324616268253e3f2ef4f6a08d4b53d553491de38613413ee778e99241eda"
     },
     {
       "status": "modified",
@@ -10077,7 +10413,7 @@
       "path": "tests/compiler/coda/linux/features.txt",
       "oldPath": null,
       "oldId": "4df11af1b153ed6f22c82e91882952f4c3108cd0d9fab995a9604b0f32a6b348",
-      "newId": "8d5baeec28a7b9bea9f34124cf5c52cebb764209f2c154c2a37c1bed19669f6b"
+      "newId": "4473ff6563cda76d859e46c91729d4faadc9c58d197e904a20dd801b8d78859a"
     },
     {
       "status": "modified",
@@ -10130,10 +10466,18 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/compiler/coda/linux/workers.txt",
+      "oldPath": null,
+      "oldId": "29b994b3932b0779f2b1f0b4d49ecc60b8b6d75e099c993476ffe2cd303a716d",
+      "newId": "9993ad28b4f3a8c44e45ded535a47fc90a20b407b6ff6c41180cf7bcb3652fcb"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/compiler/coda/linux/x64_linux.features.wrong.txt",
       "oldPath": null,
       "oldId": "63c4b992d40a8ee056a641744cfc7d41683dd656f5e5157fa131165fe2eca608",
-      "newId": "81512184b47ec225bc0e0259712a5fc1ea86bc8aace99e82b4c4d96f6bb8c845"
+      "newId": "082da5615eac598579aba2dae61228d852ac36053eb9f673761710708abc004f"
     },
     {
       "status": "modified",
@@ -10141,7 +10485,7 @@
       "path": "tests/compiler/coda/linux/x64_linux.wrong.txt",
       "oldPath": null,
       "oldId": "061c8a2e29e6ccb8336e05ff1130b7d7a5b555568f73a6d918ab6bb0120455e3",
-      "newId": "97786242d9cfa42dafc0929f6ca98ad4451e3211518f166fbece2a49c8546cc5"
+      "newId": "214530073d2c381eac92cce1cb3eb6c61b458eb1072a3e64cd8956d4d6a34167"
     },
     {
       "status": "modified",
@@ -10149,7 +10493,7 @@
       "path": "tests/compiler/coda/machine/README.md",
       "oldPath": null,
       "oldId": "d542f94289ee2bfca0c9fc427c2c2d82b734950a02f551809ea751e48c7b4597",
-      "newId": "c2e2bc055666478ca72fdfd84ec06d0b616f67bdf680fc24a469485450eed188"
+      "newId": "7dc166a40ad6064a8fe504afeb450bc61ab4418a26b2e32877c169219f4625f2"
     },
     {
       "status": "modified",
@@ -10197,7 +10541,7 @@
       "path": "tests/compiler/coda/machine/runs.txt",
       "oldPath": null,
       "oldId": "652642c67d433ded99067146ba1764a2e99b1ffbed9f9920d6062977ff9a28af",
-      "newId": "45f3d020445a0dcf545f64cd9b9ee5f621a165ebf35eaa4161d3323509835938"
+      "newId": "44c4c9cb773cc505f11a09d72b9cfe3ef9374755f2d8fb19ecd00b6e542b5f4f"
     },
     {
       "status": "modified",
@@ -10206,6 +10550,14 @@
       "oldPath": null,
       "oldId": "5d60d743b8ab0416dbefddcf72add0191831a05afe020eba38856831be6d3b93",
       "newId": "3dd10a763ef43c80ee05813e3e7ac90689e35cdbe0bd154ab4b3abe7816d5d19"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/machine/spots.txt",
+      "oldPath": null,
+      "oldId": "ae55cbab00786343bdf0208ef81845cb97984bf496553392c67d003ed1d1c942",
+      "newId": "71b5a27834fd417d78f4d83d268f54d7179779c5f82d6b20b75ba213112b50a1"
     },
     {
       "status": "modified",
@@ -10245,7 +10597,7 @@
       "path": "tests/compiler/coda/next/README.md",
       "oldPath": null,
       "oldId": "5544ed90bbde483e514099ac7aadc0a3272aa6146b3c3dba3454eb2bc508b13f",
-      "newId": "60a80199c8a402a9855c2d15abcab7899189cb741b9c77dcfb00951d34203d28"
+      "newId": "8f130863d124ad36691f29b181967a92448f3e81a53873ca8eebcc921913f5ad"
     },
     {
       "status": "added",
@@ -10314,6 +10666,14 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/compiler/coda/next/entry_number_programs.txt",
+      "oldPath": null,
+      "oldId": "f9789d390e0570cd396a7d5ed991fcaa31a25cac27f904d3a9d63ef129ec97a2",
+      "newId": "063f52a5075f7c3c0a0499eda3bae920834b820d8ca4fd723b470e98ba2ed0c7"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/compiler/coda/next/feature_programs.txt",
       "oldPath": null,
       "oldId": "e5dbf84d50f7362c9893f08ed6dea38008a59dbe36c9f424bc35d2611fa40fc7",
@@ -10336,12 +10696,20 @@
       "newId": "3229e811746a810c2ca09419758fc29a33c590753194a2f5a618c29e67ac9d78"
     },
     {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/next/host_programs.txt",
+      "oldPath": null,
+      "oldId": "b1bbe7d6680894dfecf6a1f819212ab4383cd81742b99b3430599c026d217d20",
+      "newId": "069eb452ebacb2da70406e6539bd143d3a13d3582841381aa428edc8e541018c"
+    },
+    {
       "status": "added",
       "category": "tests",
       "path": "tests/compiler/coda/next/indexed_programs.txt",
       "oldPath": null,
       "oldId": null,
-      "newId": "20ecb8c5f1c3cc3d885ecd7af17c2f63ea09221f4cfbd2120442eb1101e5beff"
+      "newId": "e0dffa2beeba4ee9f47d4ca10244f2c41e8a9ec881812d98952fa52d8db07027"
     },
     {
       "status": "modified",
@@ -10365,7 +10733,7 @@
       "path": "tests/compiler/coda/next/limits.lyr",
       "oldPath": null,
       "oldId": "1f2398987deaf9f57b2bef9a8f023059ee4fc1904d36e8c55a7b78e86d66e1da",
-      "newId": "ae0227d5fb8629c278c72a000e1655276215a0db5c019c5cf50a9e93c94916e1"
+      "newId": "4b2998d016550945651c7a645e153fc2a04347166e403dbcb825a9c8bde7d6bb"
     },
     {
       "status": "added",
@@ -10482,10 +10850,34 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/compiler/coda/ownership/replay.lyr",
+      "oldPath": null,
+      "oldId": "18dfdf21d65f44e5efa4b814f1c2e125f1f99fcd99a6d992cf033a05dbb83639",
+      "newId": "d2faab5fba7e9ff60ece527a4b8a5e77e5eda4b5c5643892f266093d13a08718"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/compiler/coda/suite.lyr",
       "oldPath": null,
       "oldId": "5dce3a2fbb65c40a437a8f78c1ccbd3593f58ab8fc79a9c6038eec2b00cbbdf0",
       "newId": "5cde12abd64b3e39bf17af424a21bba087489bf136bf49429e93e352fda38ef1"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/wire/README.md",
+      "oldPath": null,
+      "oldId": "6b283b3e6bbea39ad1980045cecc20a9ad80ccfaacffa8f356ff21026de1aa6b",
+      "newId": "1f8ad511a13e9bfb7b055abcf7aef7c5e9085a2d29b35f118b030436a6e58b38"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/wire/assembled.lyr",
+      "oldPath": null,
+      "oldId": "dabb5be980f265e652fb7b4aa9e8d3a46ffe6b79727151b2adcb2f51cd6a021f",
+      "newId": "fb2b039037642a1a8a962c3ed35edd829583a7f5886732dff0ad1d237791a69a"
     },
     {
       "status": "modified",
@@ -10506,6 +10898,22 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/compiler/coda/wire/graphs.txt",
+      "oldPath": null,
+      "oldId": "20b5616d4e5e456d228a6d84041ce7075bfb3e97fe806cc72d7ef1a3d71461b2",
+      "newId": "226f7b16613ef33bdacc43116a6bd14c44d2770c7b1487090f14b623a1d7d9a1"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/wire/heavy.txt",
+      "oldPath": null,
+      "oldId": "f89b249942ca210c7deb3246357f9f92d885e2073d2b7e0dbefb8aac35e4c5eb",
+      "newId": "5ea811c461c276441b499b4a4b06ce422a19b8023da81252e2d04fed9c2d834e"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/compiler/coda/wire/places.lyr",
       "oldPath": null,
       "oldId": "4397cdbacc5027bc8b21c5d70061cc2c276535fa5d6665813f7b7f2eb306b8a4",
@@ -10517,7 +10925,7 @@
       "path": "tests/compiler/coda/wire/replay.lyr",
       "oldPath": null,
       "oldId": "c7609ad14e232f06739a7e580ad8d35a5a0d958e2f0cfacd5f6754eb694cd2e1",
-      "newId": "cb96cf4c11f8e8c37134aef2c0892a78c29ca4a9cdb353de08cb5e987e9cd4bb"
+      "newId": "97a338031ec71a13d7b529254add71392b5914c214d36f4d204018bbd0e7a6aa"
     },
     {
       "status": "modified",
@@ -10893,7 +11301,7 @@
       "path": "tests/compiler/evidence/library.lyr",
       "oldPath": null,
       "oldId": "d26a5975f68133236653d08c59dfb353af299cf25b86b7423df51f3c13d0ec6b",
-      "newId": "5780f4572f43aaece095ffd9712ab59571d559ab038a417e580a1b570d191f88"
+      "newId": "4cb12073ff4488b115da2f3278274ea7850d868e301ba3b174d27c29f4c4de50"
     },
     {
       "status": "modified",
@@ -10909,7 +11317,7 @@
       "path": "tests/compiler/evidence/path_theorems.lyr",
       "oldPath": null,
       "oldId": "4edca8bd92cd2c96089a126e26758be15d28cf623ee431b7d299c0735b0454e9",
-      "newId": "374b9d2d81e6b9001f91d79c1395d5ed19d4c56457816c68f2d7385ea37826a2"
+      "newId": "9dc4dca3f0d58921dc1a38dc3698f117aef5de1b3df79fc4d47b6dad09f3b720"
     },
     {
       "status": "added",
@@ -10973,7 +11381,7 @@
       "path": "tests/compiler/evidence/theorems.md",
       "oldPath": null,
       "oldId": "5952aaddacf611930a58e603d9c163d3812a1b84a914999cd3c189377170e792",
-      "newId": "64eb79e03ce27e6ba4245775d92ae6cd552948e1dd9199947edcb8100bf2f58b"
+      "newId": "aead396b0f4119f616a87bd59e72390191a957cc0f04f6b17f5b222f3af6ecd6"
     },
     {
       "status": "modified",
@@ -11037,7 +11445,7 @@
       "path": "tests/compiler/fmt/README.md",
       "oldPath": null,
       "oldId": "972dc58b22528af105562af19ada1d861543337abdd476883fb1eaecd62365cb",
-      "newId": "caf7de59a6a9883716fe56c432cb043fdac5e01900c4e10b729d4b5bc710ab3f"
+      "newId": "5b712fa88c96a7554ae2f85eed0b3e229812993960a082828cbde2f101caa8ee"
     },
     {
       "status": "modified",
@@ -11053,7 +11461,7 @@
       "path": "tests/compiler/fmt/commas.in",
       "oldPath": null,
       "oldId": null,
-      "newId": "59a0f3091cc01091ee48a78c402806ff2ea936c16cbfab65de9c1f2ec797eac5"
+      "newId": "21069c9bf3960d7208ac5bdbbdf16e0885cc5e34c37028eae1194f2052fec16a"
     },
     {
       "status": "added",
@@ -11061,7 +11469,7 @@
       "path": "tests/compiler/fmt/commas.out",
       "oldPath": null,
       "oldId": null,
-      "newId": "ae7941f744f01c571baeb6c7148cd1c79ff9e4f849b11c85e5aeac03a44f8b5e"
+      "newId": "1b4bae55ea5b5e10282708b11f67dad4a99734885a0d0c7267499d342b75b5d1"
     },
     {
       "status": "modified",
@@ -11085,7 +11493,7 @@
       "path": "tests/compiler/fmt/controls.lyr",
       "oldPath": null,
       "oldId": "bc3ea9fff91b57302a3756403cf58475ef85030373fb07df7ca76acdbee4ca9d",
-      "newId": "75e0ce6d245445f68ea0d5b1dc55afeaa4fa0686a50735b08e0491f03db8cb9b"
+      "newId": "870885f613c307cf66631d43a9268c3cf57808ec1d56d472adf82a0c15106c97"
     },
     {
       "status": "modified",
@@ -11125,7 +11533,7 @@
       "path": "tests/compiler/fmt/scoped.lyr",
       "oldPath": null,
       "oldId": "87d49dc371f1ad2a22ce219e733ed5af71856609521f6d3ec11d0df54debe366",
-      "newId": "1d4c3db4ef3b4ac3d8a152571e8b4fcb8bb20b1f918b4fafcad1cc240dbe54ca"
+      "newId": "99f3468e3951d61b25804d8eaaadc84adba516a0cf12074218e8a485142b744f"
     },
     {
       "status": "modified",
@@ -11621,7 +12029,7 @@
       "path": "tests/dependent/goals/cases.jsonl",
       "oldPath": null,
       "oldId": "76987495a6337733135353fe9f61041d954cf04a0cd0a4acca0bfd73d93bcd2b",
-      "newId": "21cb798634564b11841a58a77bceddd6a26afd953a62e869e840461c445ea3b5"
+      "newId": "588f6841b1d8531f3a6cd3ab0d4987666a9a311261c06ae560b6597a283b20ad"
     },
     {
       "status": "modified",
@@ -11634,6 +12042,14 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/dependent/library/transcript.txt",
+      "oldPath": null,
+      "oldId": "c45cebed1622d9a2d62e5e3fca7a9a7aa9fa721f1990889865c6a856dd01dfe5",
+      "newId": "29c557416f6cd1e0dbe109946dab1b09f70aba5c5f63197c3d880711c9aaa9d8"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/dependent/requests/full_theorem.lyr",
       "oldPath": null,
       "oldId": "c84f52cb09a10f8c02997e9ed4fd7d292d741e3e105252ccada8220377ee69bd",
@@ -11642,10 +12058,18 @@
     {
       "status": "modified",
       "category": "tests",
+      "path": "tests/dependent/rules/answers.txt",
+      "oldPath": null,
+      "oldId": "35a146080dcf183f93950c60341e576f5ace5884bbb800a0db96ea908f989e4b",
+      "newId": "4d9f57c5ababbbc9e11ba0865890dca9bf51c801126ebbe8e62d02153db35955"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
       "path": "tests/dependent/theorems/README.md",
       "oldPath": null,
       "oldId": "cead632d940dd4d7b51055b71126ef80b143642bb2f33b7a1f8047c2a8c669d5",
-      "newId": "166aba9984877c22ff8ee93a907f08b10f6dc1bfdf44d8b975a8265e6454a7f8"
+      "newId": "c5f09cf018b78c3093ea994f6209aafa58a0d161e2dbd489846251e4c91e2fb2"
     },
     {
       "status": "added",
@@ -11654,6 +12078,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "11c4b2dbd4df626e89018755c49391b7c4a5337e5040e9a32c3bdd9a48f5a21d"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/dependent/theorems/bisimulation.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "4ddf1517ff7e34a5f331482c9edbc88067f81060c32c48c3292a96204407a4b6"
     },
     {
       "status": "added",
@@ -11742,6 +12174,14 @@
       "oldPath": null,
       "oldId": "528815ca3d55abd2c66ee1ff9705a61d60ad06be723cad6d0190d554fd8d5abb",
       "newId": "b907926b09e5de68520389c6a12c5a74b53e57b3f18f8787cb8c8fbafee8573d"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/dependent/theorems/handlers.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "8fa467320685f8a3399b22064877042267944c41939332c3ef799cb42f0be10b"
     },
     {
       "status": "added",
@@ -11858,6 +12298,14 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/dependent/theorems/reject/bisimulation.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "de96340ab98df4255799eff663b52791125b8da8e5661f5fa3cc55783e568a2d"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/dependent/theorems/reject/borders.lyr",
       "oldPath": null,
       "oldId": null,
@@ -11918,6 +12366,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "9b991b95f89fc683894cdda9eccf0fdb9642aa49a6f1a32a5bba9eb27e57e316"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/dependent/theorems/reject/handlers.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "4805cdac0fbc4f31c7904b2bb51532de7fd8e5063e8c56e248c30f4d92aa8ccf"
     },
     {
       "status": "added",
@@ -12086,6 +12542,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "485c5b0d620397d2169a980281e016400c39062288c1424c1236c3f52c9e41a9"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/dependent/words/answers.txt",
+      "oldPath": null,
+      "oldId": "158d88d4d2fbb2bdd18738bf3449d99c834beb43278eaabcc3b42139f0b8e9f8",
+      "newId": "14bd92ec4381e4e7535998fcd4654f26c7d8ca597c25517abb892d68928b6c68"
     },
     {
       "status": "modified",
@@ -12586,6 +13050,62 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_arm_pattern.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "bc4ce472d04e20c3e85de8527e16db27fb822483b64251a0bd7c2ec4bbe5f9bc"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_call.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "a7824b846e5eff8fe571a52660fa98f7285b034e299a855a08d472e83171617d"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_call_result.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "f4784babd183b14ed6bfde39321e17fa6f7dab3c223efa17b349fac0afe7451b"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_explicit_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "bf9f4f6d31614806bb64732a9fd1e6555372dd698cf52e6f4e5a71aa66a3e649"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_match.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "4b1911706288cdc0d351408ff821e1b7553374ebd035557e0f6ca98ae21e35f7"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "3b9ddeab8c654efcd8acd4b0759d9792489c7d4b4267ff6af4006f08bcad35eb"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_tuple_pattern.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "dd22814aa7372f463fb99c54b243542325dfd44ddb0f4751184dc2659c5eec43"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/function_explicit_path.lyr",
       "oldPath": null,
       "oldId": null,
@@ -12614,6 +13134,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "7ab695b1338070bc9904964ff974a30ff22cfaa9feeb9325083febaab955f8c7"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_local_top_explicit_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "38eb0d1b46404a089f3b98c13969a19c8e40c630f48c67baf478802bd5f0ddbd"
     },
     {
       "status": "added",
@@ -12682,6 +13210,22 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/function_top_explicit_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "a759a1014ff5378f94d2c368f2c475c98b8b283120cc983f0c00fc90f4162b42"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_top_local_explicit_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "42d3080b9db89b74463e650e8a2a448408812bfbaea6fdb31ce6e1e92effd8e1"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/index_without_result.lyr",
       "oldPath": null,
       "oldId": null,
@@ -12734,6 +13278,46 @@
       "oldPath": null,
       "oldId": null,
       "newId": "ca8de4d0d4e910f597be9e8e9f0d853433b17421f09026f93723211845f666ee"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "419a4c2eb386e39405919c92b96df624dff3e7dde8c1d276fd933ef66a3c685c"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_ok.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "4c89fb7713604e8866d7b328f7a7080ddcf41336c79a58d143481e08bf329337"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_unbound.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "a229e5c5c66d86139daa20b9b0cd1c49bc5c035a7a827861a04206d53158e144"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_unbound_sum.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "c582ecfd2debde52ed8204b558a9271cd915279c292a022a0229e860cf9dc75d"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/none_explicit_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "6308cc78fdbf3005ee4c6b3acccb02f91432009a28764ae8f9287f1ab4657716"
     },
     {
       "status": "added",
@@ -12794,6 +13378,62 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_arm_pattern_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "5f181ebf977022339bc499f18af396962e322f09c29755a9ebdcd8533c8ad74a"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_call_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "e5d2515795ffd97f18859f2a22fced09d8db79be60b9f96f9dfe2565aeb24a43"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_call_result_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "2a851500b53fd32bba5bde072fe5dfd1748f20ab82f2c781b869275be4296bfa"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_match_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "68d34570a6402f3a59e32c60a5d7d88be36a23910c83e69f04b122b9a2727b6a"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_path_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "bd3c2051fb0a5e7d2b078f2fd34cd1b5d526150458fb4169bd1eca0a2fa0dd97"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_path_ok.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "1737335b300cf8b142db996be8a8f27cdc4631b97fca50a1f7a008905e4b1ee7"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_tuple_pattern_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "5e8d73c7ec400068ff0cfa5e5a8a97a9e81174438589a4633ee95196e71665a8"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/plain_explicit_path_diff.lyr",
       "oldPath": null,
       "oldId": null,
@@ -12842,6 +13482,14 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/plain_top_record_explicit_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "c7bf2c0b0516f28fdd21deb9ba2b9154550f46f23b70a98dc3e6a7887d06c768"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/result_elsewhere.lyr",
       "oldPath": null,
       "oldId": null,
@@ -12861,7 +13509,7 @@
       "path": "tests/next/refusals/transcript.txt",
       "oldPath": null,
       "oldId": "1d64b732b01242896de3a1af4b97a455b58d3fd3d0de180206e83d2f8f3e71f1",
-      "newId": "231ede03d917db0ca90226b6bddd0e332f20f160e98a7e1d388d0d2853f5cf5b"
+      "newId": "9a554f07455f7d6a5bf532605d867353c25240b17b0f269e639328c6e795fea9"
     },
     {
       "status": "added",
@@ -13206,6 +13854,30 @@
       "oldPath": null,
       "oldId": "224dc74b63e61bd39da5aeccf6ea57e912188e0fcc7e3c57eb8a2f6efa90a6f4",
       "newId": "53fef2941a54432103daa4ccde7674bc1c61206a9b31f367d32ca5eb4cd2b87c"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/solver/forged.txt",
+      "oldPath": null,
+      "oldId": "dd0c8d3020e5ec1dd4df9d0111f3130710877dcd026fdf17233ab39149b0ae42",
+      "newId": "02c108b9f0eb8d384660e57e49bd7889e3f8031626c8e57b6f4553c7063616f2"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/solver/kernel.txt",
+      "oldPath": null,
+      "oldId": "6e78a649e5109c6e6f506ffb6c678afa095e230e9103ff61fba021a27be53882",
+      "newId": "96e575991024648eaffa66d1ad4f8221461c68a29b8adda13ecc511a1d910176"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/solver/sessions.txt",
+      "oldPath": null,
+      "oldId": "9214119f892ac074c3ea02a6c97a28cdb0412954d5e6335c13bcf6fc9f4bd7b8",
+      "newId": "da50e74cab6ca5b622696618766a04196cc256ecd4b87646afb65f773cdfc332"
     },
     {
       "status": "modified",
@@ -14104,8 +14776,8 @@
   "links": {
     "repo": "https://github.com/lyren-lang/lyren",
     "baseCommit": "https://github.com/lyren-lang/lyren/commit/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4",
-    "headCommit": "https://github.com/lyren-lang/lyren/commit/63d43fb8194978358465a1ba57780215902b657c0c1373b22f0a365538ab6a23",
-    "compare": "https://github.com/lyren-lang/lyren/compare/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4...63d43fb8194978358465a1ba57780215902b657c0c1373b22f0a365538ab6a23"
+    "headCommit": "https://github.com/lyren-lang/lyren/commit/ca3151e0de730263b3d6485c3b2b6400573956a060458d2d82980f3978699579",
+    "compare": "https://github.com/lyren-lang/lyren/compare/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4...ca3151e0de730263b3d6485c3b2b6400573956a060458d2d82980f3978699579"
   },
   "error": null
 }

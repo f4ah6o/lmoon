@@ -48,6 +48,22 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:whit
 .kv div{background:#f7f9fd;border:1px solid #e6ecf6;border-radius:8px;padding:8px 11px;min-width:0}
 .kv small{display:block;font-size:11px;color:var(--fade)}
 .kv strong{font-size:14px;overflow-wrap:anywhere}
+.kv .kpi-val{font-size:20px;font-weight:740;letter-spacing:-.5px;line-height:1.3;margin-top:2px}
+.kv .kpi-sub{display:block;font-size:11px;color:var(--fade);margin-top:2px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fade);margin:8px 0 4px}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.plot-box{background:#fafcff;border:1px solid #e6ecf6;border-radius:10px;padding:12px 14px;margin:10px 0 14px}
+.plot-box svg{display:block;width:100%;height:auto}
+.bar-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0 14px}
+.bar-card{background:#fafcff;border:1px solid #e6ecf6;border-radius:10px;padding:12px 14px;min-width:0}
+.bar-card h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bar-card h4 small{font-weight:400;color:var(--fade);font-size:12px}
+.bar-row{display:grid;grid-template-columns:minmax(108px,130px) 1fr auto;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.bar-track{height:12px;background:#e8eef8;border-radius:999px;overflow:hidden;min-width:0}
+.bar-fill{height:100%;border-radius:999px}
+.bar-val{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:var(--ink)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 footer{padding:25px 0 45px;color:var(--fade);font-size:13px}
 @media(max-width:700px){
@@ -57,6 +73,7 @@ article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
 #cases tr{display:grid;grid-template-columns:1fr auto}#cases thead{display:none}
 #cases td{border:0;padding-bottom:0}#cases td:last-child{grid-column:1/-1;padding:0 4px 8px;border-bottom:1px solid var(--line)}
 .links{gap:9px}nav a{font-size:12px}
+.bar-cards{grid-template-columns:1fr}.bar-row{grid-template-columns:minmax(90px,106px) 1fr auto;font-size:11px}
 }
 </style>
 <header><nav><strong>lmoon</strong><div class="links"><a href="#bench">変換速度</a><a href="#exec-bench">実行速度</a><a href="#history">履歴</a><a href="#upstream">上流追従</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
@@ -80,7 +97,14 @@ article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
 </section>
 <section id="exec-bench"><div class="row"><h2>実行速度ベンチマーク (3系統比較)</h2><small id="exec-bench-meta"></small></div>
 <p id="exec-bench-note" style="margin:6px 0 10px"></p>
-<div class="scroll"><table><thead><tr><th>ワークロード</th><th>系統</th><th>ターゲット</th><th>状態</th><th>ビルド ms</th><th>実行中央値 ms</th><th>実行 P90 ms</th><th>対照比 / 備考</th></tr></thead><tbody id="exec-bench-list"></tbody></table></div>
+<div class="kv" id="exec-bench-kpis"></div>
+<div class="plot-box" id="exec-bench-plot-wrap">
+<div class="row"><strong style="font-size:14px">速度比ドットプロット — Speed Ratio (%)</strong><div class="legend" id="exec-bench-legend"></div></div>
+<p style="margin:2px 0 6px">Speed Ratio (%) = 対照中央値 ÷ lmoon 中央値 × 100。破線 = 100%（同速）、右が lmoon 高速・左が対照高速。</p>
+<div id="exec-bench-dotplot"></div>
+</div>
+<div class="bar-cards" id="exec-bench-bars"></div>
+<div class="scroll"><table><thead><tr><th>ワークロード</th><th>系統</th><th>ターゲット</th><th>状態</th><th>ビルド ms</th><th>実行中央値 ms</th><th>実行 P90 ms</th><th>Speed Ratio (%)</th><th>Time Ratio (×)</th></tr></thead><tbody id="exec-bench-list"></tbody></table></div>
 <div id="exec-bench-controls" style="margin-top:8px"></div>
 <div id="exec-bench-refs" style="margin-top:8px"></div>
 </section>

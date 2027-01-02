@@ -4,6 +4,7 @@ import { buildHistoryEntry, mergeHistory, areComparable } from './history.mjs'
 import {
   summarizeSamples,
   buildInterleavedSchedule,
+  normalizeTrackOutput,
   verifyOutput,
   computeSpeedRatios,
   runNegativeControlTranspile,
@@ -144,10 +145,17 @@ test('buildInterleavedSchedule rotates tracks across rounds', () => {
 })
 
 test('verifyOutput rejects mismatched stdout (negative control)', () => {
-  assert.equal(verifyOutput('ok\n', 'ok\n', 't').ok, true)
-  const bad = verifyOutput('bad\n', 'ok\n', 't')
+  assert.equal(verifyOutput('ok\n', 'ok\n', 'lmoon-native').ok, true)
+  const bad = verifyOutput('bad\n', 'ok\n', 'lmoon-native')
   assert.equal(bad.ok, false)
   assert.match(bad.reason, /output mismatch/)
+})
+
+test('normalizeTrackOutput strips trailing Lyren value () epilogue only for lyren-native', () => {
+  assert.equal(normalizeTrackOutput('ok\nvalue ()\n', 'lyren-native'), 'ok\n')
+  assert.equal(verifyOutput('ok\nvalue ()\n', 'ok\n', 'lyren-native').ok, true)
+  assert.equal(verifyOutput('bad\nvalue ()\n', 'ok\n', 'lyren-native').ok, false)
+  assert.equal(verifyOutput('ok\nvalue ()\n', 'ok\n', 'lmoon-native').ok, false)
 })
 
 test('computeSpeedRatios suppresses ratios when a track is blocked, not_run, or failed', () => {

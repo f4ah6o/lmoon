@@ -19,7 +19,7 @@ The Mooncakes benchmark module (`bench/exec/mooncakes/`) is intentionally isolat
 
 - **Compile vs. Execution Separation**: `transpileMs` (lmoon only) and `buildMs` (AOT/release build) are measured and reported separately from `execMedianMs` / `execP90Ms` / `execMinMs` / `execMaxMs`.
 - **Interleaved Sampling**: Pre-built binaries/bundles are executed in rotated round-robin order (`WARMUP = 2`, `SAMPLES = 7`) so runner CPU/thermal drift affects every track equally.
-- **Exact Output Verification**: Every single sample asserts `stdout === expectedStdout`. Any mismatch fails verification immediately and suppresses speed ratios.
+- **Exact Output Verification**: Every single sample asserts exact stdout equality against the golden payload (for `lyren-native`, the Lyren runtime's trailing `value ()\n` epilogue after `main ()` is stripped before comparing the payload; all other tracks compare raw stdout verbatim). Any mismatch fails verification immediately and suppresses speed ratios.
 - **Negative Controls**:
   - **Spawn overhead floor**: `bin_noop` (`native` and `js`, plus `lyren` `noop.lyr` when available) measures trivial process startup latency to prove workload runtimes are well above the harness launch floor.
   - **Failure / mismatch guards**: Untranslatable Lyren input must fail immediately with `ERROR ...`, and mismatched outputs must reject ratio computation.

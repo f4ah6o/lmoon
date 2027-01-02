@@ -5,6 +5,7 @@ let env.core.(
   failure.(oom),
   mem.(alloc, arena, mut),
   num.(u32),
+  result.(err, ok),
 )
 let env.std.io.(println)
 

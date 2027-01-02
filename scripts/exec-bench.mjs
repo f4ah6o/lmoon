@@ -57,8 +57,20 @@ export function buildInterleavedSchedule(trackKeys, rounds) {
   return schedule
 }
 
+export function normalizeTrackOutput(stdout, trackKey) {
+  if (typeof stdout !== 'string') return ''
+  if (trackKey === 'lyren-native') {
+    if (stdout === 'value ()\n') return ''
+    if (stdout.endsWith('\nvalue ()\n')) {
+      return stdout.slice(0, -'value ()\n'.length)
+    }
+  }
+  return stdout
+}
+
 export function verifyOutput(actual, expected, label = 'track') {
-  if (actual === expected) return { ok: true, reason: null }
+  const normalized = normalizeTrackOutput(actual, label)
+  if (normalized === expected) return { ok: true, reason: null }
   return {
     ok: false,
     reason: `${label}: output mismatch (expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)})`,
@@ -344,8 +356,9 @@ function measureInterleaved(builtTracks, expectedStdout, warmupRuns, sampleCount
     for (const key of round) {
       const t = builtTracks[key]
       const r = runCmd(t.cmd, t.args, { timeout: 60000 })
-      if (r.res.error || r.res.status !== 0 || r.res.stdout !== expectedStdout) {
-        throw new Error(`Warmup verification failed on ${key}`)
+      const check = verifyOutput(r.res.stdout, expectedStdout, key)
+      if (r.res.error || r.res.status !== 0 || !check.ok) {
+        throw new Error(`Warmup verification failed on ${key}: ${check.reason || r.res.stderr || r.res.error?.message}`)
       }
     }
   }
@@ -458,6 +471,7 @@ async function main() {
         scheduling: 'rotated-interleaved',
         compileAndExecSeparated: true,
         exactStdoutAssertedPerSample: true,
+        lyrenRuntimeEpilogueNote: 'lyren-native strips trailing "value ()\\n" runtime epilogue before exact payload comparison',
       },
       environment: {
         cpu: cpus()[0]?.model || 'unknown',

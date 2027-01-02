@@ -2,7 +2,14 @@
 pub fn translate(source : String) -> Result[String, String] {
   try {
     let tokens = lex(source)
-    let p : Parser = { tokens, arities: signatures(tokens), pos: 0, generic: [], records: {}, constructors: {}, helpers: {} }
+    let mut uses_i32 = false
+    for t in tokens {
+      if t.text == "i32" {
+        uses_i32 = true
+        break
+      }
+    }
+    let p : Parser = { tokens, arities: signatures(tokens), pos: 0, generic: [], records: {}, constructors: {}, helpers: {}, uses_i32, uint_vars: {} }
     let decls = []
     while p.peek().text != "<eof>" {
       let code = p.decl()
@@ -93,6 +100,31 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|  let xs = lm_bytes(text)
       #|  if a > b || b > xs.length().reinterpret_as_uint() { return Err(()) }
       #|  lm_decode(xs[a.reinterpret_as_int():b.reinterpret_as_int()].to_array())
+      #|}
+      #|
+      #|
+    ))
+  }
+  if helpers.contains("text_cut") {
+    buf.write_string((
+      #|fn lm_text_cut(sep : String, s : String) -> (String, String)? {
+      #|  match s.find(sep) {
+      #|    Some(i) => Some((s[0:i].to_owned(), s[i + sep.length():].to_owned()))
+      #|    None => None
+      #|  }
+      #|}
+      #|
+      #|
+    ))
+  }
+  if helpers.contains("text_drop_end") {
+    buf.write_string((
+      #|fn lm_text_drop_end(suffix : String, s : String) -> String? {
+      #|  if s.has_suffix(suffix) {
+      #|    Some(s[0:s.length() - suffix.length()].to_owned())
+      #|  } else {
+      #|    None
+      #|  }
       #|}
       #|
       #|

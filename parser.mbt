@@ -7,6 +7,8 @@ priv struct Parser {
   records : Map[String, Bool]
   constructors : Map[String, Bool]
   helpers : Map[String, Bool]
+  uses_i32 : Bool
+  uint_vars : Map[String, Bool]
 }
 
 ///|
@@ -48,6 +50,7 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
   let t = p.peek()
   match p.take() {
     "str" | "string" => "String"
+    "i32" => "Int"
     "u32" | "u16" | "u8" => "UInt"
     "bytes" => "Array[UInt]"
     "bool" => "Bool"
@@ -126,13 +129,15 @@ fn Parser::adt(p : Parser, name : String) -> String raise Syntax {
 ///|
 fn Parser::pattern(p : Parser) -> String raise Syntax {
   if p.eat("(") {
-    if p.eat(")") { return "()" }
+    if p.eat(")") { return "_" }
     let parts = [p.pattern()]
     while p.eat(",") { parts.push(p.pattern()) }
     p.need(")")
     return if parts.length() == 1 { parts[0] } else { "(" + parts.join(", ") + ")" }
   }
-  if digit(p.peek().text[0].to_int()) { return p.take() + "U" }
+  if digit(p.peek().text[0].to_int()) {
+    return if p.uses_i32 { p.take() } else { p.take() + "U" }
+  }
   let v = p.ident()
   match v {
     "_" | "true" | "false" => v
@@ -149,13 +154,19 @@ fn Parser::pattern(p : Parser) -> String raise Syntax {
 }
 
 ///|
-fn Parser::clauses(p : Parser, arity : Int) -> String raise Syntax {
+fn Parser::clauses(p : Parser, arity : Int, param_types : Array[String]) -> String raise Syntax {
   let col = p.peek().col
   let cases = []
   if p.peek().text != "|" { fail(p.peek(), "expected clause") }
   while p.peek().col == col && p.eat("|") {
     let patterns = []
-    for i = 0; i < arity; i = i + 1 { patterns.push(p.pattern()) }
+    for i = 0; i < arity; i = i + 1 {
+      let pat = p.pattern()
+      if i < param_types.length() && param_types[i] == "UInt" && pat.has_prefix("v_") {
+        p.uint_vars[pat] = true
+      }
+      patterns.push(pat)
+    }
     let pat = if arity == 1 { patterns[0] } else { "(" + patterns.join(", ") + ")" }
     let cond = if p.eat("when") { " if " + p.expr(0) } else { "" }
     p.need("->")
@@ -167,10 +178,10 @@ fn Parser::clauses(p : Parser, arity : Int) -> String raise Syntax {
 
 ///|
 fn Parser::binding(p : Parser) -> String raise Syntax {
-  let name = p.ident()
+  let pat = p.pattern()
   let ann = if p.eat(":") { " : " + p.ty() } else { "" }
   p.need(":=")
-  "let v_" + name + ann + " = " + p.expr(0)
+  "let " + pat + ann + " = " + p.expr(0)
 }
 
 ///|
@@ -207,6 +218,7 @@ fn Parser::decl(p : Parser) -> String raise Syntax {
   }
   let types = []
   p.generic.clear()
+  p.uint_vars.clear()
   let mut raises = ""
   if p.eat(":") {
     types.push(p.ty())
@@ -259,5 +271,5 @@ fn Parser::decl(p : Parser) -> String raise Syntax {
   let value = if arity == 1 { "a0" } else { "(" + args.join(", ") + ")" }
   let params_ty = if p.generic.is_empty() { "" } else { "[" + p.generic.join(", ") + "]" }
   "fn" + params_ty + " v_" + name + "(" + params.join(", ") + ") -> " + types[arity] + raises +
-    " {\n  match " + value + " " + p.clauses(arity) + "\n}"
+    " {\n  match " + value + " " + p.clauses(arity, types) + "\n}"
 }

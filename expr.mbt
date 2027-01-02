@@ -32,8 +32,13 @@ fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
       other => other
     }
     let rhs = p.expr(prec + 1)
-    let right = if op == "<<" || op == ">>" { "(" + rhs + ").reinterpret_as_int()" } else { rhs }
-    lhs = "(" + lhs + " " + op + " " + right + ")"
+    let left = if p.uses_i32 && lhs.length() > 0 && digit(lhs[0].to_int()) && p.uint_vars.contains(rhs) {
+      lhs + "U"
+    } else {
+      lhs
+    }
+    let right = if op == "<<" || op == ">>" { "(" + rhs + " : UInt).reinterpret_as_int()" } else { rhs }
+    lhs = "(" + left + " " + op + " " + right + ")"
   }
   if min_prec == 0 {
     while p.eat("|>") {
@@ -79,12 +84,14 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
     ("v_ok", 1) => "Ok" + call
     ("v_err", 1) => "Err" + call
     ("v_some", 1) => "Some" + call
-    ("v_u32", 1) | ("string.view", 1) | ("v_comptime", 1) => a
+    ("v_u32", 1) => "(" + a + " : UInt)"
+    ("v_i32", 1) => "(" + a + " : UInt).reinterpret_as_int()"
+    ("v_decide_bool", 1) | ("string.view", 1) | ("v_comptime", 1) => a
     ("v_u16", 1) => "(" + a + " & 65535U)"
     ("v_u8", 1) => "(" + a + " & 255U)"
     ("v_div", 2) => "(" + a + " / " + args[1] + ")"
     ("v_mod", 2) => "(" + a + " % " + args[1] + ")"
-    ("slice.get", 2) => args[1] + ".get((" + a + ").reinterpret_as_int())"
+    ("slice.get", 2) => args[1] + ".get((" + a + " : UInt).reinterpret_as_int())"
     ("slice.len", 1) => a + ".length().reinterpret_as_uint()"
     ("slice.each", 2) => "{ let lm_each = " + a + "; for lm_x in " + args[1] + " { lm_each(lm_x) } }"
     ("hex.digit", 2) => {
@@ -92,6 +99,18 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       "lm_digit" + call
     }
     ("slice.count", 2) => args[1] + ".filter(" + a + ").length().reinterpret_as_uint()"
+    ("str.len", 1) => {
+      p.helpers["bytes"] = true
+      "lm_bytes(" + a + ").length().reinterpret_as_uint()"
+    }
+    ("text.cut", 2) => {
+      p.helpers["text_cut"] = true
+      "lm_text_cut" + call
+    }
+    ("text.drop_end", 2) => {
+      p.helpers["text_drop_end"] = true
+      "lm_text_drop_end" + call
+    }
     ("str.bytes", 1) => {
       p.helpers["bytes"] = true
       "lm_bytes" + call
@@ -177,7 +196,7 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     "match" => {
       let value = p.expr(0)
       p.need("with")
-      "match " + value + " " + p.clauses(1)
+      "match " + value + " " + p.clauses(1, [])
     }
     "true" => "true"
     "false" => "false"
@@ -194,7 +213,7 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     }
     "spawn" | "arena" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")
     s if s[0] == 34 => p.literal(s)
-    s if digit(s[0].to_int()) => s + "U"
+    s if digit(s[0].to_int()) => if p.uses_i32 { s } else { s + "U" }
     s if letter(s[0].to_int()) => {
       if p.eat(".") {
         let field = p.ident()
@@ -215,9 +234,9 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
   while p.peek().text == "[" && p.peek().line == p.tokens[p.pos - 1].line &&
         p.peek().col == p.tokens[p.pos - 1].col + p.tokens[p.pos - 1].text.length() {
     p.need("[")
-    let lo = "(" + p.expr(0) + ").reinterpret_as_int()"
+    let lo = "(" + p.expr(0) + " : UInt).reinterpret_as_int()"
     if p.eat("..") {
-      let hi = "(" + p.expr(0) + ").reinterpret_as_int()"
+      let hi = "(" + p.expr(0) + " : UInt).reinterpret_as_int()"
       x = x + "[" + lo + ":" + hi + "].to_array()"
     } else { x = x + "[" + lo + "]" }
     p.need("]")

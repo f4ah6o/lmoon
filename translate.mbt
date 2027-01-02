@@ -128,6 +128,45 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|
     ))
   }
+  if helpers.contains("utf8_next") {
+    buf.write_string((
+      #|fn lm_utf8_next(s : String) -> (UInt, String)? {
+      #|  for c in s {
+      #|    let step = if c.to_int() > 0xFFFF { 2 } else { 1 }
+      #|    return Some((c.to_int().reinterpret_as_uint(), s[step:].to_owned()))
+      #|  }
+      #|  None
+      #|}
+      #|
+      #|
+    ))
+  }
+  if helpers.contains("text_drop_start") {
+    buf.write_string((
+      #|fn lm_text_drop_start(prefix : String, s : String) -> String? {
+      #|  if s.has_prefix(prefix) {
+      #|    Some(s[prefix.length():].to_owned())
+      #|  } else {
+      #|    None
+      #|  }
+      #|}
+      #|
+      #|
+    ))
+  }
+  if helpers.contains("text_lines") {
+    buf.write_string((
+      #|fn[T] lm_text_lines(f : (T, String) -> T, init : T, s : String) -> T {
+      #|  let mut acc = init
+      #|  for part in s.split("\n") {
+      #|    acc = f(acc, part.to_string())
+      #|  }
+      #|  acc
+      #|}
+      #|
+      #|
+    ))
+  }
   if helpers.contains("text_cut") {
     buf.write_string((
       #|fn lm_text_cut(sep : String, s : String) -> (String, String)? {

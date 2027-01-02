@@ -138,6 +138,7 @@ fn Parser::pattern(p : Parser) -> String raise Syntax {
     p.need(")")
     return if parts.length() == 1 { parts[0] } else { "(" + parts.join(", ") + ")" }
   }
+  if p.peek().text[0] == 34 { return p.take() }
   if digit(p.peek().text[0].to_int()) {
     return if p.uses_i32 { p.take() } else { p.take() + "U" }
   }

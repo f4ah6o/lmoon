@@ -103,3 +103,31 @@ test "erased arena/box, vec, and builder/utf8.fold lower cleanly" {
   assert_true(code.contains("lm_utf8_fold(v_step, StringBuilder::new(), \"a\")"))
   assert_true(code.contains("v_count(2U)"))
 }
+
+///|
+test "multiline strings, string patterns, and text/utf8 helpers lower cleanly" {
+  let src =
+    #|let input := """
+    #|  hi
+    #|  """
+    #|let check : bool -> str -> bool :=
+    #|  | ok row -> match utf8.next row with
+    #|    | some (_, "") -> ok
+    #|    | _ -> slice.all (| (b : u8) -> b <= 126) (str.bytes row)
+    #|let main :=
+    #|  | () -> (
+    #|    let clean := text.replace "\r" "" input;
+    #|    let _ := text.starts "h" clean;
+    #|    let _ := text.drop_start "h" clean;
+    #|    let _ := str.get 0 clean;
+    #|    text.lines check true clean
+    #|  )
+  let code = @lmoon.transpile(src)
+  assert_true(code.contains("let v_input : String = \"hi\\n\""))
+  assert_true(code.contains("Some((_, \"\")) => v_ok"))
+  assert_true(code.contains(".replace_all(old=\"\\r\", new=\"\")"))
+  assert_true(code.contains("lm_utf8_next("))
+  assert_true(code.contains("lm_text_drop_start("))
+  assert_true(code.contains("lm_text_lines("))
+  assert_true(@lmoon.transpile("let s := \"\"\"\n  unterminated").has_prefix("ERROR "))
+}

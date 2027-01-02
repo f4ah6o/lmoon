@@ -48,7 +48,9 @@ fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
       lhs = p.call(f, piped)
     }
     if p.eat(":=") {
-      if !lhs.has_suffix("]") { fail(p.peek(), "expected indexed assignment") }
+      if !lhs.has_suffix("]") && !lhs.contains(".f_") {
+        fail(p.peek(), "expected indexed or field assignment")
+      }
       return lhs + " = " + p.expr(0)
     }
   }
@@ -131,6 +133,7 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       "lm_bytes(" + args[1] + ").get((" + a + " : UInt).reinterpret_as_int())"
     }
     ("text.replace", 3) => args[2] + ".replace_all(old=" + a + ", new=" + args[1] + ")"
+    ("text.equal", 2) => "(" + a + " == " + args[1] + ")"
     ("text.starts", 2) => args[1] + ".has_prefix(" + a + ")"
     ("text.drop_start", 2) => {
       p.helpers["text_drop_start"] = true
@@ -193,7 +196,7 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
       }
       if p.peek().text == ".." || (p.pos + 1 < p.tokens.length() && p.tokens[p.pos + 1].text == ":=") {
         let fields = []
-        while true {
+        while !p.eat(")") {
           if p.eat("..") {
             fields.push(".." + p.atom())
           } else {
@@ -255,8 +258,10 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
         ignore(p.atom())
         p.steps(start.col)
       } else {
+        let grouped = p.eat("(")
         p.need("attempt")
         p.need("string")
+        if grouped { p.need(")") }
         p.helpers["failure"] = true
         "try { Ok(" + p.expr(0) + ") } catch { LmFailure(msg) => Err(msg) }"
       }
@@ -281,15 +286,20 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     }
     _ => raise Invalid("\{start.line}:\{start.col}: unexpected token \{start.text}")
   }
-  while p.peek().text == "[" && p.peek().line == p.tokens[p.pos - 1].line &&
+  while p.peek().line == p.tokens[p.pos - 1].line &&
         p.peek().col == p.tokens[p.pos - 1].col + p.tokens[p.pos - 1].text.length() {
-    p.need("[")
-    let lo = "(" + p.expr(0) + " : UInt).reinterpret_as_int()"
-    if p.eat("..") {
-      let hi = "(" + p.expr(0) + " : UInt).reinterpret_as_int()"
-      x = x + "[" + lo + ":" + hi + "].to_array()"
-    } else { x = x + "[" + lo + "]" }
-    p.need("]")
+    if p.eat("[") {
+      let lo = "(" + p.expr(0) + " : UInt).reinterpret_as_int()"
+      if p.eat("..") {
+        let hi = "(" + p.expr(0) + " : UInt).reinterpret_as_int()"
+        x = x + "[" + lo + ":" + hi + "].to_array()"
+      } else { x = x + "[" + lo + "]" }
+      p.need("]")
+    } else if p.eat(".") {
+      x = x + ".f_" + p.ident()
+    } else {
+      break
+    }
   }
   x
 }

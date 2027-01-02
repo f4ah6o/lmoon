@@ -131,3 +131,27 @@ test "multiline strings, string patterns, and text/utf8 helpers lower cleanly" {
   assert_true(code.contains("lm_text_lines("))
   assert_true(@lmoon.transpile("let s := \"\"\"\n  unterminated").has_prefix("ERROR "))
 }
+
+///|
+test "parenthesized attempt, forward records, mutable fields, and chained access lower cleanly" {
+  let src =
+    #|let main :=
+    #|  | () -> match with (attempt string) (run ()) with
+    #|    | ok _ -> ()
+    #|    | err _ -> ()
+    #|let run : () -> () / fail string :=
+    #|  | () -> (
+    #|    let b := mut (box_rec (items := [item (val := 1,)],));
+    #|    b.items[0].val := 2;
+    #|    let _ := text.equal "a" "a";
+    #|    ()
+    #|  )
+    #|let item := (val : u32,)
+    #|let box_rec := (items : vec item,)
+  let code = @lmoon.transpile(src)
+  assert_true(code.contains("mut f_val : UInt"))
+  assert_true(code.contains("Ty_box_rec::{ f_items: [Ty_item::{ f_val: 1U }] }"))
+  assert_true(code.contains("v_b.f_items[(0U : UInt).reinterpret_as_int()].f_val = 2U"))
+  assert_true(code.contains("(\"a\" == \"a\")"))
+  assert_true(code.contains("try { Ok(v_run(())) } catch { LmFailure(msg) => Err(msg) }"))
+}

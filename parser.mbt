@@ -111,7 +111,7 @@ fn Parser::adt(p : Parser, name : String) -> String raise Syntax {
       while !p.eat(")") {
         let field = p.ident()
         p.need(":")
-        fields.push("f_" + field + " : " + p.ty())
+        fields.push("mut f_" + field + " : " + p.ty())
         if !p.eat(",") { p.need(")"); break }
       }
       p.records[name] = true

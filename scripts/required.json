@@ -1,9 +1,11 @@
 [
   "guide/ex-browser.lyr",
   "guide/ex-buffer.lyr",
+  "guide/ex-compiler.lyr",
   "guide/ex-count.lyr",
   "guide/ex-galois.lyr",
   "guide/ex-hex.lyr",
+  "guide/ex-js.lyr",
   "guide/ex-letter.lyr",
   "guide/ex-os.lyr",
   "guide/ex-pair.lyr",

@@ -26,6 +26,21 @@ fn signatures(tokens : Array[Token]) -> Map[String, Int] {
   arities
 }
 
+///| Forward references to record constructors need record names before lowering.
+fn record_names(tokens : Array[Token]) -> Map[String, Bool] {
+  let recs = {}
+  let mut i = 0
+  while i + 4 < tokens.length() {
+    if tokens[i].text == "let" && tokens[i].col == 1 &&
+       tokens[i + 2].text == ":=" && tokens[i + 3].text == "(" &&
+       tokens[i + 4].text != "|" {
+      recs[tokens[i + 1].text] = true
+    }
+    i += 1
+  }
+  recs
+}
+
 ///| Capture supplied arguments now. Inlining them in the closure repeats effects.
 fn partial(f : String, args : Array[String], arity : Int) -> String {
   let bindings = []

@@ -1,0 +1,115 @@
+name: Daily Upstream Check
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Upstream ref (branch, tag, or 64-char SHA-256)'
+        required: false
+        default: 'main'
+        type: string
+permissions:
+  contents: read
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check upstream lyren-lang/lyren
+        env:
+          UPSTREAM_REF: ${{ inputs.ref || 'main' }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          npm run upstream:check -- --ref "$UPSTREAM_REF" --json dist/upstream.json
+          jq -e '.schemaVersion == 1 and .completeness.status == "complete" and .error == null' dist/upstream.json >/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-status
+          path: dist/upstream.json
+          if-no-files-found: warn
+  publish-upstream:
+    needs: check-upstream
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency: pages
+    permissions:
+      contents: write
+      pages: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: src
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: pages
+      - uses: actions/download-artifact@v5
+        with:
+          name: upstream-status
+          path: incoming
+      - name: Publish validated upstream status without regenerating benchmarks or history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.branch)" = gh-pages
+          if [ ! -f incoming/upstream.json ] || ! jq -e '.schemaVersion == 1 and .completeness.status == "complete" and .error == null and (.head.sha | test("^[0-9a-f]{64}$"))' incoming/upstream.json >/dev/null 2>&1; then
+            echo "::warning::Incoming upstream.json failed validation; preserving previous gh-pages upstream status"
+            exit 0
+          fi
+          if [ ! -f pages/report.json ]; then
+            echo "::warning::No existing report.json on gh-pages yet; skipping upstream-only publish"
+            exit 0
+          fi
+
+          mkdir -p src/dist
+          cp pages/report.json src/dist/report.json
+          if [ -f pages/history.json ]; then
+            cp pages/history.json src/dist/history.json
+          fi
+          cp incoming/upstream.json src/dist/upstream.json
+
+          (
+            cd src
+            node scripts/site.mjs --report dist/report.json --history dist/history.json --upstream dist/upstream.json --out dist
+            bash scripts/test-site.sh
+          )
+
+          cp src/dist/index.html src/dist/dashboard.js src/dist/upstream.json pages/
+          touch pages/.nojekyll
+
+          cd pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .nojekyll index.html dashboard.js upstream.json
+          if git diff --cached --quiet; then
+            echo "No upstream status changes to publish"
+            exit 0
+          fi
+          head_sha=$(jq -r '.head.sha' upstream.json)
+          fetched_at=$(jq -r '.fetchedAt' upstream.json)
+          git commit -m "Update upstream status for ${head_sha:0:12}"
+          git push origin HEAD:gh-pages
+          sleep 5
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$(git rev-parse HEAD)" \
+            --jq '.workflow_runs[].name' | grep -Fxq 'pages build and deployment'; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+          for i in {1..30}; do
+            if curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/upstream.json?rev=${head_sha:0:12}" \
+              | jq -e --arg sha "$head_sha" --arg ts "$fetched_at" '.head.sha==$sha and .fetchedAt==$ts' >/dev/null; then
+              echo "Live upstream.json verified for $head_sha ($fetched_at)"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

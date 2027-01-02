@@ -18,8 +18,21 @@ jobs:
       - run: npm run test:upstream
       - run: npm run test:report
       - run: bash scripts/test-site.sh
+      - name: Verify fixed upstream acceptance pair
+        run: |
+          npm run upstream:check -- \
+            --base 86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4 \
+            --ref f42de2713a5bbbe5335f5fb3c2d1d573f9d23f2ba5c7412de04170a3104363dc \
+            --json dist/upstream-reference.json
+          jq -e '.schemaVersion == 1 and .completeness.status == "complete" and .hasChanges == true and .corpusImpact.pinnedChangedCount == 0' dist/upstream-reference.json >/dev/null
+      - name: Check latest upstream lyren main
+        run: |
+          if npm run upstream:check -- --ref main --json dist/upstream.json; then
+            jq -e '.schemaVersion == 1 and .completeness.status == "complete" and .error == null' dist/upstream.json >/dev/null
+          else
+            echo "::warning::Latest upstream check failed or was incomplete; publish will preserve prior valid upstream.json"
+          fi
       - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           name: dashboard
           path: dist
@@ -36,38 +49,85 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.sha }}
+          path: src
+      - uses: actions/checkout@v6
+        with:
           ref: gh-pages
+          path: pages
       - uses: actions/download-artifact@v5
         with:
           name: dashboard
-      - name: Refresh the configured Pages branch
+          path: incoming
+      - name: Merge history, preserve valid upstream status, and refresh Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(jq -r .sha report.json)" = "$GITHUB_SHA"
+          test "$(jq -r .sha incoming/report.json)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.branch)" = gh-pages
-          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+          if [ "$(git -C src ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
             echo "A newer main supersedes this report"
             exit 0
           fi
-          touch .nojekyll
+
+          mkdir -p src/dist
+          cp incoming/report.json incoming/cases.json incoming/coverage.txt src/dist/
+
+          if [ -f pages/history.json ]; then
+            node src/scripts/history.mjs --existing pages/history.json --report src/dist/report.json --out src/dist/history.json
+          else
+            node src/scripts/history.mjs --report src/dist/report.json --out src/dist/history.json
+          fi
+
+          has_upstream=0
+          if [ -f incoming/upstream.json ] && jq -e '.schemaVersion == 1 and .completeness.status == "complete" and .error == null' incoming/upstream.json >/dev/null 2>&1; then
+            cp incoming/upstream.json src/dist/upstream.json
+            has_upstream=1
+          elif [ -f pages/upstream.json ] && jq -e '.schemaVersion == 1 and .completeness.status == "complete" and .error == null' pages/upstream.json >/dev/null 2>&1; then
+            cp pages/upstream.json src/dist/upstream.json
+            has_upstream=1
+          fi
+
+          (
+            cd src
+            node scripts/site.mjs --report dist/report.json --history dist/history.json --upstream dist/upstream.json --out dist
+            bash scripts/test-site.sh
+          )
+
+          cp src/dist/index.html src/dist/dashboard.js src/dist/report.json src/dist/history.json src/dist/coverage.txt src/dist/cases.json pages/
+          touch pages/.nojekyll
+          if [ "$has_upstream" -eq 1 ]; then
+            cp src/dist/upstream.json pages/upstream.json
+          fi
+
+          cd pages
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add .nojekyll index.html dashboard.js report.json coverage.txt cases.json
+          git add .nojekyll index.html dashboard.js report.json history.json coverage.txt cases.json
+          if [ "$has_upstream" -eq 1 ]; then
+            git add upstream.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No Pages changes to publish"
+            exit 0
+          fi
           git commit -m "Publish verified results for $GITHUB_SHA"
           git push origin HEAD:gh-pages
-          # A branch deployment can already be queued when the push returns.
           sleep 5
           if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$(git rev-parse HEAD)" \
             --jq '.workflow_runs[].name' | grep -Fxq 'pages build and deployment'; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
           for i in {1..30}; do
-            if curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/report.json?rev=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.sha==$sha'; then
-              curl -fsS "https://f4ah6o.github.io/lmoon/?rev=$GITHUB_SHA" > "$RUNNER_TEMP/site.html"
+            if curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/report.json?rev=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.sha==$sha' >/dev/null && \
+               curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/history.json?rev=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.entries[-1].sha==$sha' >/dev/null; then
+              curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/?rev=$GITHUB_SHA" > "$RUNNER_TEMP/site.html"
               grep -Fq "$GITHUB_SHA" "$RUNNER_TEMP/site.html"
-              echo "Live report verified for $GITHUB_SHA"
+              if [ "$has_upstream" -eq 1 ]; then
+                curl -fsS --max-time 10 "https://f4ah6o.github.io/lmoon/upstream.json?rev=$GITHUB_SHA" | jq -e '.schemaVersion == 1 and .completeness.status == "complete"' >/dev/null
+              fi
+              echo "Live report, history, and upstream status verified for $GITHUB_SHA"
               exit 0
             fi
             sleep 5

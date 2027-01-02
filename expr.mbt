@@ -77,10 +77,13 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       p.helpers["print"] = true
       "lm_print" + call
     }
+    ("v_fail", 1) if a == "\"oom\"" => "abort(\"oom\")"
     ("v_fail", 1) => {
       p.helpers["failure"] = true
       "raise LmFailure(" + a + ")"
     }
+    ("v_oom", 1) => "\"oom\""
+    ("v_box", 1) => a
     ("v_ok", 1) => "Ok" + call
     ("v_err", 1) => "Err" + call
     ("v_some", 1) => "Some" + call
@@ -99,6 +102,21 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       "lm_digit" + call
     }
     ("slice.count", 2) => args[1] + ".filter(" + a + ").length().reinterpret_as_uint()"
+    ("vec.empty_in", 2) => "[]"
+    ("vec.view", 1) => a
+    ("vec.len", 1) => a + ".length().reinterpret_as_uint()"
+    ("vec.pop", 1) => a + ".pop()"
+    ("vec.push", 2) => {
+      p.helpers["vec_push"] = true
+      "lm_vec_push" + call
+    }
+    ("builder.empty_in", 1) => "StringBuilder::new()"
+    ("builder.text", 1) => a + ".to_string()"
+    ("builder.add_char", 2) => args[1] + ".write_char((" + a + " : UInt).reinterpret_as_int().unsafe_to_char())"
+    ("utf8.fold", 3) => {
+      p.helpers["utf8_fold"] = true
+      "lm_utf8_fold" + call
+    }
     ("str.len", 1) => {
       p.helpers["bytes"] = true
       "lm_bytes(" + a + ").length().reinterpret_as_uint()"
@@ -202,16 +220,29 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     "false" => "false"
     "none" => "None"
     "mut" => {
-      if p.peek().text != "[" { fail(p.peek(), "expected mutable array") }
+      let t = p.peek().text
+      if !(t == "[" || t == "(" || letter(t[0].to_int())) {
+        fail(p.peek(), "expected mutable value")
+      }
       p.atom()
     }
-    "with" => {
-      p.need("attempt")
-      p.need("string")
-      p.helpers["failure"] = true
-      "try { Ok(" + p.expr(0) + ") } catch { LmFailure(msg) => Err(msg) }"
+    "ref" => p.atom()
+    "arena" => {
+      ignore(p.atom())
+      "()"
     }
-    "spawn" | "arena" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")
+    "with" => {
+      if p.eat("alloc") {
+        ignore(p.atom())
+        p.steps(start.col)
+      } else {
+        p.need("attempt")
+        p.need("string")
+        p.helpers["failure"] = true
+        "try { Ok(" + p.expr(0) + ") } catch { LmFailure(msg) => Err(msg) }"
+      }
+    }
+    "spawn" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")
     s if s[0] == 34 => p.literal(s)
     s if digit(s[0].to_int()) => if p.uses_i32 { s } else { s + "U" }
     s if letter(s[0].to_int()) => {

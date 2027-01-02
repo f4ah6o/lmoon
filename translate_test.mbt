@@ -72,3 +72,34 @@ test "i32 and decide_bool lower to Int and Bool identity" {
   assert_true(code.contains("fn v_eq_neg(a0 : UInt, a1 : Int) -> Bool"))
   assert_true(code.contains("(((v_b : UInt).reinterpret_as_int() - 48) == (0 - v_x))"))
 }
+
+///|
+test "erased arena/box, vec, and builder/utf8.fold lower cleanly" {
+  let src =
+    #|let count : box u32 -> u32 :=
+    #|  | x -> x
+    #|let step : builder -> u32 -> builder :=
+    #|  | b c -> (
+    #|    let out := mut b;
+    #|    builder.add_char c out;
+    #|    out
+    #|  )
+    #|let main :=
+    #|  | () ->
+    #|    let scratch := arena 4
+    #|    let v : vec u8 := mut (vec.empty_in scratch ())
+    #|    let _ := match vec.push 65 v with
+    #|      | ok _ -> ()
+    #|      | err _ -> fail (oom ())
+    #|    let b := utf8.fold step (builder.empty_in scratch) "a"
+    #|    let _ := builder.text (ref b)
+    #|    with alloc scratch
+    #|      count (box 2)
+  let code = @lmoon.transpile(src)
+  assert_true(code.contains("fn v_count(a0 : UInt) -> UInt"))
+  assert_true(code.contains("let v_v : Array[UInt] = []"))
+  assert_true(code.contains("lm_vec_push(65U, v_v)"))
+  assert_true(code.contains("abort(\"oom\")"))
+  assert_true(code.contains("lm_utf8_fold(v_step, StringBuilder::new(), \"a\")"))
+  assert_true(code.contains("v_count(2U)"))
+}

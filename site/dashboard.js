@@ -154,7 +154,8 @@ function renderExecBench(eb) {
       } else if (s.mode === 'speed') {
         const gmPct = 100 / gmTime
         val.textContent = gmPct.toFixed(1) + '%'
-        val.classList.add(gmPct >= 100 ? 'good' : (gmPct >= 75 ? '' : 'warn'))
+        if (gmPct >= 100) val.classList.add('good')
+        else if (gmPct < 75) val.classList.add('warn')
         const parts = s.ratios
           .filter(x => typeof x.r === 'number' && x.r > 0)
           .map(x => x.id + ' ' + (100 / x.r).toFixed(1) + '%')

@@ -17,6 +17,11 @@ if (r.execBench && Array.isArray(r.execBench.workloads) && r.execBench.workloads
   check($('exec-bench-dotplot').querySelectorAll('circle').length >= r.execBench.workloads.length, 'exec bench dotplot circles')
   check($('exec-bench-bars').children.length === r.execBench.workloads.length, 'exec bench workload bar cards')
 }
+// Verify graceful fallback when execBench is absent
+renderExecBench(null)
+check($('exec-bench-meta').textContent === '未計測', 'exec bench null fallback')
+check($('exec-bench-plot-wrap').style.display === 'none', 'exec bench plot hidden when null')
+renderExecBench(r.execBench)
 check($('list').rows.length === r.cases.length, 'all cases')
 document.querySelector('[data-filter="unsupported"]').click()
 check($('list').rows.length === r.cases.filter(c=>c.status==='unsupported').length, 'unsupported filter')

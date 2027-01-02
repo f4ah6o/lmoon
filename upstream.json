@@ -9,33 +9,33 @@
   },
   "head": {
     "ref": "main",
-    "sha": "ca3151e0de730263b3d6485c3b2b6400573956a060458d2d82980f3978699579",
-    "treeSha": "eba62d733a118a52fd089e78cb2f3ca324b78cad43acf3fddb6fa7f8890c8dd2"
+    "sha": "2ab5c2f50616bd2910fe0453374392bd45f6e6e12c79ae3a8dffb133e183ac71",
+    "treeSha": "568a9b7099f2633733f997f4474f1ddd05a43d8c3957a5b849803e0f7dc7eace"
   },
-  "fetchedAt": "2027-01-02T00:50:49.862Z",
+  "fetchedAt": "2027-01-02T00:53:43.004Z",
   "transport": "git-bare",
   "completeness": {
     "status": "complete",
     "reason": null,
     "truncated": false,
     "totalFilesBase": 24122,
-    "totalFilesHead": 24699
+    "totalFilesHead": 24709
   },
   "historyRelation": "ancestor",
   "hasChanges": true,
   "summary": {
-    "totalChanged": 1838,
-    "added": 578,
-    "modified": 1259,
+    "totalChanged": 1854,
+    "added": 588,
+    "modified": 1265,
     "deleted": 1,
     "renamed": 0,
     "byCategory": {
       "spec": 16,
-      "syntax_types_semantics_runtime": 433,
+      "syntax_types_semantics_runtime": 439,
       "std": 49,
       "examples_oracles": 2,
-      "tests": 693,
-      "other": 645
+      "tests": 701,
+      "other": 647
     }
   },
   "changes": [
@@ -261,7 +261,7 @@
       "path": ".x/native_host.lyr",
       "oldPath": null,
       "oldId": "927ab7e81d014ec03231b55ba78626f253edd85b503a25b406219716e960f6eb",
-      "newId": "7618ca905d9f42402034b905bf01db6ec0d901cb4329b1880ebcdb0d1ec58440"
+      "newId": "e26ff311b5f706bd4b9677ad0020ca622c7bfa6ab88b48c105d2f3f887093f68"
     },
     {
       "status": "modified",
@@ -2173,7 +2173,7 @@
       "path": "lyren/.x/runner/shards_2.txt",
       "oldPath": null,
       "oldId": "92b99ae756ee9eab97dc3b80b34a331813c0c17fcaa95474ad819b5388a63c3d",
-      "newId": "179959e682d4e8ba9fff6dc96cba66661640eb5b7b7a2ab051b28e5b2baab462"
+      "newId": "9b931395c4a447a40cf6ebb4e806f954cde92414ef71b39697eb7ee942564f46"
     },
     {
       "status": "modified",
@@ -2293,7 +2293,7 @@
       "path": "lyren/.x/tests/README.md",
       "oldPath": null,
       "oldId": "2e2b72f47535d640df7b790425b76b4a27fa7e01fe80b3e6ebcb174fc9607ba9",
-      "newId": "1f594578673bc86ae3ad5a0d1620fdd8fe88377115ca97036832f435567f45fd"
+      "newId": "15dcec5f61d56b06a72b880cdb7c49a48b8228e1c52b73308479dca20e07d74e"
     },
     {
       "status": "modified",
@@ -3278,6 +3278,22 @@
       "oldPath": null,
       "oldId": null,
       "newId": "45462f8f2fca29d7d4f027f9a9917f3ccb4f7fc782a2476024ba482cc012914b"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": "lyren/.x/tests/types/terms/held.lyr",
+      "oldPath": null,
+      "oldId": "5ca8dbf7cf6dd035c9df3253da7cff4b1dbbcc3eba2da5170af176e5fd5eec9c",
+      "newId": "279e06cf2aec3d2e48e659a3307d76e735beb77915398405a0e769b05cfc7d53"
+    },
+    {
+      "status": "added",
+      "category": "other",
+      "path": "lyren/.x/tests/types/terms/held_numbers.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "0d8de9646c5dd1aad932f68e120230fccd0d3c0b282c725f9aaf0507c3824e8d"
     },
     {
       "status": "modified",
@@ -6173,7 +6189,7 @@
       "path": "lyren/compiler/.config.lyr",
       "oldPath": null,
       "oldId": "0593e850c19a55c8f8383ccebfb32f3cdacde9ed3682871817982184cb5880d7",
-      "newId": "a6743deb4e95732e2adabf1091f98cd5aa67ea8bac40caba9bda37ee96cc03f9"
+      "newId": "e91b8918b9a7fec1a59c4fa6ed12d3d2e0e1cf18c3e6fd024ea2e3b1914402b3"
     },
     {
       "status": "modified",
@@ -6309,7 +6325,7 @@
       "path": "lyren/compiler/dependent/implicits.lyr",
       "oldPath": null,
       "oldId": "c62b18d506ccb99979f82f83683fe7854d08ace4ff92c9b9b980d1ff3d8c35c1",
-      "newId": "bf1e739e53f2ce023a70c6d3d5dcb3dbf7d460acd3167e7de0cec6a5f266f271"
+      "newId": "b16f6ac1d6c4949d423fb386be07550827372a62db9712a52edae5c759144c6d"
     },
     {
       "status": "modified",
@@ -6317,7 +6333,7 @@
       "path": "lyren/compiler/dependent/implicits.md",
       "oldPath": null,
       "oldId": "c234570a8dc8d90b9814560f4fcef550a669309f44e4ad68f2e52812bb0c565c",
-      "newId": "ed91ed33ea6dae75becf105aec8a7a5e2f6b2a436305b9b0417463cc098cfa4c"
+      "newId": "bec4a7e63c1cb570c807fe63950a79a364282a2d11971cec451668d66ea92211"
     },
     {
       "status": "added",
@@ -6381,7 +6397,7 @@
       "path": "lyren/compiler/dependent/pairs.lyr",
       "oldPath": null,
       "oldId": "b961b124e1a85232a7393c970a925cc1bd0d3aaae523f3ef55a8299bc914d588",
-      "newId": "27b3720523f6dbad036a253d3d0aa99c85f6cf36a28c0ca6f74996c14fa2ce5e"
+      "newId": "92c71403c1f1af7f0a3934134f12b690f97f1e7c5eb91ab54771c89a36c43b8a"
     },
     {
       "status": "modified",
@@ -6398,6 +6414,14 @@
       "oldPath": null,
       "oldId": "1c150190158d30af38d27484e40713bf7fba46e4e985e49c596d62ea0ca10668",
       "newId": "b0eaeee56ebe77a6db30f0e77059deeafba9ace1a49fc4e12c78ad7df9a61760"
+    },
+    {
+      "status": "added",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/compiler/dependent/payloads.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "6d6c8e40102c090f847778cc3a39cafed506fd8846c205977c42cb24c504d64e"
     },
     {
       "status": "modified",
@@ -6590,6 +6614,14 @@
       "oldPath": null,
       "oldId": "b266c52a4be61ae6d1a03fb7548e727bf79016472a7f9145bde2c26c43480f62",
       "newId": "8586bf8239f700813e80c9747642fa39b0d931b9688daa1b359c9a19d92de07c"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/awaited.md",
+      "oldPath": null,
+      "oldId": "0ceaeea8b4cb95193b7356d4902f7212084b679572a84c1fccdbe37e2272dbe8",
+      "newId": "363d9a9f4facb4b136b769adfaff65202040c5047557d30dbf0ba8cf6219151a"
     },
     {
       "status": "modified",
@@ -6877,7 +6909,7 @@
       "path": "lyren/elaborate/expressions.lyr",
       "oldPath": null,
       "oldId": "7a512cbde5556c546fff478806e06f56764916b8121d6986df167841a1a71968",
-      "newId": "b22287c62aa15bf0dd742f0a52c49e813d692254fc8af32eb610432c965dcac8"
+      "newId": "82377e1516240e2a0203faa9ef6f46b636b73429327b83003ff813ea71ebb69d"
     },
     {
       "status": "modified",
@@ -7218,6 +7250,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/local_types.lyr",
+      "oldPath": null,
+      "oldId": "4e0005df5490914fab9ebaeb315ad04b5d15d057b128b36cd6f8080ed090d4ff",
+      "newId": "2bcdd9157a71d0eb341e3cba677764e79762c9e7f15dbf0814121c8cad0afac2"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/measured.lyr",
       "oldPath": null,
       "oldId": "80fd2179dba5cda67cb34a87c5a575b231b39eeb8364d8ddcad157904ac4c083",
@@ -7298,10 +7338,18 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/numerals.lyr",
+      "oldPath": null,
+      "oldId": "a0e607eebcc1d021021a345c85297649ee61925aa4bb78247c18dd4777cd21ac",
+      "newId": "c5eadf7118213f7b5a66f6e2726e6dbeb817baa66484ba264a9ae178ca027e1d"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/openings.lyr",
       "oldPath": null,
       "oldId": "b0ce106601d01fe9516c46d6e0cb93e17380ab1ed9807bc5b3ef9df43bcd2be3",
-      "newId": "751096118313550c51f143c4df88aaaaabe6034f6370182aa636c5d5153ee81b"
+      "newId": "584f9a2a90b6622bd94ba5aa988e93cc585f69b0d6561d3b7c2021747b49c4a6"
     },
     {
       "status": "modified",
@@ -7690,6 +7738,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/table_numbers.lyr",
+      "oldPath": null,
+      "oldId": "fe2d78b23d79b88c5338aad6790aa3b229a01be702f3ab7418934bacf1d9338e",
+      "newId": "029811736cf59f927629dbd228b6b7ae15a3b2fa9cb5387c010e39f4ce024b37"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/taken.lyr",
       "oldPath": null,
       "oldId": "aac115a7b8a5d0b91e552909d133485b32f1d72080f17221b9d8dea54a59b896",
@@ -7710,6 +7766,14 @@
       "oldPath": null,
       "oldId": "6a22cdccf5550ed8a6505d355250e60d31bc68ec9688286869b5a5a0c3857cd2",
       "newId": "68d709213d416fe383ee010b19a3ffcc27e1a2c72cfe293811c59bec642c517e"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/told_inputs.lyr",
+      "oldPath": null,
+      "oldId": "c77ee29b2ee226e6b2ac3eb7dcb97bb03f3b1f253b5221ab37491773eb0d8592",
+      "newId": "a31a28d0f2c8f0419231c829e0c70fc5852be818484c2f966250057714e52d74"
     },
     {
       "status": "modified",
@@ -11325,7 +11389,7 @@
       "path": "tests/compiler/evidence/places.lyr",
       "oldPath": null,
       "oldId": null,
-      "newId": "06b123a55ab9d1e7b89e3a0726fce3d0f817745a80318909291e225774b2506d"
+      "newId": "80f4106ea693f372c3c6bbc1a4af7c89ece37e8135c365781f3cc4ab4d5d5702"
     },
     {
       "status": "added",
@@ -11341,7 +11405,7 @@
       "path": "tests/compiler/evidence/proofs.lyr",
       "oldPath": null,
       "oldId": "29a04b52b6fc2b9452b47510f71f5a192e21c5a5caae8cd9375e15625d6a1215",
-      "newId": "a047642eb086c20473ad89d52faf45965fe4357f2ed7ab98abbfba98fa9dbd2b"
+      "newId": "fbc129c56dc65f0355e29582df933415d799c86c4056dcd04df918f303008b8a"
     },
     {
       "status": "modified",
@@ -11781,7 +11845,7 @@
       "path": "tests/compiler/native/dependent.lyr",
       "oldPath": null,
       "oldId": "e93b40e107081805eecac5bbb676eaa7f18755a59a43b1f0638cddb4088b6b73",
-      "newId": "900e9e9816ae66d633a721ac26733dfe4014bf3b6a5bc08652c84d69c1946548"
+      "newId": "824b2aae6b08c51e86930f67bba2fc27847309a0192b6c2b4a01957ec53bc81a"
     },
     {
       "status": "modified",
@@ -11917,7 +11981,7 @@
       "path": "tests/compiler/solver/main.lyr",
       "oldPath": null,
       "oldId": "5d34ba3df6bd04bc78bf1bf9e0442632ccc2239523c2c520d7e1f17952771052",
-      "newId": "28f7861fe1a537bc5337590bdc89c16f08bc8f01813547ecac1d108d31a567c7"
+      "newId": "1e87bf48f0ae0fa4827375c2fc14aeb4eaa8b43446a06dead775cc8b09670d32"
     },
     {
       "status": "modified",
@@ -14626,6 +14690,70 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/soundness/types/called_number_given.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "9d7d8e11c0e10aa302f1b87075024abafce0846b8dfa92d51c5b3faa235d7077"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/called_number_given_twin.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "5012366a90b9f1a403c9d9c3f8e5f3cc2ee1c1e846b7521c2e3b915e777ce8f6"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/called_number_past_default.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "9081ac1eb6fbea383cb52070f13e21c6ab7e7d60ecbd2262af6ef9dc211fed39"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/called_number_past_default_twin.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "6c0870c5a45b2b8f5513e714a5943c46a90724477968486f009bf4f0efa174c9"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/local_number_escape.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "560a558ad728ec41eccb0d7dd0bc07bd406a96529c8dd0c240aa7f6d4647720a"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/local_number_escape_twin.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "0a7243743e3c7d095bbdf354b512a3dfa8cd1c30936a04a40134b3641318a490"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/local_number_given.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "b2bc9261f6e112dffc85148ea58ad3a2f829ba6d316ec09182a3ae1d146f8690"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/soundness/types/local_number_given_twin.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "415ad08cf2f24bfe6cee9976a66bd042d513e3ddc866eecc6eddcb45604128a8"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/soundness/types/nat_hidden_by_parameter.lyr",
       "oldPath": null,
       "oldId": null,
@@ -14776,8 +14904,8 @@
   "links": {
     "repo": "https://github.com/lyren-lang/lyren",
     "baseCommit": "https://github.com/lyren-lang/lyren/commit/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4",
-    "headCommit": "https://github.com/lyren-lang/lyren/commit/ca3151e0de730263b3d6485c3b2b6400573956a060458d2d82980f3978699579",
-    "compare": "https://github.com/lyren-lang/lyren/compare/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4...ca3151e0de730263b3d6485c3b2b6400573956a060458d2d82980f3978699579"
+    "headCommit": "https://github.com/lyren-lang/lyren/commit/2ab5c2f50616bd2910fe0453374392bd45f6e6e12c79ae3a8dffb133e183ac71",
+    "compare": "https://github.com/lyren-lang/lyren/compare/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4...2ab5c2f50616bd2910fe0453374392bd45f6e6e12c79ae3a8dffb133e183ac71"
   },
   "error": null
 }

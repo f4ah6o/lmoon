@@ -14,6 +14,37 @@ jobs:
       - uses: actions/checkout@v6
       - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
       - run: moon version --all
+      - name: Install Lyren nightly (Linux x86-64)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset_url="$(gh api 'repos/lyren-lang/lyren/releases?per_page=15' --jq '[.[].assets[] | select((.name | test("linux"; "i")) and (.name | test("aarch64|arm64|sha256|\\.asc$"; "i") | not) and (.name | test("\\.(tar\\.gz|tgz|tar\\.xz|zip)$"; "i")))] | .[0].browser_download_url // empty' || true)"
+          if [ -z "$asset_url" ]; then
+            echo "::warning::No Linux x86-64 Lyren release asset found; lyren-native track will report NOT_RUN"
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/lyren"
+          archive="$RUNNER_TEMP/lyren/archive"
+          if ! curl -fsSL --retry 2 --max-time 60 "$asset_url" -o "$archive"; then
+            echo "::warning::Failed to download Lyren release asset ($asset_url); lyren-native track will report NOT_RUN"
+            exit 0
+          fi
+          case "$asset_url" in
+            *.zip) unzip -q "$archive" -d "$RUNNER_TEMP/lyren/out" ;;
+            *) mkdir -p "$RUNNER_TEMP/lyren/out" && tar -xf "$archive" -C "$RUNNER_TEMP/lyren/out" ;;
+          esac
+          lyr_bin="$(find "$RUNNER_TEMP/lyren/out" -type f -name lyr -perm -u+x | head -n 1 || true)"
+          if [ -z "$lyr_bin" ]; then
+            lyr_bin="$(find "$RUNNER_TEMP/lyren/out" -type l -name lyr | head -n 1 || true)"
+          fi
+          if [ -n "$lyr_bin" ]; then
+            echo "LMOON_LYREN_BIN=$lyr_bin" >> "$GITHUB_ENV"
+            echo "Installed Lyren binary: $lyr_bin (from $asset_url)"
+            "$lyr_bin" --version || true
+          else
+            echo "::warning::Extracted Lyren archive did not contain an executable lyr binary"
+          fi
       - run: npm run report
       - run: npm run test:upstream
       - run: npm run test:report
@@ -73,6 +104,9 @@ jobs:
 
           mkdir -p src/dist
           cp incoming/report.json incoming/cases.json incoming/coverage.txt src/dist/
+          if [ -f incoming/exec-bench.json ]; then
+            cp incoming/exec-bench.json src/dist/exec-bench.json
+          fi
 
           if [ -f pages/history.json ]; then
             node src/scripts/history.mjs --existing pages/history.json --report src/dist/report.json --out src/dist/history.json
@@ -96,6 +130,9 @@ jobs:
           )
 
           cp src/dist/index.html src/dist/dashboard.js src/dist/report.json src/dist/history.json src/dist/coverage.txt src/dist/cases.json pages/
+          if [ -f src/dist/exec-bench.json ]; then
+            cp src/dist/exec-bench.json pages/exec-bench.json
+          fi
           touch pages/.nojekyll
           if [ "$has_upstream" -eq 1 ]; then
             cp src/dist/upstream.json pages/upstream.json
@@ -105,6 +142,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add .nojekyll index.html dashboard.js report.json history.json coverage.txt cases.json
+          if [ -f exec-bench.json ]; then
+            git add exec-bench.json
+          fi
           if [ "$has_upstream" -eq 1 ]; then
             git add upstream.json
           fi

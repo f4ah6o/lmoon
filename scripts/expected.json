@@ -12,5 +12,6 @@
   "guide/repair-pair.lyr": "F",
   "guide/repair-wrap.lyr": "F",
   "guide/ex-buffer.lyr": "warts\n",
+  "guide/ex-galois.lyr": "map   image in basis [1,r2,r3,r6]\n++    0 1 1 0  fixes input\n-+    0 -1 1 0\n+-    0 1 -1 0\n--    0 -1 -1 0\ndegree 4 / stabilizer size 1\nminimal polynomial, leading first: 1 0 -10 0 1\n",
   "guide/ex-hex.lyr": "4F6B0A\n"
 }

@@ -7,6 +7,7 @@ priv struct Parser {
   records : Map[String, Bool]
   constructors : Map[String, Bool]
   helpers : Map[String, Bool]
+  uses_i32 : Bool
 }
 
 ///|
@@ -48,6 +49,7 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
   let t = p.peek()
   match p.take() {
     "str" | "string" => "String"
+    "i32" => "Int"
     "u32" | "u16" | "u8" => "UInt"
     "bytes" => "Array[UInt]"
     "bool" => "Bool"
@@ -132,7 +134,9 @@ fn Parser::pattern(p : Parser) -> String raise Syntax {
     p.need(")")
     return if parts.length() == 1 { parts[0] } else { "(" + parts.join(", ") + ")" }
   }
-  if digit(p.peek().text[0].to_int()) { return p.take() + "U" }
+  if digit(p.peek().text[0].to_int()) {
+    return if p.uses_i32 { p.take() } else { p.take() + "U" }
+  }
   let v = p.ident()
   match v {
     "_" | "true" | "false" => v
@@ -167,10 +171,10 @@ fn Parser::clauses(p : Parser, arity : Int) -> String raise Syntax {
 
 ///|
 fn Parser::binding(p : Parser) -> String raise Syntax {
-  let name = p.ident()
+  let pat = p.pattern()
   let ann = if p.eat(":") { " : " + p.ty() } else { "" }
   p.need(":=")
-  "let v_" + name + ann + " = " + p.expr(0)
+  "let " + pat + ann + " = " + p.expr(0)
 }
 
 ///|

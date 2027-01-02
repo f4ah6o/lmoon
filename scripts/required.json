@@ -1,8 +1,10 @@
 [
   "guide/ex-buffer.lyr",
   "guide/ex-count.lyr",
+  "guide/ex-galois.lyr",
   "guide/ex-hex.lyr",
   "guide/ex-letter.lyr",
+  "guide/ex-os.lyr",
   "guide/ex-run.lyr",
   "guide/ex-tree.lyr",
   "guide/functions.lyr",

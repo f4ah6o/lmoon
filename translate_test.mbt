@@ -39,3 +39,36 @@ test "malformed indexing, effect rows, records and string interpolation report e
     assert_true(@lmoon.transpile(s).has_prefix("ERROR "))
   }
 }
+
+///|
+test "pattern let-bindings and text.cut/drop_end/str.len lower cleanly" {
+  let src =
+    #|let pair := (
+    #|  | mk (u32, str)
+    #|)
+    #|let main :=
+    #|  | () -> (
+    #|    let mk (n, s) := mk (str.len "hi", "a\r\n");
+    #|    let (a, b) := match text.cut "\n" s with
+    #|      | some p -> p
+    #|      | none -> ("", "");
+    #|    let _ := text.drop_end "\r" a;
+    #|    println "${n}:${b}"
+    #|  )
+  let code = @lmoon.transpile(src)
+  assert_true(code.contains("let V_mk((v_n, v_s)) = V_mk("))
+  assert_true(code.contains("let (v_a, v_b) = match lm_text_cut("))
+  assert_true(code.contains("lm_text_drop_end("))
+  assert_true(code.contains("fn lm_text_cut("))
+  assert_true(code.contains("fn lm_text_drop_end("))
+}
+
+///|
+test "i32 and decide_bool lower to Int and Bool identity" {
+  let src =
+    #|let eq_neg : u8 -> i32 -> bool :=
+    #|  | b x -> decide_bool (i32 b - 48 = 0 - x)
+  let code = @lmoon.transpile(src)
+  assert_true(code.contains("fn v_eq_neg(a0 : UInt, a1 : Int) -> Bool"))
+  assert_true(code.contains("(((v_b : UInt).reinterpret_as_int() - 48) == (0 - v_x))"))
+}

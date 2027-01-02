@@ -35,7 +35,10 @@ mkdirSync('dist', { recursive: true })
 // 1. Test + MoonBit coverage + build + CLI smoke + corpus verification (verify.sh -> check.mjs)
 step('Verify compiler, coverage, and corpus', 'bash', ['scripts/verify.sh'])
 
-// 2. Benchmark (real corpus batch + synthetic 100/1k/10k/100k)
+// 2. Execution speed benchmark (3-track: lyren-native vs lmoon native/js vs mooncakes native/js)
+step('Run 3-track execution speed benchmarks', process.execPath, ['scripts/exec-bench.mjs'])
+
+// 3. Transpiler benchmark (real corpus batch + synthetic 100/1k/10k/100k) + report.json
 step('Run benchmarks and build report.json', process.execPath, ['scripts/bench.mjs'])
 
 // 3. Lightweight history (1 entry if no prior history; deduped by sha x condition)

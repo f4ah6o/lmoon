@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync} from 'node:fs'
+import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {cpus,arch,platform} from 'node:os'
@@ -71,6 +71,9 @@ const osInfo = platform()+' '+arch()
 const moonVer = execFileSync('moon',['version'],{encoding:'utf8'}).split('\n')[0].split(' (')[0]
 const upstreamRev = source('REVISION').trim()
 const conditionKey = sha256Short(JSON.stringify({cpu:cpuModel,os:osInfo,moon:moonVer,node:process.version,upstream:upstreamRev}))
+const execBench = existsSync('dist/exec-bench.json')
+  ? JSON.parse(readFileSync('dist/exec-bench.json', 'utf8'))
+  : null
 const report = {
   sha:process.env.GITHUB_SHA || execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   run:process.env.GITHUB_RUN_ID || null,
@@ -91,7 +94,7 @@ const report = {
     requiredCount:required.size,
     requiredMatched,
   },
-  coverage,cases,benchmarks
+  coverage,cases,benchmarks,execBench
 }
 writeFileSync('dist/report.json',JSON.stringify(report,null,2))
 console.log('REPORT '+JSON.stringify(report))

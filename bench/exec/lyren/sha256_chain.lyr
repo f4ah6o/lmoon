@@ -1,0 +1,165 @@
+let env.core.(
+  array.(array),
+  effect.(fail, log, state),
+  failure.(oom),
+  mem.(alloc, mut),
+  num.(u32),
+  text.(str, string),
+)
+let env.std.io.(println)
+
+let k : array u32 64 := [
+  1116352408, 1899447441, 3049323471, 3921009573,
+  961987163, 1508970993, 2453635748, 2870763221,
+  3624381080, 310598401, 607225278, 1426881987,
+  1925078388, 2162078206, 2614888103, 3248222580,
+  3835390401, 4022224774, 264347078, 604807628,
+  770255983, 1249150122, 1555081692, 1996064986,
+  2554220882, 2821834349, 2952996808, 3210313671,
+  3336571891, 3584528711, 113926993, 338241895,
+  666307205, 773529912, 1294757372, 1396182291,
+  1695183700, 1986661051, 2177026350, 2456956037,
+  2730485921, 2820302411, 3259730800, 3345764771,
+  3516065817, 3600352804, 4094571909, 275423344,
+  430227734, 506948616, 659060556, 883997877,
+  958139571, 1322822218, 1537002063, 1747873779,
+  1955562222, 2024104815, 2227730452, 2361852424,
+  2428436474, 2756734187, 3204031479, 3329325298
+]
+
+let digest := (
+  h0 : u32,
+  h1 : u32,
+  h2 : u32,
+  h3 : u32,
+  h4 : u32,
+  h5 : u32,
+  h6 : u32,
+  h7 : u32,
+)
+
+let main :=
+  | () -> (
+    let w : array u32 64 := mut [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    ];
+    let init := digest (
+      h0 := 1819111279,
+      h1 := 1848468069,
+      h2 := 1852008493,
+      h3 := 1936220466,
+      h4 := 892743027,
+      h5 := 1701143597,
+      h6 := 1982934320,
+      h7 := 808464432,
+    );
+    let out := chain_outer init w 50;
+    println "${hex_u32 out.h0}${hex_u32 out.h1}${hex_u32 out.h2}${hex_u32 out.h3}${hex_u32 out.h4}${hex_u32 out.h5}${hex_u32 out.h6}${hex_u32 out.h7}"
+  )
+
+let chain_outer : digest -> mut (array u32 64) -> u32 -> digest / state :=
+  | st _ 0 -> st
+  | st w n -> (
+    let next := chain_mid st w 10;
+    chain_outer next w (n - 1)
+  )
+
+let chain_mid : digest -> mut (array u32 64) -> u32 -> digest / state :=
+  | st _ 0 -> st
+  | st w n -> (
+    let next := chain_inner st w 100;
+    chain_mid next w (n - 1)
+  )
+
+let chain_inner : digest -> mut (array u32 64) -> u32 -> digest / state :=
+  | st _ 0 -> st
+  | st w n -> (
+    let next := sha256_32 st w;
+    chain_inner next w (n - 1)
+  )
+
+let rotr : u32 -> u32 -> u32 :=
+  | x n when 0 < n ∧ n < 32 -> ((x >> n) | (x << (32 - n)))
+  | x _ -> x
+
+let sha256_32 : digest -> mut (array u32 64) -> digest / state :=
+  | st w -> (
+    w[0] := st.h0;
+    w[1] := st.h1;
+    w[2] := st.h2;
+    w[3] := st.h3;
+    w[4] := st.h4;
+    w[5] := st.h5;
+    w[6] := st.h6;
+    w[7] := st.h7;
+    w[8] := 2147483648;
+    w[9] := 0;
+    w[10] := 0;
+    w[11] := 0;
+    w[12] := 0;
+    w[13] := 0;
+    w[14] := 0;
+    w[15] := 256;
+    expand w 16;
+    let r := compress w 0 1779033703 3144134277 1013904242 2773480762 1359893119 2600822924 528734635 1541459225;
+    digest (
+      h0 := 1779033703 + r.h0,
+      h1 := 3144134277 + r.h1,
+      h2 := 1013904242 + r.h2,
+      h3 := 2773480762 + r.h3,
+      h4 := 1359893119 + r.h4,
+      h5 := 2600822924 + r.h5,
+      h6 := 528734635 + r.h6,
+      h7 := 1541459225 + r.h7,
+    )
+  )
+
+let expand : mut (array u32 64) -> u32 -> () / state :=
+  | w i when i < 64 -> (
+    let x := w[(i - 15) & 63];
+    let s0 := (rotr x 7) ^ (rotr x 18) ^ (x >> 3);
+    let y := w[(i - 2) & 63];
+    let s1 := (rotr y 17) ^ (rotr y 19) ^ (y >> 10);
+    w[i & 63] := w[(i - 16) & 63] + s0 + w[(i - 7) & 63] + s1;
+    expand w (i + 1)
+  )
+  | _ _ -> ()
+
+let compress : mut (array u32 64) -> u32 -> u32 -> u32 -> u32 -> u32 -> u32 -> u32 -> u32 -> u32 -> digest / state :=
+  | w i a b c d e f g h when i < 64 -> (
+    let big1 := (rotr e 6) ^ (rotr e 11) ^ (rotr e 25);
+    let ch := (e & f) ^ ((e ^ 4294967295) & g);
+    let t1 := h + big1 + ch + k[i & 63] + w[i & 63];
+    let big0 := (rotr a 2) ^ (rotr a 13) ^ (rotr a 22);
+    let maj := (a & b) ^ (a & c) ^ (b & c);
+    let t2 := big0 + maj;
+    compress w (i + 1) (t1 + t2) a b c (d + t1) e f g
+  )
+  | _ _ a b c d e f g h -> digest (
+    h0 := a, h1 := b, h2 := c, h3 := d,
+    h4 := e, h5 := f, h6 := g, h7 := h,
+  )
+
+let hex_nibble : u32 -> str :=
+  | 0 -> "0"
+  | 1 -> "1"
+  | 2 -> "2"
+  | 3 -> "3"
+  | 4 -> "4"
+  | 5 -> "5"
+  | 6 -> "6"
+  | 7 -> "7"
+  | 8 -> "8"
+  | 9 -> "9"
+  | 10 -> "a"
+  | 11 -> "b"
+  | 12 -> "c"
+  | 13 -> "d"
+  | 14 -> "e"
+  | _ -> "f"
+
+let hex_u32 : u32 -> string / alloc, fail oom :=
+  | x -> "${hex_nibble ((x >> 28) & 15)}${hex_nibble ((x >> 24) & 15)}${hex_nibble ((x >> 20) & 15)}${hex_nibble ((x >> 16) & 15)}${hex_nibble ((x >> 12) & 15)}${hex_nibble ((x >> 8) & 15)}${hex_nibble ((x >> 4) & 15)}${hex_nibble (x & 15)}"

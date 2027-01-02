@@ -13,7 +13,7 @@ const big = r.benchmarks.find(b=>b.id==='synthetic-100000' || (b.name==='Synthet
 
 function safeHref(url) {
   if (typeof url !== 'string') return null
-  if (url.startsWith('https://github.com/')) return url
+  if (url.startsWith('https://github.com/') || url.startsWith('https://mooncakes.io/')) return url
   return null
 }
 function link(url, text) {
@@ -67,6 +67,85 @@ function appendBenchRow(tbody, b, label) {
 }
 for (const b of realRows) appendBenchRow($('results-real'), b, '実例 '+b.files+' 件')
 for (const b of synthRows) appendBenchRow($('results-synth'), b, '合成 '+num(b.lines)+' 行')
+
+// 3-track execution speed benchmark section
+function renderExecBench(eb) {
+  const tbody = $('exec-bench-list')
+  const meta = $('exec-bench-meta')
+  const note = $('exec-bench-note')
+  const controls = $('exec-bench-controls')
+  const refs = $('exec-bench-refs')
+  if (!tbody) return
+  tbody.replaceChildren()
+  controls.replaceChildren()
+  refs.replaceChildren()
+  if (!eb || !Array.isArray(eb.workloads) || eb.workloads.length === 0) {
+    meta.textContent = '未計測'
+    note.textContent = '実行速度ベンチマーク結果はこのレポートに含まれていません。'
+    return
+  }
+  const m = eb.methodology || {}
+  meta.textContent = 'warmup '+(m.warmupRuns ?? '-')+' / '+(m.sampleCount ?? '-')+' samples · '+(m.scheduling || 'interleaved')
+  note.textContent = 'lyren 直接実行・lmoon 変換後 MoonBit（native / js）・mooncakes/標準ライブラリ実装（native / js）を同一ワークロード・同一期待出力一致アサーションで比較します。ビルド時間と実行時間を分離し、未実行/制約時は NOT_RUN / BLOCKED を明示します。'
+  const trackLabels = [
+    ['lyren-native', 'lyren 直接'],
+    ['lmoon-native', 'lmoon 変換'],
+    ['lmoon-js', 'lmoon 変換'],
+    ['mooncakes-native', 'mooncakes / core'],
+    ['mooncakes-js', 'mooncakes / core'],
+  ]
+  const fmtMs = v => (typeof v === 'number' ? v.toFixed(2) : '-')
+  for (const w of eb.workloads) {
+    for (const [key, label] of trackLabels) {
+      const t = w.tracks?.[key]
+      if (!t) continue
+      const tr = tbody.insertRow()
+      tr.insertCell().textContent = w.id
+      tr.insertCell().textContent = label + ' (' + key + ')'
+      tr.insertCell().textContent = t.target || '-'
+      const stCell = tr.insertCell()
+      stCell.textContent = String(t.status || 'not_run').toUpperCase()
+      stCell.className = t.status === 'pass' ? 'good' : (t.status === 'failed' ? 'bad' : 'warn')
+      tr.insertCell().textContent = fmtMs(t.buildMs)
+      tr.insertCell().textContent = fmtMs(t.execMedianMs)
+      tr.insertCell().textContent = fmtMs(t.execP90Ms)
+      const noteCell = tr.insertCell()
+      if (t.status !== 'pass') {
+        noteCell.textContent = t.reason || '-'
+        noteCell.className = 'muted'
+      } else if (key === 'lmoon-native' && w.ratios?.lmoonNativeOverMooncakesNative != null) {
+        const parts = ['vs mooncakes(native): ' + w.ratios.lmoonNativeOverMooncakesNative.toFixed(2) + 'x']
+        if (w.ratios.lmoonNativeOverLyrenNative != null) {
+          parts.push('vs lyren: ' + w.ratios.lmoonNativeOverLyrenNative.toFixed(2) + 'x')
+        }
+        noteCell.textContent = parts.join(' / ')
+      } else if (key === 'lmoon-js' && w.ratios?.lmoonJsOverMooncakesJs != null) {
+        noteCell.textContent = 'vs mooncakes(js): ' + w.ratios.lmoonJsOverMooncakesJs.toFixed(2) + 'x'
+      } else {
+        noteCell.textContent = t.outputMatched ? '出力一致' : '不一致'
+      }
+    }
+  }
+  const sp = eb.negativeControls?.spawnOverhead || {}
+  const spParts = Object.entries(sp)
+    .filter(([, v]) => v && v.status === 'pass' && typeof v.execMedianMs === 'number')
+    .map(([k, v]) => k + ' ' + v.execMedianMs.toFixed(2) + 'ms')
+  const pCtrl = document.createElement('p')
+  pCtrl.textContent = 'Negative control（プロセス起動オーバーヘッド中央値）: ' + (spParts.length ? spParts.join(' · ') : '計測なし') +
+    ' ／ 未変換エラー検証: ' + String(eb.negativeControls?.untranslatableInput?.status || '-').toUpperCase()
+  controls.append(pCtrl)
+
+  const pRef = document.createElement('p')
+  pRef.append('Mooncakes / 対照実装: ')
+  eb.workloads.forEach((w, idx) => {
+    const ref = w.mooncakesRef
+    if (!ref) return
+    if (idx > 0) pRef.append(' · ')
+    pRef.append(w.id + ' → ', link(ref.url, ref.package + ' (' + ref.module + '@' + ref.version + ', ' + ref.license + ')'))
+  })
+  refs.append(pRef)
+}
+renderExecBench(r.execBench)
 
 // History section (no fabricated baseline; guard cross-condition comparison)
 function renderHistory(historyObj) {

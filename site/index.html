@@ -59,7 +59,7 @@ article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
 .links{gap:9px}nav a{font-size:12px}
 }
 </style>
-<header><nav><strong>lmoon</strong><div class="links"><a href="#bench">速度</a><a href="#history">履歴</a><a href="#upstream">上流追従</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
+<header><nav><strong>lmoon</strong><div class="links"><a href="#bench">変換速度</a><a href="#exec-bench">実行速度</a><a href="#history">履歴</a><a href="#upstream">上流追従</a><a href="#coverage">カバレッジ</a><a href="#examples">変換結果</a><a href="https://github.com/f4ah6o/lmoon">GitHub ↗</a></div></nav></header>
 <main>
 <div class="intro">
 <h1>Lyren → MoonBit</h1>
@@ -77,6 +77,12 @@ article p{clear:both}.bar{display:none}td,th{padding:8px 4px;font-size:12px}
 <div class="scroll"><table><thead><tr><th>入力</th><th>行数</th><th>中央値 ms</th><th>P90 ms</th><th>行 / 秒</th><th>入力 ID</th><th class="bar">処理速度</th></tr></thead><tbody id="results-synth"></tbody></table></div>
 <p>実例は出力が一致した全ファイルを順に変換します（対応件数の変化で入力規模が変わるため、コミット間比較は合成入力を基準にします）。合成入力は 2 行の算術関数を連ねた単一ファイルです。事前に出力サイズを確認し、3 回のウォームアップ後に 15 サンプルを採取しています。ファイルの読み書き、起動、生成物のビルド・実行は計測対象外です。</p>
 <p id="machine"></p>
+</section>
+<section id="exec-bench"><div class="row"><h2>実行速度ベンチマーク (3系統比較)</h2><small id="exec-bench-meta"></small></div>
+<p id="exec-bench-note" style="margin:6px 0 10px"></p>
+<div class="scroll"><table><thead><tr><th>ワークロード</th><th>系統</th><th>ターゲット</th><th>状態</th><th>ビルド ms</th><th>実行中央値 ms</th><th>実行 P90 ms</th><th>対照比 / 備考</th></tr></thead><tbody id="exec-bench-list"></tbody></table></div>
+<div id="exec-bench-controls" style="margin-top:8px"></div>
+<div id="exec-bench-refs" style="margin-top:8px"></div>
 </section>
 <section id="history"><div class="row"><h2>計測履歴</h2><small id="history-count"></small></div>
 <p id="history-note" style="margin:6px 0 10px"></p>

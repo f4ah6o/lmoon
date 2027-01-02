@@ -1,0 +1,5 @@
+let env.core.(effect.(log))
+let env.std.io.(println)
+
+let main :=
+  | () -> println "ok"

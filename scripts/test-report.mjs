@@ -1,6 +1,14 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
 import { buildHistoryEntry, mergeHistory, areComparable } from './history.mjs'
+import {
+  summarizeSamples,
+  buildInterleavedSchedule,
+  normalizeTrackOutput,
+  verifyOutput,
+  computeSpeedRatios,
+  runNegativeControlTranspile,
+} from './exec-bench.mjs'
 
 function makeReport(overrides = {}) {
   return {
@@ -115,6 +123,60 @@ test('areComparable checks both conditionKey and inputId', () => {
   const e3 = buildHistoryEntry(rDiffCorpus)
   assert.equal(areComparable(e1, e3, 'corpus'), false)
   assert.equal(areComparable(e1, e3, 'synthetic100k'), true)
+})
+
+test('summarizeSamples computes exact median, p90, min, max', () => {
+  const s = summarizeSamples([30, 10, 20, 50, 40, 60, 70])
+  assert.equal(s.sampleCount, 7)
+  assert.equal(s.median, 40)
+  assert.equal(s.p90, 70)
+  assert.equal(s.min, 10)
+  assert.equal(s.max, 70)
+})
+
+test('buildInterleavedSchedule rotates tracks across rounds', () => {
+  const sched = buildInterleavedSchedule(['a', 'b', 'c'], 4)
+  assert.deepEqual(sched, [
+    ['a', 'b', 'c'],
+    ['b', 'c', 'a'],
+    ['c', 'a', 'b'],
+    ['a', 'b', 'c'],
+  ])
+})
+
+test('verifyOutput rejects mismatched stdout (negative control)', () => {
+  assert.equal(verifyOutput('ok\n', 'ok\n', 'lmoon-native').ok, true)
+  const bad = verifyOutput('bad\n', 'ok\n', 'lmoon-native')
+  assert.equal(bad.ok, false)
+  assert.match(bad.reason, /output mismatch/)
+})
+
+test('normalizeTrackOutput strips trailing Lyren value () epilogue only for lyren-native', () => {
+  assert.equal(normalizeTrackOutput('ok\nvalue ()\n', 'lyren-native'), 'ok\n')
+  assert.equal(verifyOutput('ok\nvalue ()\n', 'ok\n', 'lyren-native').ok, true)
+  assert.equal(verifyOutput('bad\nvalue ()\n', 'ok\n', 'lyren-native').ok, false)
+  assert.equal(verifyOutput('ok\nvalue ()\n', 'ok\n', 'lmoon-native').ok, false)
+})
+
+test('computeSpeedRatios suppresses ratios when a track is blocked, not_run, or failed', () => {
+  const partial = {
+    'lyren-native': { status: 'not_run', outputMatched: false, execMedianMs: null },
+    'lmoon-native': { status: 'pass', outputMatched: true, execMedianMs: 40 },
+    'lmoon-js': { status: 'pass', outputMatched: true, execMedianMs: 120 },
+    'mooncakes-native': { status: 'pass', outputMatched: true, execMedianMs: 20 },
+    'mooncakes-js': { status: 'blocked', outputMatched: false, execMedianMs: null },
+  }
+  const ratios = computeSpeedRatios(partial)
+  assert.equal(ratios.lmoonNativeOverMooncakesNative, 2)
+  assert.equal(ratios.lmoonNativeOverLyrenNative, null)
+  assert.equal(ratios.lmoonJsOverMooncakesJs, null)
+  assert.equal(ratios.lmoonJsOverLmoonNative, 3)
+})
+
+test('runNegativeControlTranspile enforces immediate ERROR on invalid Lyren', () => {
+  const ok = runNegativeControlTranspile(() => 'ERROR 1:12: unexpected end of input')
+  assert.equal(ok.status, 'pass')
+  assert.throws(() => runNegativeControlTranspile(() => 'fn main {}'), /Negative control failed/)
 })
 
 console.log(`report/history tests: ${passed} passed, ${failed} failed`)

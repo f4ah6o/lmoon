@@ -9,6 +9,9 @@ function check(ok, msg) { if (!ok) throw Error('dashboard assertion failed: ' + 
 check(document.documentElement.scrollWidth <= window.innerWidth, 'overflow')
 check($('results-real').rows.length === 1, 'real bench row')
 check($('results-synth').rows.length === 4, 'synth bench rows')
+if (r.execBench && Array.isArray(r.execBench.workloads) && r.execBench.workloads.length > 0) {
+  check($('exec-bench-list').rows.length >= r.execBench.workloads.length * 5, 'exec bench rows')
+}
 check($('list').rows.length === r.cases.length, 'all cases')
 document.querySelector('[data-filter="unsupported"]').click()
 check($('list').rows.length === r.cases.filter(c=>c.status==='unsupported').length, 'unsupported filter')

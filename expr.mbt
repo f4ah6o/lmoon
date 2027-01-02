@@ -32,8 +32,13 @@ fn Parser::expr(p : Parser, min_prec : Int) -> String raise Syntax {
       other => other
     }
     let rhs = p.expr(prec + 1)
+    let left = if p.uses_i32 && lhs.length() > 0 && digit(lhs[0].to_int()) && p.uint_vars.contains(rhs) {
+      lhs + "U"
+    } else {
+      lhs
+    }
     let right = if op == "<<" || op == ">>" { "(" + rhs + " : UInt).reinterpret_as_int()" } else { rhs }
-    lhs = "(" + lhs + " " + op + " " + right + ")"
+    lhs = "(" + left + " " + op + " " + right + ")"
   }
   if min_prec == 0 {
     while p.eat("|>") {
@@ -191,7 +196,7 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
     "match" => {
       let value = p.expr(0)
       p.need("with")
-      "match " + value + " " + p.clauses(1)
+      "match " + value + " " + p.clauses(1, [])
     }
     "true" => "true"
     "false" => "false"

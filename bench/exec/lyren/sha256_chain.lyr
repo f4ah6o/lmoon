@@ -82,7 +82,7 @@ let chain_inner : digest -> mut (array u32 64) -> u32 -> digest / state :=
   )
 
 let rotr : u32 -> u32 -> u32 :=
-  | x n -> (x >> n) | (x << (32 - n))
+  | x n -> ((x >> n) | (x << (32 - n)))
 
 let sha256_32 : digest -> mut (array u32 64) -> digest / state :=
   | st w -> (

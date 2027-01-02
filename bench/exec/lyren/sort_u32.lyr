@@ -124,8 +124,9 @@ let sift_down : mut (vec u32) -> u32 -> u32 -> () / state, diverge :=
       | _ -> (
         let right := left + 1;
         let left_val := get_at buf left;
+        let right_val := get_at buf right;
         let child := match right with
-          | _ when right < limit ∧ left_val < get_at buf right -> right
+          | _ when right < limit ∧ left_val < right_val -> right
           | _ -> left;
         let root_val := get_at buf root;
         let child_val := get_at buf child;

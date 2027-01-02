@@ -121,10 +121,13 @@ function detectLyren() {
       return { available: true, bin, version, reason: null }
     }
     if (explicit && existsSync(explicit)) {
-      const alt = runCmd(bin, ['version'], { timeout: 10000 })
-      const version = (!alt.res.error && alt.res.status === 0)
-        ? (alt.res.stdout || alt.res.stderr || '').trim().split('\n')[0] || 'installed'
-        : 'installed'
+      let version = 'installed'
+      for (const vp of [join(dirname(explicit), 'VERSION'), join(dirname(explicit), '..', 'VERSION')]) {
+        if (existsSync(vp)) {
+          version = readFileSync(vp, 'utf8').trim().replace(/\s+/g, ' ')
+          break
+        }
+      }
       return { available: true, bin, version, reason: null }
     }
   }
@@ -138,51 +141,34 @@ function detectLyren() {
   }
 }
 
-function buildLyrenNative(lyrenInfo, srcPath, outBin) {
+function buildLyrenNative(lyrenInfo, srcPath, workDir, id) {
   if (!lyrenInfo.available) {
     return { status: 'not_run', reason: lyrenInfo.reason }
   }
   const absSrc = resolve(srcPath)
-  // Try `lyr build --out <outBin> <src>` first, then `lyr build <src>` (stdout ELF)
-  let attempt = runCmd(lyrenInfo.bin, ['build', '--out', outBin, absSrc], { timeout: 120000 })
-  if (!attempt.res.error && attempt.res.status === 0 && existsSync(outBin)) {
-    chmodSync(outBin, 0o755)
-    return {
-      status: 'built',
-      buildMs: Number(attempt.elapsedMs.toFixed(3)),
-      binaryBytes: statSync(outBin).size,
-      cmd: outBin,
-      args: [],
+  const buildDir = join(workDir, `lyren_build_${id}`)
+  mkdirSync(buildDir, { recursive: true })
+  const attempt = runCmd(lyrenInfo.bin, ['build', absSrc], { cwd: buildDir, timeout: 120000 })
+  const combined = `${attempt.res.stdout || ''}\n${attempt.res.stderr || ''}`
+  if (!attempt.res.error && attempt.res.status === 0) {
+    const m = combined.match(/Built\s+(\S+)/)
+    if (m) {
+      const builtPath = resolve(buildDir, m[1])
+      if (existsSync(builtPath)) {
+        chmodSync(builtPath, 0o755)
+        return {
+          status: 'built',
+          buildMs: Number(attempt.elapsedMs.toFixed(3)),
+          binaryBytes: statSync(builtPath).size,
+          cmd: builtPath,
+          args: [],
+        }
+      }
     }
   }
-  attempt = runCmd(lyrenInfo.bin, ['build', absSrc], { binary: true, timeout: 120000 })
-  const stdoutBuf = attempt.res.stdout
-  if (
-    !attempt.res.error &&
-    attempt.res.status === 0 &&
-    Buffer.isBuffer(stdoutBuf) &&
-    stdoutBuf.length >= 4 &&
-    stdoutBuf[0] === 0x7f &&
-    stdoutBuf[1] === 0x45 &&
-    stdoutBuf[2] === 0x4c &&
-    stdoutBuf[3] === 0x46
-  ) {
-    writeFileSync(outBin, stdoutBuf)
-    chmodSync(outBin, 0o755)
-    return {
-      status: 'built',
-      buildMs: Number(attempt.elapsedMs.toFixed(3)),
-      binaryBytes: statSync(outBin).size,
-      cmd: outBin,
-      args: [],
-    }
-  }
-  const stderr = Buffer.isBuffer(attempt.res.stderr)
-    ? attempt.res.stderr.toString('utf8')
-    : String(attempt.res.stderr || attempt.res.error?.message || 'unknown error')
   return {
     status: 'blocked',
-    reason: `lyr build failed: ${stderr.trim().slice(0, 400)}`,
+    reason: `lyr build failed: ${combined.trim().slice(0, 400) || attempt.res.error?.message || 'unknown error'}`,
   }
 }
 
@@ -419,7 +405,7 @@ async function main() {
 
     // Negative control: process spawn overhead floor
     const noopBuilt = {
-      'lyren-native': buildLyrenNative(lyrenInfo, spec.noop.lyrenFile, join(tmp, 'lyren_noop')),
+      'lyren-native': buildLyrenNative(lyrenInfo, spec.noop.lyrenFile, tmp, 'noop'),
       ...buildLmoonTracks(transpile, spec.noop.lyrenFile, tmp, 'noop'),
       ...buildMooncakesTracks(mcWorkspace, spec.noop.mooncakesPackage),
     }
@@ -433,7 +419,7 @@ async function main() {
     const workloads = []
     for (const w of spec.workloads) {
       const built = {
-        'lyren-native': buildLyrenNative(lyrenInfo, w.lyrenFile, join(tmp, `lyren_${w.id}`)),
+        'lyren-native': buildLyrenNative(lyrenInfo, w.lyrenFile, tmp, w.id),
         ...buildLmoonTracks(transpile, w.lyrenFile, tmp, w.id),
         ...buildMooncakesTracks(mcWorkspace, w.mooncakesPackage),
       }

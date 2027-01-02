@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "repository": "lyren-lang/lyren",
+  "defaultRef": "main",
+  "hashFormat": "sha256",
+  "categories": [
+    {
+      "id": "examples_oracles",
+      "prefixes": [
+        "site/guide/examples/",
+        "lyren/compiler/examples/"
+      ]
+    },
+    {
+      "id": "spec",
+      "prefixes": [
+        "lyren/.x/spec/",
+        "docs/",
+        "site/guide/"
+      ],
+      "exact": [
+        "README.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "std",
+      "prefixes": [
+        "lyren/std/"
+      ]
+    },
+    {
+      "id": "syntax_types_semantics_runtime",
+      "prefixes": [
+        "lyren/compiler/",
+        "lyren/elaborate/",
+        "coda/",
+        "tono/"
+      ]
+    },
+    {
+      "id": "tests",
+      "prefixes": [
+        "tests/"
+      ]
+    }
+  ],
+  "watchedDirectories": [
+    "site/guide/examples",
+    "lyren/compiler/examples/next",
+    "lyren/compiler/examples/next/reject",
+    "lyren/.x/spec",
+    "lyren/compiler",
+    "lyren/elaborate",
+    "lyren/std",
+    "tests"
+  ],
+  "corpus": {
+    "guide": {
+      "upstreamDir": "site/guide/examples",
+      "localDir": "guide",
+      "extensions": [".lyr", ".out"],
+      "recursive": false,
+      "ignoreHidden": true,
+      "repairPrefix": "repair-"
+    },
+    "next": {
+      "upstreamDir": "lyren/compiler/examples/next",
+      "localDir": "next",
+      "extensions": [".lyr"],
+      "transcriptFile": "transcript.txt",
+      "expectedTranscriptCount": 12,
+      "rejectDir": "lyren/compiler/examples/next/reject",
+      "recursive": false,
+      "ignoreHidden": true
+    }
+  }
+}

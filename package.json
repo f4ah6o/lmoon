@@ -6,6 +6,10 @@
   "scripts": {
     "loop": "node scripts/loop.mjs",
     "build": "moon build --target js --release",
-    "test": "bash scripts/verify.sh"
+    "test": "bash scripts/verify.sh",
+    "upstream:check": "node scripts/upstream-check.mjs",
+    "report": "node scripts/report.mjs",
+    "test:upstream": "node scripts/test-upstream.mjs",
+    "test:report": "node scripts/test-report.mjs"
   }
 }

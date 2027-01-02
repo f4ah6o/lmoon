@@ -1,15 +1,30 @@
 const $ = id => document.getElementById(id)
 const r = JSON.parse($('report').textContent)
+const h = $('history-data') ? JSON.parse($('history-data').textContent) : null
+const u = $('upstream-data') ? JSON.parse($('upstream-data').textContent) : null
 const repo = 'https://github.com/f4ah6o/lmoon'
-const num = n => n.toLocaleString('en-US')
+const num = n => Number(n).toLocaleString('en-US')
 const pct = (a,b) => (100*a/b).toFixed(1)+'%'
+const fmtJst = iso => new Date(iso).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})
 const matched = r.cases.filter(c=>c.status==='matched')
 const upstream = matched.filter(c=>c.oracle!=='local').length
 const total = r.coverage.find(x=>x.name==='Total')
-const big = r.benchmarks.at(-1)
+const big = r.benchmarks.find(b=>b.id==='synthetic-100000' || (b.name==='Synthetic' && b.lines===100000)) || r.benchmarks.at(-1)
+
+function safeHref(url) {
+  if (typeof url !== 'string') return null
+  if (url.startsWith('https://github.com/')) return url
+  return null
+}
 function link(url, text) {
+  const safe = safeHref(url)
+  if (!safe) {
+    const span = document.createElement('span')
+    span.textContent = text
+    return span
+  }
   const a = document.createElement('a')
-  a.href = url
+  a.href = safe
   a.textContent = text
   return a
 }
@@ -18,8 +33,8 @@ function meter(el, v, max, label) {
   el.value = v
   el.setAttribute('aria-label',label)
 }
-$('meta').append(new Date(r.date).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST · ',
-  link(repo+'/commit/'+r.sha,r.sha.slice(0,8)))
+
+$('meta').append(fmtJst(r.date)+' JST · ', link(repo+'/commit/'+r.sha,r.sha.slice(0,8)))
 if (r.run) $('meta').append(' · ',link(repo+'/actions/runs/'+r.run,'CI ログ ↗'))
 $('up').href = 'https://github.com/lyren-lang/lyren/tree/'+r.upstream
 $('time').textContent = big.median.toFixed(1)+' ms'
@@ -30,16 +45,180 @@ meter($('matchbar'),matched.length,r.cases.length,'出力一致')
 $('cov').textContent = pct(total.hit,total.count)
 meter($('covbar'),total.hit,total.count,'テストカバレッジ')
 $('count').textContent = total.hit+' / '+total.count+' 箇所を実行'
-$('machine').textContent = [r.cpu,r.os,r.moon,'Node.js '+r.node].join(' · ')
-for (const b of r.benchmarks) {
-  const tr = $('results').insertRow()
-  for (const v of [b.name==='Synthetic'?'合成':'実例 '+b.files+' 件',num(b.lines),b.median.toFixed(3),b.p90.toFixed(3),num(b.rate)]) tr.insertCell().textContent = v
+$('machine').textContent = [r.cpu,r.os,r.moon,'Node.js '+r.node,r.conditionKey?'条件 ID '+r.conditionKey:null].filter(Boolean).join(' · ')
+
+// Benchmarks: separate real corpus batch vs synthetic rows
+const realRows = r.benchmarks.filter(b => b.kind === 'real' || b.name === 'Verified corpus')
+const synthRows = r.benchmarks.filter(b => b.kind === 'synthetic' || b.name === 'Synthetic')
+const maxRate = Math.max(...r.benchmarks.map(x=>x.rate))
+function appendBenchRow(tbody, b, label) {
+  const tr = tbody.insertRow()
+  for (const v of [label, num(b.lines), b.median.toFixed(3), b.p90.toFixed(3), num(b.rate)]) {
+    tr.insertCell().textContent = v
+  }
+  const idCell = tr.insertCell()
+  idCell.className = 'mono'
+  idCell.textContent = b.inputId || '-'
   const cell = tr.insertCell()
   cell.className = 'bar'
   const bar = document.createElement('progress')
-  meter(bar,b.rate,Math.max(...r.benchmarks.map(x=>x.rate)),'相対速度')
+  meter(bar, b.rate, maxRate, '相対速度')
   cell.append(bar)
 }
+for (const b of realRows) appendBenchRow($('results-real'), b, '実例 '+b.files+' 件')
+for (const b of synthRows) appendBenchRow($('results-synth'), b, '合成 '+num(b.lines)+' 行')
+
+// History section (no fabricated baseline; guard cross-condition comparison)
+function renderHistory(historyObj) {
+  const entries = Array.isArray(historyObj?.entries) ? historyObj.entries : []
+  $('history-count').textContent = '直近 '+entries.length+' 件 / 最大 '+(historyObj?.maxEntries || 30)+' 件'
+  $('history-list').replaceChildren()
+  if (entries.length === 0) {
+    $('history-note').textContent = '計測履歴はまだありません。'
+    return
+  }
+  if (entries.length === 1) {
+    $('history-note').textContent = '履歴 1 件のみ表示しています（架空ベースラインは作成しません。同条件の次回計測から前回比を表示します）。'
+  } else {
+    $('history-note').textContent = '同一計測条件（CPU・OS・Moon・Node・上流固定 SHA・入力 ID 一致）の連続計測のみ 10 万行処理速度の前回比を表示します。条件が異なる場合は単純な改善率を表示しません。'
+  }
+  // Display newest first
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]
+    const prev = i > 0 ? entries[i - 1] : null
+    const tr = $('history-list').insertRow()
+    tr.insertCell().textContent = fmtJst(e.date)
+    const shaCell = tr.insertCell()
+    shaCell.className = 'mono'
+    shaCell.append(link(repo+'/commit/'+e.sha, String(e.sha).slice(0,8)))
+    tr.insertCell().textContent = pct(e.coverage.hit, e.coverage.count)
+    tr.insertCell().textContent = e.examples.matched+' / '+e.examples.total
+    tr.insertCell().textContent = e.benchmarks.corpus.median.toFixed(3)
+    tr.insertCell().textContent = e.benchmarks.synthetic100k.median.toFixed(1)
+    tr.insertCell().textContent = num(e.benchmarks.synthetic100k.rate)
+    const diffCell = tr.insertCell()
+    if (!prev) {
+      diffCell.textContent = '-'
+      diffCell.className = 'muted'
+    } else if (
+      prev.conditionKey !== e.conditionKey ||
+      prev.benchmarks?.synthetic100k?.lines !== e.benchmarks?.synthetic100k?.lines ||
+      (prev.benchmarks?.synthetic100k?.inputId && e.benchmarks?.synthetic100k?.inputId &&
+        prev.benchmarks.synthetic100k.inputId !== e.benchmarks.synthetic100k.inputId)
+    ) {
+      diffCell.textContent = '条件差あり'
+      diffCell.className = 'warn'
+    } else {
+      const deltaPct = ((e.benchmarks.synthetic100k.rate - prev.benchmarks.synthetic100k.rate) / prev.benchmarks.synthetic100k.rate) * 100
+      diffCell.textContent = (deltaPct >= 0 ? '+' : '') + deltaPct.toFixed(1) + '%'
+      diffCell.className = deltaPct >= 0 ? 'good' : 'bad'
+    }
+  }
+}
+renderHistory(h)
+
+// Upstream status section (strictly textContent + safeHref)
+function renderUpstream(up) {
+  const badge = $('upstream-badge')
+  const summary = $('upstream-summary')
+  const meta = $('upstream-meta')
+  const cats = $('upstream-categories')
+  const impact = $('upstream-impact')
+  const warns = $('upstream-warnings')
+  meta.replaceChildren()
+  cats.replaceChildren()
+  impact.replaceChildren()
+  warns.replaceChildren()
+
+  if (!up) {
+    badge.textContent = '未取得'
+    badge.className = 'badge'
+    summary.textContent = '上流変更チェック結果はまだ公開されていません（npm run upstream:check または日次ワークフローで生成されます）。'
+    if ($('upstream-json-link')) $('upstream-json-link').style.display = 'none'
+    return
+  }
+
+  const addKv = (label, valueNodeOrText) => {
+    const box = document.createElement('div')
+    const sm = document.createElement('small')
+    sm.textContent = label
+    const st = document.createElement('strong')
+    if (typeof valueNodeOrText === 'string') st.textContent = valueNodeOrText
+    else st.append(valueNodeOrText)
+    box.append(sm, st)
+    meta.append(box)
+  }
+
+  if (up.error || up.completeness?.status !== 'complete') {
+    badge.textContent = up.error ? '取得失敗' : '不完全 (incomplete)'
+    badge.className = 'badge err'
+    summary.textContent = up.error
+      ? '上流チェックに失敗しました [' + up.error.code + ']: ' + up.error.message
+      : 'ツリー取得が不完全です: ' + (up.completeness?.reason || 'unknown')
+    addKv('取得時刻 (JST)', up.fetchedAt ? fmtJst(up.fetchedAt) : '-')
+    addKv('完全性', up.completeness?.status || 'incomplete')
+    return
+  }
+
+  if (!up.hasChanges) {
+    badge.textContent = '差分なし'
+    badge.className = 'badge ok'
+    summary.textContent = '固定版と上流参照先に差分はありません。'
+  } else {
+    badge.textContent = '変更あり (' + num(up.summary.totalChanged) + ' 件)'
+    badge.className = 'badge changed'
+    summary.textContent =
+      '上流に ' + num(up.summary.totalChanged) + ' 件の変更があります（固定コーパス影響: ' +
+      up.corpusImpact.pinnedChangedCount + ' / ' + up.corpusImpact.pinnedCount + ' 件）。'
+  }
+
+  addKv('取得時刻 (JST)', fmtJst(up.fetchedAt))
+  addKv('履歴関係', String(up.historyRelation || 'unknown'))
+  addKv('固定 Base (SHA-256)', up.links?.baseCommit ? link(up.links.baseCommit, String(up.base.sha).slice(0,12)) : String(up.base?.sha || '-').slice(0,12))
+  addKv('上流 Head (SHA-256)', up.links?.headCommit ? link(up.links.headCommit, String(up.head.sha).slice(0,12)) : String(up.head?.sha || '-').slice(0,12))
+  if (up.links?.compare) addKv('GitHub 比較', link(up.links.compare, 'Compare ↗'))
+
+  const catLabels = {
+    spec: '仕様/文書',
+    syntax_types_semantics_runtime: '構文/型/意味論/実行',
+    std: '標準ライブラリ',
+    examples_oracles: '実例/照合元',
+    tests: 'テスト',
+    other: 'その他',
+  }
+  for (const [k, label] of Object.entries(catLabels)) {
+    const b = document.createElement('span')
+    b.className = 'badge'
+    b.textContent = label + ': ' + num(up.summary?.byCategory?.[k] || 0)
+    cats.append(b)
+  }
+
+  const ci = up.corpusImpact
+  const p = document.createElement('p')
+  p.textContent =
+    '固定コーパス影響 — 固定50件差分: ' + ci.pinnedChangedCount +
+    ' · 入力変更: ' + ci.inputChanged.length +
+    ' · 期待値のみ: ' + ci.expectedOnlyChanged.length +
+    ' · 戻り値変更: ' + ci.returnValueChanged.length +
+    ' · 新規例: ' + ci.addedExamples.length +
+    ' · 削除例: ' + ci.removedExamples.length +
+    ' · 照合元欠落: ' + ci.missingOracles.length +
+    ' · ローカル改変: ' + ci.localModifications.length
+  impact.append(p)
+
+  if (Array.isArray(up.warnings) && up.warnings.length > 0) {
+    const ul = document.createElement('ul')
+    for (const w of up.warnings) {
+      const li = document.createElement('li')
+      li.className = 'warn'
+      li.textContent = '[' + w.code + '] ' + w.message
+      ul.append(li)
+    }
+    warns.append(ul)
+  }
+}
+renderUpstream(u)
+
 for (const m of r.coverage.filter(c=>c.name!=='Total')) {
   const group = document.createElement('div')
   const row = document.createElement('div')

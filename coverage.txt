@@ -1,4 +1,4 @@
-expr.mbt: 261/272
+expr.mbt: 275/283
 lexer.mbt: 69/78
-parser.mbt: 270/273
-Total: 693/716
+parser.mbt: 273/276
+Total: 724/744

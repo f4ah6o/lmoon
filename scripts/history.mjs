@@ -145,6 +145,9 @@ function parseArgs(argv) {
     else if (a === '--max') opts.max = Number(next())
     else throw new Error(`Unknown argument: ${a}`)
   }
+  if (!Number.isInteger(opts.max) || opts.max < 1 || opts.max > 500) {
+    throw new Error(`Invalid --max value: ${opts.max}`)
+  }
   return opts
 }
 

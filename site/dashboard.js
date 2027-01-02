@@ -102,6 +102,7 @@ function renderHistory(historyObj) {
       diffCell.className = 'muted'
     } else if (
       prev.conditionKey !== e.conditionKey ||
+      prev.benchmarks?.synthetic100k?.lines !== e.benchmarks?.synthetic100k?.lines ||
       (prev.benchmarks?.synthetic100k?.inputId && e.benchmarks?.synthetic100k?.inputId &&
         prev.benchmarks.synthetic100k.inputId !== e.benchmarks.synthetic100k.inputId)
     ) {

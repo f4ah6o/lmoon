@@ -95,14 +95,18 @@ export function validateOutputPath(outPath) {
   if (!isAbsolute(outPath) && outPath.split(/[\\/]/).includes('..')) {
     throw new UpstreamCheckError('UNSAFE_OUTPUT_PATH', `Refusing relative path traversal in --json: ${outPath}`)
   }
-  // Walk all existing ancestors and target itself to reject symlinks
+  // Walk all existing ancestors and target itself to reject symlinks (including dangling symlinks)
   const parts = resolved.split(sep)
   let current = parts[0] === '' ? sep : parts[0]
   for (let i = 1; i < parts.length; i++) {
     if (!parts[i]) continue
     current = current === sep ? sep + parts[i] : current + sep + parts[i]
-    if (!existsSync(current)) break
-    const st = lstatSync(current)
+    let st
+    try {
+      st = lstatSync(current)
+    } catch {
+      break
+    }
     if (st.isSymbolicLink()) {
       throw new UpstreamCheckError('UNSAFE_OUTPUT_PATH', `Refusing to write through symlink: ${current}`)
     }
@@ -190,6 +194,12 @@ export function parseArgs(argv) {
   }
   if (!Number.isInteger(opts.maxRetries) || opts.maxRetries < 0 || opts.maxRetries > 10) {
     throw new UpstreamCheckError('INVALID_ARGS', 'Invalid --max-retries')
+  }
+  if (!Number.isFinite(opts.retryDelayMs) || opts.retryDelayMs < 0 || opts.retryDelayMs > 60000) {
+    throw new UpstreamCheckError('INVALID_ARGS', 'Invalid --retry-delay-ms')
+  }
+  if (!Number.isInteger(opts.maxTreeRequests) || opts.maxTreeRequests < 1 || opts.maxTreeRequests > 5000) {
+    throw new UpstreamCheckError('INVALID_ARGS', 'Invalid --max-tree-requests')
   }
   if (opts.offline && !opts.repo) {
     throw new UpstreamCheckError('INVALID_ARGS', '--offline requires --repo <local-mirror>')
@@ -476,7 +486,7 @@ async function fetchJsonWithRetry(url, opts) {
   let lastErr = null
   for (let attempt = 0; attempt <= opts.maxRetries; attempt++) {
     try {
-      const res = await fetch(url, { headers })
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(30000) })
       if (res.ok) {
         return await res.json()
       }
@@ -963,6 +973,9 @@ async function analyzeCorpusImpact(baseFiles, headFiles, changes, rules, corpusD
         const pairLyr = c.path.replace(/\.out$/, '.lyr')
         if (c.status === 'deleted') {
           missingOracles.push({ set: 'guide', path: c.path, reason: 'out_deleted', oldId: c.oldId })
+        } else if (c.status === 'renamed' && gOldName) {
+          missingOracles.push({ set: 'guide', path: c.oldPath, reason: 'out_moved', movedTo: c.path, oldId: c.oldId })
+          expectedOnlyChanged.push({ set: 'guide', path: c.path, oracle: 'out_moved', oldId: c.oldId, newId: c.newId })
         } else if (c.status === 'modified' && !changedLyrSet.has(pairLyr)) {
           expectedOnlyChanged.push({ set: 'guide', path: c.path, oracle: 'out', oldId: c.oldId, newId: c.newId })
         } else if (c.status === 'added') {

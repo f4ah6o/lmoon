@@ -9,33 +9,33 @@
   },
   "head": {
     "ref": "main",
-    "sha": "2ab5c2f50616bd2910fe0453374392bd45f6e6e12c79ae3a8dffb133e183ac71",
-    "treeSha": "568a9b7099f2633733f997f4474f1ddd05a43d8c3957a5b849803e0f7dc7eace"
+    "sha": "1ce662b50c078c67ad80c434bb932a4e9a7c59312aa81c121576c17f6d5f8c91",
+    "treeSha": "40b6c577511e47a81673475167ab58a1279b0a96f805682b44d1ebee04c08132"
   },
-  "fetchedAt": "2027-01-02T01:06:31.441Z",
+  "fetchedAt": "2027-01-02T01:33:51.850Z",
   "transport": "git-bare",
   "completeness": {
     "status": "complete",
     "reason": null,
     "truncated": false,
     "totalFilesBase": 24122,
-    "totalFilesHead": 24709
+    "totalFilesHead": 24723
   },
   "historyRelation": "ancestor",
   "hasChanges": true,
   "summary": {
-    "totalChanged": 1854,
-    "added": 588,
-    "modified": 1265,
+    "totalChanged": 1883,
+    "added": 602,
+    "modified": 1280,
     "deleted": 1,
     "renamed": 0,
     "byCategory": {
       "spec": 16,
-      "syntax_types_semantics_runtime": 439,
+      "syntax_types_semantics_runtime": 446,
       "std": 49,
       "examples_oracles": 2,
-      "tests": 701,
-      "other": 647
+      "tests": 716,
+      "other": 654
     }
   },
   "changes": [
@@ -86,6 +86,14 @@
       "oldPath": null,
       "oldId": "ec5264af833926eea86f0521feb406bfae96e00fc36878ec659240463c9e3bff",
       "newId": "10e039bfbdc05b549a2aeed793a8e368fd3141b26b8cd6e558a83da112b692f6"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": ".x/bench/awfy/README.md",
+      "oldPath": null,
+      "oldId": "fd25e475d318c6cd6c8869eb7e2670497a65628663a5cf46dd45339cdae07877",
+      "newId": "82b3e118dbd8faa97de71271ff0270aa8253d43464fe5f8702d9780c951238a0"
     },
     {
       "status": "modified",
@@ -242,6 +250,22 @@
     {
       "status": "modified",
       "category": "other",
+      "path": ".x/dashboard/performance.js",
+      "oldPath": null,
+      "oldId": "5e3589607bcc39d5863cc78d91ef25f13db333196414e8638d3c3c64e7113105",
+      "newId": "2400fa2307e344aeeae6982b7512a43b826fe12a819dcc2b1b02ba9a7c9ac48a"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": ".x/dashboard/performance.test.mjs",
+      "oldPath": null,
+      "oldId": "ca024c144cbf67d0292dacc233d7f9d30acb7b78f8b542c8eebb24fc21e884e3",
+      "newId": "dbdf99f8c3ce2a8c2bb6542784658a3e21de271c0f6fbc0d7236b9adae3a777d"
+    },
+    {
+      "status": "modified",
+      "category": "other",
       "path": ".x/lane_tests.lyr",
       "oldPath": null,
       "oldId": "c7d411626db272e5c62b307096c589fa621ebedeebfcff42efd272c63997f39e",
@@ -262,6 +286,14 @@
       "oldPath": null,
       "oldId": "927ab7e81d014ec03231b55ba78626f253edd85b503a25b406219716e960f6eb",
       "newId": "e26ff311b5f706bd4b9677ad0020ca622c7bfa6ab88b48c105d2f3f887093f68"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": ".x/progress/README.md",
+      "oldPath": null,
+      "oldId": "c89b9fe11a53daa181f6089a38aa8b9a76902e579147b242b9855c032e8fee42",
+      "newId": "6b430f850b01c3d2f03ea108168169db327b80a4e9ecdf1fee8d436127f725f3"
     },
     {
       "status": "modified",
@@ -2157,7 +2189,7 @@
       "path": "lyren/.x/runner/cases.lyr",
       "oldPath": null,
       "oldId": "f7f2fa1ea3b86141e264b295bc0c6016beefc08f179a6977702a3bdda2ed5ef7",
-      "newId": "a7931be999730e1f2330b157b27a66308edd3f009134f9379d331d833dd07fae"
+      "newId": "5bda94f17a1ee2bc5aaa91a65a896fd72fb32fb328b252986afcfeaf99529bc2"
     },
     {
       "status": "modified",
@@ -2165,7 +2197,7 @@
       "path": "lyren/.x/runner/shards.txt",
       "oldPath": null,
       "oldId": "07c95142c3d0bc6e69678a875548f49345e88e1170759dce63f33c02077f3c34",
-      "newId": "509901abe2ec7518b5fb5995cbf0df28f795af51f42a4b3607ab933bf3eb885e"
+      "newId": "9f85280a1af5b0df3d8b4c0d9f80da91105485919c93a094f6c878ee5a0dd8f3"
     },
     {
       "status": "modified",
@@ -2293,7 +2325,7 @@
       "path": "lyren/.x/tests/README.md",
       "oldPath": null,
       "oldId": "2e2b72f47535d640df7b790425b76b4a27fa7e01fe80b3e6ebcb174fc9607ba9",
-      "newId": "15dcec5f61d56b06a72b880cdb7c49a48b8228e1c52b73308479dca20e07d74e"
+      "newId": "a239452386e987c6ba652773d8863d0ee9e6141e94d9053d2cfa09c29b8e4ec8"
     },
     {
       "status": "modified",
@@ -2590,6 +2622,22 @@
       "oldPath": null,
       "oldId": "e9b8b5b2e885fb78d9fdc48df3ea59b527f2026e73133a1a1e6c2c1e0f00f066",
       "newId": "a3d2496a5403b24409194341ffbe98f122d3d9e74ef1af74aded2af05ce629c4"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": "lyren/.x/tests/evidence/relations/laws.lyr",
+      "oldPath": null,
+      "oldId": "e28c9e406f37ebcd4387636fe8850ab78a398ba0a4267030f60ec08d3cd7d434",
+      "newId": "56b15b9b03d5fd242e8d830c92922aedf718ef2204cfbfcc1b99106b837c9de4"
+    },
+    {
+      "status": "added",
+      "category": "other",
+      "path": "lyren/.x/tests/evidence/relations/witnesses.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "b90bb154fd9317fdf10a7b1aec3a88ac8ac97c04e9960924bdf019698c33bb1c"
     },
     {
       "status": "modified",
@@ -4261,7 +4309,7 @@
       "path": "lyren/coda/adts.lyr",
       "oldPath": null,
       "oldId": "41d7123423bd37f38bdc3c4c5bb6f2b1ce7461994625a263c79d0f5fd060d027",
-      "newId": "43dcb1321b93133f1220cd652a555456152fc5a6d2a4a4c10812b37961c1b58d"
+      "newId": "9989e0f529db816a2d76d1059e3184fbfcc6cc0bf656f3498bbcbd6fcfb36b30"
     },
     {
       "status": "modified",
@@ -4565,7 +4613,7 @@
       "path": "lyren/coda/destructors.lyr",
       "oldPath": null,
       "oldId": "bd9f493d264ee9a4d82bb438abc419ce25a7381368eefbc97cae365ab854e3d3",
-      "newId": "7d8796fef8129324a9c15ce7350573ebccad7bdeb22d4a0f10c5a08ae793829e"
+      "newId": "73004b0af24626ab07644d534b753e747467de8bc4c8fd6855dd5df5ac4ac1fc"
     },
     {
       "status": "modified",
@@ -4925,7 +4973,7 @@
       "path": "lyren/coda/instances.lyr",
       "oldPath": null,
       "oldId": "8019aae8511b57b9ed6c2db5e79c9e2d49220792d05508070f1ca42551121cb5",
-      "newId": "f42eb67e5cc1f16e181e699f20f50afd3d0e65225a66337b41cfbb7b7127dc41"
+      "newId": "7326a9f283e6a953042774b2f6e08c468369a9d6cb9b33720ede530810d25500"
     },
     {
       "status": "modified",
@@ -5349,7 +5397,7 @@
       "path": "lyren/coda/parts.lyr",
       "oldPath": null,
       "oldId": "369e104f43cb3202d7b753c394250d547077a8f10fd0e6e0ec6efd1bc75b4a89",
-      "newId": "6b5230d28f22130e5aab7dc38630f9c015422acf2de9db2e59d2801b4848718f"
+      "newId": "3b87110f262f7c01531dc7447cbf13df07180633cf3a85785e0fdc5a066c4b0d"
     },
     {
       "status": "modified",
@@ -6629,7 +6677,7 @@
       "path": "lyren/elaborate/binders.lyr",
       "oldPath": null,
       "oldId": "1a7e69c1281d315c8baa54777372297ef76b06c7640ac9bdb9f22661e787261a",
-      "newId": "8d88796368d713e7fa16c3a4d7a9b9162be5e8839211cc1897a2e65adcd042b2"
+      "newId": "f90dc0e5fe1d6b57e008ebd20bd65b49c5ed8fb7f78cfce541140b09d6264b85"
     },
     {
       "status": "modified",
@@ -6685,7 +6733,7 @@
       "path": "lyren/elaborate/candidates.lyr",
       "oldPath": null,
       "oldId": "53a6b448575bee237ee8485cc9d8e0c7848f1429de187099e41ff9d71ac3be39",
-      "newId": "9addb4c5080b343a60616b7d2b0c185cf54e72e57a29314d6a0a805a259c84f0"
+      "newId": "6bf3112b99d18b7f33fece76c89ee1b6fc0dedbff4e7a0a2643f9c7c69990265"
     },
     {
       "status": "added",
@@ -6717,7 +6765,7 @@
       "path": "lyren/elaborate/check.files",
       "oldPath": null,
       "oldId": "1872a68c44fb02db5a8126115e99f5c81bbf1a5fa28e61bfef50a7eb12db7c48",
-      "newId": "602fd155b12d71d0822e7587bc1bf61d022e83866f1ef0d2045ae68580448596"
+      "newId": "a6c4d206b481ea4fcae469846c4dec1c0bd549d04cb447707e3aca4dea25a75c"
     },
     {
       "status": "modified",
@@ -6786,6 +6834,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/decisions.lyr",
+      "oldPath": null,
+      "oldId": "d32e556194483a09c806168d0700dee7478a0ded26657d9895f6fa8479b069c7",
+      "newId": "1d2a32f4898254ece0a087645fb869d0474d25a69bee49112e3c81bef9715ef4"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/declarations.lyr",
       "oldPath": null,
       "oldId": "8c064694a0dfbd09cbc206ea6123c8090f109b93030b093b0b5c9893a9dd2c2a",
@@ -6810,6 +6866,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/demands.lyr",
+      "oldPath": null,
+      "oldId": "a12f8e719913e319fab1fd22ce07c96530d9e0d6efa3a14606d05f1af0ea0467",
+      "newId": "2d1ff41bcd42611bf40b2149c359e1c63d265e7645d1e133d92da52284f05e1b"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/destructors.lyr",
       "oldPath": null,
       "oldId": "4562c52cff459545e50c729e2d424dc1a0748343cb7be80959646827926f9f7b",
@@ -6829,7 +6893,7 @@
       "path": "lyren/elaborate/effects.lyr",
       "oldPath": null,
       "oldId": "3b2e5ffde0297b4c495c24280f892928dd3d0010590411ac467a7a202fb04fc3",
-      "newId": "bdc04844daa9c88f2c31973f93ef472854e6393dc3de150408af60c647b5da43"
+      "newId": "42d81c170d4a64be35467735ef917c45b0e0b9930f8365e2e37aa5bc21ca19ff"
     },
     {
       "status": "modified",
@@ -6845,7 +6909,7 @@
       "path": "lyren/elaborate/endpoints.lyr",
       "oldPath": null,
       "oldId": "b2d7c4497ce45d2fd1e2f4c8eeda07a38863636fb4c1bed79e703aa37a5f448f",
-      "newId": "03633def854c521d22e2b7f3c11e630767c71c558f6b735763c18e7e50a3a149"
+      "newId": "658800d16eafa98561af8edb0411fe6b7b177c0a8e21e7d35a5be684c240d541"
     },
     {
       "status": "modified",
@@ -6861,7 +6925,7 @@
       "path": "lyren/elaborate/erasure.lyr",
       "oldPath": null,
       "oldId": "7b141938ebdaa23ada62e050759200de24926b18edf39dc98f254be6ec0eef61",
-      "newId": "e0eb5cf4afca4b367cb8f8832b20d369ba6864b38d9425ebd39fb1d60cb776a6"
+      "newId": "e4b4ffd1bfd5f442e956d5a41db8c7ee76f13ae5cb164e5582d3c32374adc54b"
     },
     {
       "status": "modified",
@@ -6901,7 +6965,7 @@
       "path": "lyren/elaborate/exposed.lyr",
       "oldPath": null,
       "oldId": "94525c0db48aba171ef28a6f7a848c4673dd120ee3681ced033c7304dc8f57eb",
-      "newId": "5f090166a670b0a14a44db811e3699c2d699229397daf33d212a407072b62ff4"
+      "newId": "e990e0ececc2c46260171d25b45a01f9d5a61db46c6a69155e95149ab162e2b3"
     },
     {
       "status": "modified",
@@ -6909,7 +6973,7 @@
       "path": "lyren/elaborate/expressions.lyr",
       "oldPath": null,
       "oldId": "7a512cbde5556c546fff478806e06f56764916b8121d6986df167841a1a71968",
-      "newId": "82377e1516240e2a0203faa9ef6f46b636b73429327b83003ff813ea71ebb69d"
+      "newId": "689531dbb0abf56fa0b219c44ac590fdbaf19f41fc0cb5178250fe58730cefe9"
     },
     {
       "status": "modified",
@@ -6989,7 +7053,7 @@
       "path": "lyren/elaborate/forms.lyr",
       "oldPath": null,
       "oldId": "ed84e84aae4e7682b8a865cc347cee034442478d0a6673310eba30c80f6b5b10",
-      "newId": "12491f15d3b3d7521dc92c36211cf29c1b69497b29003533121060f83334f711"
+      "newId": "f1f546fd59c1556081a3e24dd5901b55f2e241e3875bef73b20c744ce9e1f1ee"
     },
     {
       "status": "modified",
@@ -7006,6 +7070,14 @@
       "oldPath": null,
       "oldId": "d6451c819cdf52218c2700d9afbab484f4a820ed4b499d2672b3478820b21448",
       "newId": "2511539205f9a3b38a24416b21abdf0f518d6ce36317b5752013194df20a9c12"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/futures.lyr",
+      "oldPath": null,
+      "oldId": "3fe66e7ca1400dbab247ac269eb7087250424e9abcfaafefc98fbdc666c153df",
+      "newId": "d4da2019b35392319876e2aa11c24636450bb0ac206984f7aad13d98cf15eac3"
     },
     {
       "status": "added",
@@ -7114,6 +7186,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/joins.lyr",
+      "oldPath": null,
+      "oldId": "c42a9714f5176b7398681ef9f4cbdd08fa9b4b51347e6ef4b4f67161dd784492",
+      "newId": "8dfd528fafc621a921830d367286cb454ca2e524cdb2f4d601447c52ba7c4644"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/kept_work.lyr",
       "oldPath": null,
       "oldId": "27f288744f9e44f9e6c08871858eea46e09a6f579c7a25da03bfdb9db364bc46",
@@ -7158,6 +7238,14 @@
       "oldPath": null,
       "oldId": "2b8133621fdf788a71a1ae37e635bd1a60f441b2a1de6638165b1b1065aba290",
       "newId": "a5e19706884a6cd3f947aa54920de0d6582f4a0e742c5136768a4039f2088b5d"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/lemmas.lyr",
+      "oldPath": null,
+      "oldId": "8f32db03604ddf80bcd27188b86b3c768e2586ba9bf55b930cd4b5d513509a01",
+      "newId": "08d82d39c199ba06d4df9f91f7455a2413faebad5fdf861b4d00ef2de5fb54cd"
     },
     {
       "status": "modified",
@@ -7354,6 +7442,14 @@
     {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/operators.lyr",
+      "oldPath": null,
+      "oldId": "162758958ae8554ebc662b794e9497ee2341600c577cebe2b4be4cf06c95309e",
+      "newId": "694f297faf245ed289e7b377f32d145656815d131891b05d311996485cf5c3c1"
+    },
+    {
+      "status": "modified",
+      "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/owned_discards.lyr",
       "oldPath": null,
       "oldId": "4e73b1a97a47f9989f7aa23d2c5abfea8a40530a72b02ad3862cdf43ccc6b33b",
@@ -7405,7 +7501,7 @@
       "path": "lyren/elaborate/ownership.lyr",
       "oldPath": null,
       "oldId": "29de8b655747036736f267e852d976e4fd5e531c8b3fddb47c5ea2c039ba601a",
-      "newId": "4f39b57de22012d07c6018290e8778f7d84c9639c388615d90fdf557d0be1d4a"
+      "newId": "04e47a44efc482b3dd7d990e614dfca4294b3cbf0403896b9561ea1ad5013441"
     },
     {
       "status": "modified",
@@ -7469,7 +7565,7 @@
       "path": "lyren/elaborate/propositions.md",
       "oldPath": null,
       "oldId": "9c5c0cdc895e037865387685403ac0f93b0bbf6f0299c4ca4ea4c713021f582f",
-      "newId": "7004055a5282017d82f236993fdd091a2cc3f5010d2dc18404df99377683dae8"
+      "newId": "578ead3875f83fbebfd81c9b85f6a67ee2caef5a1e1f206f757a1961d9dedf1a"
     },
     {
       "status": "modified",
@@ -7536,6 +7632,14 @@
       "newId": "5dfd36fa90a92b120a9e20407d598a6c8f54f8315a6e59f61ca7032deb63c6b0"
     },
     {
+      "status": "added",
+      "category": "syntax_types_semantics_runtime",
+      "path": "lyren/elaborate/relations.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "c005425fff73d49f3e1d28ce03db272cccf9ab7cf425503f8bf3bc55a0476ff6"
+    },
+    {
       "status": "modified",
       "category": "syntax_types_semantics_runtime",
       "path": "lyren/elaborate/representations.lyr",
@@ -7589,7 +7693,7 @@
       "path": "lyren/elaborate/runtime_indices.lyr",
       "oldPath": null,
       "oldId": "2ea078d52bd418329658a3d9bbebf02514c5cb3364c69c56c7e211895ec4bc81",
-      "newId": "77a5d1ea14ee2e4d84b602c0dbb2a804b84c6ca15b25057af589af7d64e6e29d"
+      "newId": "3125c6fa0cfabe1688d5aa25e7d1e959ed9f497b15ee8a0fddb73713ec38280b"
     },
     {
       "status": "modified",
@@ -7597,7 +7701,7 @@
       "path": "lyren/elaborate/scoped.lyr",
       "oldPath": null,
       "oldId": "2a63a8a0837dffa97b2e62905d1e6984a3b4680d12e7a688dd00c781aac726be",
-      "newId": "7250f3bab326b8a82239b636b1dee4666b1beca6576e37cd7441de43f9838ce1"
+      "newId": "ea02c3f4c8d69c2a69ba021c94c84b196b31d4d0971c3ab13c906158718e3591"
     },
     {
       "status": "modified",
@@ -7621,7 +7725,7 @@
       "path": "lyren/elaborate/settled.lyr",
       "oldPath": null,
       "oldId": "b0f5d223a9b4063489183dc6c7e89db0fcbb267a0f571cb47901ee56a8708713",
-      "newId": "55e506d1b8e99be959f18f61124b18d5594a4a540fdba8d74c25fafaecbcba99"
+      "newId": "7499f71d51f9b5953d47051c520494b283b1fef515a051ae20a53ba8f799bc59"
     },
     {
       "status": "added",
@@ -7661,7 +7765,7 @@
       "path": "lyren/elaborate/slices.lyr",
       "oldPath": null,
       "oldId": "566d9517f83ade8f0d8e1714c2514a94c53c5b43bbaa288bda3eae8412f2d917",
-      "newId": "e9f6d36545159ceab6ed086c99dc868020e0c9e58d5af6ca0a8f2f5fe13709fc"
+      "newId": "07a8c9238198aa94c492474ed301e830ab1cffd6386fd7aac7ca1af4fe49a2d7"
     },
     {
       "status": "modified",
@@ -7733,7 +7837,7 @@
       "path": "lyren/elaborate/sums.lyr",
       "oldPath": null,
       "oldId": "4c6bc0055959fbac986ba4bf1d809374f9071aae2d4a1f0d83aa0b476d1d4618",
-      "newId": "febc447a3fddc855b06937ba8b802132d58eb386bf0f5b02372fe57bca479b3a"
+      "newId": "acacdf368d6d469edc28c174cd4f961ccf98f1b8c303100544ed2f3ba782f2df"
     },
     {
       "status": "modified",
@@ -7789,7 +7893,7 @@
       "path": "lyren/elaborate/unify.lyr",
       "oldPath": null,
       "oldId": "05d888a1f1c9de45d483e9b9119f05e149f17e1493911946327b40d707682d40",
-      "newId": "83789ea37bcb09519554c1abbcab656cac0b2c57e3284ada0a4a2079a8c9fca7"
+      "newId": "5794c7c0e596d537e726abc9feb37ef173e1850c99069e45e3651f465f49530e"
     },
     {
       "status": "modified",
@@ -7821,7 +7925,7 @@
       "path": "lyren/elaborate/variants.lyr",
       "oldPath": null,
       "oldId": "1eb15a08862f3ff66303456158cbec147115f54c5d1ba474425b74927eb7d904",
-      "newId": "788bc6b319dcdf179a493e67d995b2895d7aa4dca6b46a3ce1c592106fcc1459"
+      "newId": "a83aec4a9ce4bf4047de4cdeebfb23993751f12cde772ef527d98228e6144ec7"
     },
     {
       "status": "modified",
@@ -9725,7 +9829,7 @@
       "path": "tests/compiler/coda/graph/cases.txt",
       "oldPath": null,
       "oldId": "fa18117a6ecc94da840eab75e32cd082ddee2b94a0b1eef9b872d89f3e160fe7",
-      "newId": "2d6d2737696e6b91bc9119b5f14ace3937d89e5f4084158a64e4489edf0d7e3f"
+      "newId": "ef7468374a67a3245937b55c12b1321a2185671043d3201425b71ceefd3324a1"
     },
     {
       "status": "modified",
@@ -9758,6 +9862,14 @@
       "oldPath": null,
       "oldId": "13c3aeac1f026c829e483c1bafae3fb3cdf5405fc0b55d8d5ca0e6f747e167ee",
       "newId": "897d313173526a8b3d44e6923d10419f8ec880e06e1af6fa766cd4d0708f7a94"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/flat.txt",
+      "oldPath": null,
+      "oldId": "20524221d4d96b19914b216fcc69751fb01d8e961f7116f2d59ed2ed10141636",
+      "newId": "ae6684077e08181057f0653deebda3701a9b3ba0a83f81b586935207e014b177"
     },
     {
       "status": "modified",
@@ -9870,6 +9982,14 @@
       "oldPath": null,
       "oldId": null,
       "newId": "7fe6c991c27570f7e338fbf9caeebc8cb990b16444bd236dc783e8c7e3cf31f5"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/compiler/coda/graph/modules/bounded.coda",
+      "oldPath": null,
+      "oldId": "14b153723d6da10c91c54c245ea375febdaa7ff0d55501c6d07d4e06b1ddb110",
+      "newId": "182d59e413c94d17329b37bfe5dff2d446cb24842b1b58cca4e792f9a9614c41"
     },
     {
       "status": "added",
@@ -10549,7 +10669,7 @@
       "path": "tests/compiler/coda/linux/x64_linux.wrong.txt",
       "oldPath": null,
       "oldId": "061c8a2e29e6ccb8336e05ff1130b7d7a5b555568f73a6d918ab6bb0120455e3",
-      "newId": "214530073d2c381eac92cce1cb3eb6c61b458eb1072a3e64cd8956d4d6a34167"
+      "newId": "fe2ac117c19a40fccb1676aa95af8147ea9f44dc2e6cc13235aaad85e9c6f470"
     },
     {
       "status": "modified",
@@ -10661,7 +10781,7 @@
       "path": "tests/compiler/coda/next/README.md",
       "oldPath": null,
       "oldId": "5544ed90bbde483e514099ac7aadc0a3272aa6146b3c3dba3454eb2bc508b13f",
-      "newId": "8f130863d124ad36691f29b181967a92448f3e81a53873ca8eebcc921913f5ad"
+      "newId": "2e97cdcc1a2ce0adb98a56310622f3b1dd2fe3cd24e3cd31cfacbc862058382d"
     },
     {
       "status": "added",
@@ -10757,7 +10877,7 @@
       "path": "tests/compiler/coda/next/guarded_programs.txt",
       "oldPath": null,
       "oldId": null,
-      "newId": "3229e811746a810c2ca09419758fc29a33c590753194a2f5a618c29e67ac9d78"
+      "newId": "078e835785cb7d49fb3e0a85685735ad9da3dbc432f911cf495a816bdf7ff59b"
     },
     {
       "status": "modified",
@@ -11397,7 +11517,7 @@
       "path": "tests/compiler/evidence/power_theorems.lyr",
       "oldPath": null,
       "oldId": null,
-      "newId": "7bb802a29d2abbc3ac8f19e30a27595514101effb9a84b19fc7bb0f654985484"
+      "newId": "36566946d49a0a8e2ccffa1f42ded69bb9bfbddb41c21f4173a09727ecce6038"
     },
     {
       "status": "modified",
@@ -11437,7 +11557,7 @@
       "path": "tests/compiler/evidence/theorems.lyr",
       "oldPath": null,
       "oldId": "06ec0cca7b0744420dbd84d5b1630e58b934bc4d166a818dcc71a162358cc5da",
-      "newId": "58d2d8c0a055dee65a2c2076aba207adebffec50bbbb63ac0f1757752c246f4b"
+      "newId": "cafea936537254166a76e62e94fcce78cd1c1d589da4686e6237a8f9c880a9e5"
     },
     {
       "status": "modified",
@@ -11445,7 +11565,7 @@
       "path": "tests/compiler/evidence/theorems.md",
       "oldPath": null,
       "oldId": "5952aaddacf611930a58e603d9c163d3812a1b84a914999cd3c189377170e792",
-      "newId": "aead396b0f4119f616a87bd59e72390191a957cc0f04f6b17f5b222f3af6ecd6"
+      "newId": "f0eea14aa293c6c06297ad1311607168369f0c2dd79cd80847ad5027a83cb519"
     },
     {
       "status": "modified",
@@ -12053,7 +12173,7 @@
       "path": "tests/compiler/workspace/plan.lyr",
       "oldPath": null,
       "oldId": "a0ef19329245c66545cc415ef1ed6c8f52891dd9c0a60623eb2d8272afcb50b0",
-      "newId": "3c16d551ae3862e0a2a548edbd5dbd597da1d2b10ed867cff6ea8c74eb10c616"
+      "newId": "939e44e4bf0d8899e25fab9deee853e8e988172697be11678b2c619fa1c7814d"
     },
     {
       "status": "added",
@@ -12133,7 +12253,7 @@
       "path": "tests/dependent/theorems/README.md",
       "oldPath": null,
       "oldId": "cead632d940dd4d7b51055b71126ef80b143642bb2f33b7a1f8047c2a8c669d5",
-      "newId": "c5f09cf018b78c3093ea994f6209aafa58a0d161e2dbd489846251e4c91e2fb2"
+      "newId": "45c5905def18433a709540696245e5584caec5baa264ea851c8c1823c1e61ae9"
     },
     {
       "status": "added",
@@ -12162,10 +12282,26 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/dependent/theorems/byzantine.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "563c12512fe0db788fab032eed7e664bc43496e131a2e2e3d6d4d60c1bb8486b"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/dependent/theorems/carmichael.lyr",
       "oldPath": null,
       "oldId": null,
       "newId": "3847ca1ece4478000b17b44a28927a57f45a522c401499f12026f7ad303cf64b"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/dependent/theorems/chaum_pedersen.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "331bf6a7e4a1ed6aac8cbdcbd529324e6f34b7174b812af8d27336b56a042dda"
     },
     {
       "status": "added",
@@ -12378,10 +12514,26 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/dependent/theorems/reject/byzantine.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "71304bd77c8e917d204a459c5d24fc20c0f3ba4a0a3ac07b4083e439a1fd1b8e"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/dependent/theorems/reject/carmichael.lyr",
       "oldPath": null,
       "oldId": null,
       "newId": "95ba7e62fdf341b39ade3d781777bd94c24c0ddd732a42f20d9108fe107d024e"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/dependent/theorems/reject/chaum_pedersen.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "f8dee2c5e5ba33efa7e9b2af074f3128a79005e0514040c3d85fd2bb3cf47146"
     },
     {
       "status": "added",
@@ -12550,6 +12702,14 @@
       "oldPath": null,
       "oldId": "c8f6a2749ccd5c732dc34de264e07862c411a20067b5b7c62bc7e8828db8f61c",
       "newId": "2de4f94cbd72f9dd5849e32c1b21b6e0cdb569956169ea0a4208e932f9a8773b"
+    },
+    {
+      "status": "modified",
+      "category": "tests",
+      "path": "tests/dependent/theorems/schnorr.lyr",
+      "oldPath": null,
+      "oldId": "d710866cac159b21295940887f14c5115cc6c83085522385c53e7461d3d9b38e",
+      "newId": "d3c0de1a846b166055e4b30af4faa1eec073767dc50eaffe62204d02946eac24"
     },
     {
       "status": "modified",
@@ -13162,6 +13322,22 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_race.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "0b473dbc875515935ba93b23ac869d503e558657b6dc312146401b1a90eaa53c"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/function_deferred_reuse_ref_call.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "1db916295a6206ea519ebd85a895a17857ad8da3e5ae6d99172cfb03558d1ee7"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/function_deferred_reuse_tuple_pattern.lyr",
       "oldPath": null,
       "oldId": null,
@@ -13354,10 +13530,42 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_num_refl.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "248410115352ab7cb0258edf047d9279949a3da2990566ccf01d9f7ea2cfa844"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/nat_explicit_path_ok.lyr",
       "oldPath": null,
       "oldId": null,
       "newId": "4c89fb7713604e8866d7b328f7a7080ddcf41336c79a58d143481e08bf329337"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_path.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "03190e5a7154c25b7756b2a8fd4983052cb7781abf0c4038eab0985ab1fef263"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_refine.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "439e52e5fb44a97f3543b3a0d4022e3a68c057851fedbe91c1545b2ef977034b"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/nat_explicit_path_refl.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "72522c503367dbb2372c2e8d16dac0f49f88a53f96ef01fd334554af29fc5e48"
     },
     {
       "status": "added",
@@ -13490,6 +13698,22 @@
     {
       "status": "added",
       "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_race_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "898dc2d0c3fc7c16f471295cc87ecb2b2e72320c843625a45a78d02a997f5325"
+    },
+    {
+      "status": "added",
+      "category": "tests",
+      "path": "tests/next/refusals/plain_deferred_reuse_ref_call_diff.lyr",
+      "oldPath": null,
+      "oldId": null,
+      "newId": "6c676b7f6b5403432d79a1facbd727b59f9d38e757e2b478955848d57507238a"
+    },
+    {
+      "status": "added",
+      "category": "tests",
       "path": "tests/next/refusals/plain_deferred_reuse_tuple_pattern_diff.lyr",
       "oldPath": null,
       "oldId": null,
@@ -13573,7 +13797,7 @@
       "path": "tests/next/refusals/transcript.txt",
       "oldPath": null,
       "oldId": "1d64b732b01242896de3a1af4b97a455b58d3fd3d0de180206e83d2f8f3e71f1",
-      "newId": "9a554f07455f7d6a5bf532605d867353c25240b17b0f269e639328c6e795fea9"
+      "newId": "0775d921597d769b17817f834a8a27c8abb46e2330d32b097270a64aa77c3e3c"
     },
     {
       "status": "added",
@@ -14870,6 +15094,14 @@
       "oldPath": null,
       "oldId": "d9b4a33e3ee6978104a403b63d5135bc76b755737f7f1c711a84ea93f9586a8f",
       "newId": "2779c0776dbe8d9b001d29e9ad99de60e6e4587f40f782a6c04579c2d9ea73b3"
+    },
+    {
+      "status": "modified",
+      "category": "other",
+      "path": "x.sh",
+      "oldPath": null,
+      "oldId": "f745fd6f64092baad26ba3a651541af17fd6186d616af99d80c5e031c8835f8c",
+      "newId": "db7a470eea7def47387a3578c4d410a1912c0237893ee4f51b24996f3d7af0bb"
     }
   ],
   "corpusImpact": {
@@ -14904,8 +15136,8 @@
   "links": {
     "repo": "https://github.com/lyren-lang/lyren",
     "baseCommit": "https://github.com/lyren-lang/lyren/commit/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4",
-    "headCommit": "https://github.com/lyren-lang/lyren/commit/2ab5c2f50616bd2910fe0453374392bd45f6e6e12c79ae3a8dffb133e183ac71",
-    "compare": "https://github.com/lyren-lang/lyren/compare/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4...2ab5c2f50616bd2910fe0453374392bd45f6e6e12c79ae3a8dffb133e183ac71"
+    "headCommit": "https://github.com/lyren-lang/lyren/commit/1ce662b50c078c67ad80c434bb932a4e9a7c59312aa81c121576c17f6d5f8c91",
+    "compare": "https://github.com/lyren-lang/lyren/compare/86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4...1ce662b50c078c67ad80c434bb932a4e9a7c59312aa81c121576c17f6d5f8c91"
   },
   "error": null
 }

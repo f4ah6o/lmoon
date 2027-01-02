@@ -59,7 +59,10 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
       p.need("letters")
       "Bool"
     }
-    "ref" | "mut" => p.ty()
+    "ref" | "mut" | "box" => p.ty()
+    "vec" => "Array[" + p.ty() + "]"
+    "builder" => "StringBuilder"
+    "arena" => "Unit"
     "result" => {
       let ok = p.ty()
       "Result[" + ok + ", " + p.ty() + "]"
@@ -84,7 +87,7 @@ fn Parser::ty(p : Parser) -> String raise Syntax {
       p.need(")")
       if fields.length() == 1 { fields[0] } else { "(" + fields.join(", ") + ")" }
     }
-    "vec" | "arena" | "future" => raise Invalid("\{t.line}:\{t.col}: unsupported type \{t.text}")
+    "future" => raise Invalid("\{t.line}:\{t.col}: unsupported type \{t.text}")
     s if s.length() == 1 && letter(s[0].to_int()) && !p.records.contains(s) => {
       let generic = "T_" + s
       if !p.generic.contains(generic) { p.generic.push(generic) }

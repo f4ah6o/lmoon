@@ -105,6 +105,29 @@ fn runtime(helpers : Map[String, Bool]) -> String {
       #|
     ))
   }
+  if helpers.contains("vec_push") {
+    buf.write_string((
+      #|fn[T] lm_vec_push(x : T, xs : Array[T]) -> Result[Unit, Unit] {
+      #|  xs.push(x)
+      #|  Ok(())
+      #|}
+      #|
+      #|
+    ))
+  }
+  if helpers.contains("utf8_fold") {
+    buf.write_string((
+      #|fn[T] lm_utf8_fold(f : (T, UInt) -> T, init : T, s : String) -> T {
+      #|  let mut acc = init
+      #|  for c in s {
+      #|    acc = f(acc, c.to_int().reinterpret_as_uint())
+      #|  }
+      #|  acc
+      #|}
+      #|
+      #|
+    ))
+  }
   if helpers.contains("text_cut") {
     buf.write_string((
       #|fn lm_text_cut(sep : String, s : String) -> (String, String)? {

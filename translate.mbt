@@ -9,7 +9,7 @@ pub fn translate(source : String) -> Result[String, String] {
         break
       }
     }
-    let p : Parser = { tokens, arities: signatures(tokens), pos: 0, generic: [], records: {}, constructors: {}, helpers: {}, uses_i32, uint_vars: {} }
+    let p : Parser = { tokens, arities: signatures(tokens), pos: 0, generic: [], records: record_names(tokens), mut_fields: mutated_fields(tokens), constructors: {}, helpers: {}, uses_i32, uint_vars: {} }
     let decls = []
     while p.peek().text != "<eof>" {
       let code = p.decl()

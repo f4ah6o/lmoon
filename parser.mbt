@@ -5,6 +5,7 @@ priv struct Parser {
   arities : Map[String, Int]
   generic : Array[String]
   records : Map[String, Bool]
+  mut_fields : Map[String, Bool]
   constructors : Map[String, Bool]
   helpers : Map[String, Bool]
   uses_i32 : Bool
@@ -111,7 +112,8 @@ fn Parser::adt(p : Parser, name : String) -> String raise Syntax {
       while !p.eat(")") {
         let field = p.ident()
         p.need(":")
-        fields.push("f_" + field + " : " + p.ty())
+        let mut_kw = if p.mut_fields.contains(field) { "mut " } else { "" }
+        fields.push(mut_kw + "f_" + field + " : " + p.ty())
         if !p.eat(",") { p.need(")"); break }
       }
       p.records[name] = true

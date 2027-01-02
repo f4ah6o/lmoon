@@ -50,8 +50,65 @@ fn lex(s : String) -> Array[Token] raise Syntax {
         i += 1
       }
     } else if c == 34 {
-      if i + 1 < s.length() && s[i] == 34 && s[i+1] == 34 {
-        raise Invalid("\{line}:\{from - base + 1}: unsupported multiline string")
+      if i + 1 < s.length() && s[i] == 34 && s[i + 1] == 34 {
+        let start_line = line
+        let start_col = from - base + 1
+        i += 2
+        if i < s.length() && s[i] == 13 { i += 1 }
+        if i < s.length() && s[i] == 10 {
+          i += 1
+          line += 1
+          base = i
+        }
+        let body_start = i
+        while i + 2 < s.length() && !(s[i] == 34 && s[i + 1] == 34 && s[i + 2] == 34) {
+          if s[i] == 10 {
+            line += 1
+            base = i + 1
+          }
+          i += 1
+        }
+        if i + 2 >= s.length() {
+          raise Invalid("\{start_line}:\{start_col}: unterminated multiline string")
+        }
+        let close_pos = i
+        let indent = close_pos - base
+        let body_end = if close_pos > base { base } else { close_pos }
+        let buf = StringBuilder()
+        buf.write_char('"')
+        let mut j = body_start
+        let mut at_bol = true
+        while j < body_end {
+          if at_bol {
+            let mut k = 0
+            while k < indent && j < body_end && s[j] == 32 {
+              j += 1
+              k += 1
+            }
+            at_bol = false
+            if j >= body_end { break }
+          }
+          let ch = s[j].to_int()
+          j += 1
+          if ch == 10 {
+            buf.write_string("\\n")
+            at_bol = true
+          } else if ch == 13 {
+            buf.write_string("\\r")
+          } else if ch == 9 {
+            buf.write_string("\\t")
+          } else if ch == 34 {
+            buf.write_string("\\\"")
+          } else if ch == 92 {
+            buf.write_string("\\\\")
+          } else {
+            buf.write_char(ch.unsafe_to_char())
+          }
+        }
+        buf.write_char('"')
+        i += 3
+        out.push({ text: buf.to_string(), line: start_line, col: start_col })
+        continue
       }
       while i < s.length() && s[i] != 34 && s[i] != 10 {
         if s[i] == 92 { i += 1 }

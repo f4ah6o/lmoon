@@ -102,6 +102,7 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       "lm_digit" + call
     }
     ("slice.count", 2) => args[1] + ".filter(" + a + ").length().reinterpret_as_uint()"
+    ("slice.all", 2) => args[1] + ".iter().all(" + a + ")"
     ("vec.empty_in", 2) => "[]"
     ("vec.view", 1) => a
     ("vec.len", 1) => a + ".length().reinterpret_as_uint()"
@@ -117,9 +118,27 @@ fn Parser::call(p : Parser, f : String, args : Array[String]) -> String raise Sy
       p.helpers["utf8_fold"] = true
       "lm_utf8_fold" + call
     }
+    ("utf8.next", 1) => {
+      p.helpers["utf8_next"] = true
+      "lm_utf8_next" + call
+    }
     ("str.len", 1) => {
       p.helpers["bytes"] = true
       "lm_bytes(" + a + ").length().reinterpret_as_uint()"
+    }
+    ("str.get", 2) => {
+      p.helpers["bytes"] = true
+      "lm_bytes(" + args[1] + ").get((" + a + " : UInt).reinterpret_as_int())"
+    }
+    ("text.replace", 3) => args[2] + ".replace_all(old=" + a + ", new=" + args[1] + ")"
+    ("text.starts", 2) => args[1] + ".has_prefix(" + a + ")"
+    ("text.drop_start", 2) => {
+      p.helpers["text_drop_start"] = true
+      "lm_text_drop_start" + call
+    }
+    ("text.lines", 3) => {
+      p.helpers["text_lines"] = true
+      "lm_text_lines" + call
     }
     ("text.cut", 2) => {
       p.helpers["text_cut"] = true

@@ -235,6 +235,45 @@
           "inputId": "bf386bc5bf4af019"
         }
       }
+    },
+    {
+      "sha": "2345d6b4106852be99b7214a190b54b34e1055c8",
+      "run": "53273401451",
+      "date": "2027-01-02T08:39:51.705Z",
+      "upstream": "86874df562a20d24f16a02e1bbbd27f744ec476229906005e153bc16b76c99d4",
+      "conditionKey": "ea647f235f2afb96",
+      "condition": {
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "os": "linux x64",
+        "moon": "moon 0.1.20261218",
+        "node": "v24.24.0"
+      },
+      "coverage": {
+        "hit": 724,
+        "count": 744,
+        "rate": 0.973118
+      },
+      "examples": {
+        "matched": 37,
+        "total": 39
+      },
+      "benchmarks": {
+        "corpus": {
+          "lines": 2237,
+          "files": 37,
+          "median": 6.031570399999998,
+          "p90": 7.302535599999999,
+          "rate": 370882,
+          "inputId": "bbe0af693c28584d"
+        },
+        "synthetic100k": {
+          "lines": 100000,
+          "median": 335.0637399999996,
+          "p90": 376.7478130000004,
+          "rate": 298451,
+          "inputId": "bf386bc5bf4af019"
+        }
+      }
     }
   ]
 }

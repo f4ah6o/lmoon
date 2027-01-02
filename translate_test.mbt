@@ -153,5 +153,5 @@ test "parenthesized attempt, forward records, mutable fields, and chained access
   assert_true(code.contains("Ty_box_rec::{ f_items: [Ty_item::{ f_val: 1U }] }"))
   assert_true(code.contains("v_b.f_items[(0U : UInt).reinterpret_as_int()].f_val = 2U"))
   assert_true(code.contains("(\"a\" == \"a\")"))
-  assert_true(code.contains("try { Ok(v_run(())) } catch { LmFailure(msg) => Err(msg) }"))
+  assert_true(code.contains("(try { Ok(v_run(())) } catch { LmFailure(msg) => Err(msg) })"))
 }

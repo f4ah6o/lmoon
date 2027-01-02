@@ -28,7 +28,7 @@ fn signatures(tokens : Array[Token]) -> Map[String, Int] {
 
 ///| Forward references to record constructors need record names before lowering.
 fn record_names(tokens : Array[Token]) -> Map[String, Bool] {
-  let recs = {}
+  let recs : Map[String, Bool] = Map::new()
   let mut i = 0
   while i + 4 < tokens.length() {
     if tokens[i].text == "let" && tokens[i].col == 1 &&
@@ -39,6 +39,20 @@ fn record_names(tokens : Array[Token]) -> Map[String, Bool] {
     i += 1
   }
   recs
+}
+
+///| Only mark struct fields `mut` when assigned via `.field :=`.
+fn mutated_fields(tokens : Array[Token]) -> Map[String, Bool] {
+  let fields : Map[String, Bool] = Map::new()
+  let mut i = 0
+  while i + 2 < tokens.length() {
+    if tokens[i].text == "." && letter(tokens[i + 1].text[0].to_int()) &&
+       tokens[i + 2].text == ":=" {
+      fields[tokens[i + 1].text] = true
+    }
+    i += 1
+  }
+  fields
 }
 
 ///| Capture supplied arguments now. Inlining them in the closure repeats effects.

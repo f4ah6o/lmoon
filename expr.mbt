@@ -263,7 +263,7 @@ fn Parser::atom(p : Parser) -> String raise Syntax {
         p.need("string")
         if grouped { p.need(")") }
         p.helpers["failure"] = true
-        "try { Ok(" + p.expr(0) + ") } catch { LmFailure(msg) => Err(msg) }"
+        "(try { Ok(" + p.expr(0) + ") } catch { LmFailure(msg) => Err(msg) })"
       }
     }
     "spawn" | "new" => raise Invalid("\{start.line}:\{start.col}: unsupported \{start.text}")

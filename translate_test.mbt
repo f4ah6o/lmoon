@@ -111,8 +111,8 @@ test "multiline strings, string patterns, and text/utf8 helpers lower cleanly" {
     #|  hi
     #|  """
     #|let check : bool -> str -> bool :=
-    #|  | ok row -> match utf8.next row with
-    #|    | some (_, "") -> ok
+    #|  | acc row -> match utf8.next row with
+    #|    | some (_, "") -> acc
     #|    | _ -> slice.all (| (b : u8) -> b <= 126) (str.bytes row)
     #|let main :=
     #|  | () -> (
@@ -124,7 +124,7 @@ test "multiline strings, string patterns, and text/utf8 helpers lower cleanly" {
     #|  )
   let code = @lmoon.transpile(src)
   assert_true(code.contains("let v_input : String = \"hi\\n\""))
-  assert_true(code.contains("Some((_, \"\")) => v_ok"))
+  assert_true(code.contains("Some((_, \"\")) => v_acc"))
   assert_true(code.contains(".replace_all(old=\"\\r\", new=\"\")"))
   assert_true(code.contains("lm_utf8_next("))
   assert_true(code.contains("lm_text_drop_start("))

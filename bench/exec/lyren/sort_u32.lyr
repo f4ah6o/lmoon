@@ -1,0 +1,140 @@
+let env.core.(
+  arith.(mod),
+  array.(vec),
+  effect.(diverge, fail, log, state),
+  failure.(oom),
+  mem.(alloc, arena, mut),
+  num.(u32),
+)
+let env.std.io.(println)
+
+let summary := (
+  first : u32,
+  mid : u32,
+  last : u32,
+  xor_sum : u32,
+)
+
+let main :=
+  | () -> (
+    let room := arena 4294967295;
+    let buf : vec u32 := mut (vec.empty_in room ());
+    init_chunks buf 64;
+    let res := run_rounds buf 0 40 0 0 0 0;
+    println "sorted=8192 rounds=40 first=${res.first} mid=${res.mid} last=${res.last} xor=${res.xor_sum}"
+  )
+
+let push_u32 : u32 -> mut (vec u32) -> () / state, alloc, fail oom :=
+  | item out -> match vec.push item out with
+    | ok _ -> ()
+    | err _ -> fail (oom ())
+
+let init_chunks : mut (vec u32) -> u32 -> () / state, alloc, fail oom :=
+  | _ 0 -> ()
+  | buf n -> (
+    init_block buf 128;
+    init_chunks buf (n - 1)
+  )
+
+let init_block : mut (vec u32) -> u32 -> () / state, alloc, fail oom :=
+  | _ 0 -> ()
+  | buf n -> (
+    push_u32 0 buf;
+    init_block buf (n - 1)
+  )
+
+let run_rounds : mut (vec u32) -> u32 -> u32 -> u32 -> u32 -> u32 -> u32 -> summary / state, diverge :=
+  | _ r total first mid last xor_sum when r = total -> summary (
+    first := first, mid := mid, last := last, xor_sum := xor_sum,
+  )
+  | buf r total _ _ _ xor_sum -> (
+    let seed := mod (12345 + r * 17) 65537;
+    fill_chunks buf 0 seed 64;
+    heap_build_chunks buf 4096 32;
+    heap_extract_chunks buf 8191 64;
+    let f := get_at buf 0;
+    let m := get_at buf 4096;
+    let l := get_at buf 8191;
+    let next_xor := xor_sum ^ f ^ m ^ l;
+    run_rounds buf (r + 1) total f m l next_xor
+  )
+
+let get_at : mut (vec u32) -> u32 -> u32 :=
+  | buf i when i < vec.len buf -> buf[i]
+  | _ _ -> 0
+
+let set_at : mut (vec u32) -> u32 -> u32 -> () / state :=
+  | buf i v when i < vec.len buf -> (buf[i] := v; ())
+  | _ _ _ -> ()
+
+let fill_chunks : mut (vec u32) -> u32 -> u32 -> u32 -> () / state :=
+  | _ _ _ 0 -> ()
+  | buf i x chunks -> (
+    let next_x := fill_block buf i x 128;
+    fill_chunks buf (i + 128) next_x (chunks - 1)
+  )
+
+let fill_block : mut (vec u32) -> u32 -> u32 -> u32 -> u32 / state :=
+  | _ _ x 0 -> x
+  | buf i x left -> (
+    let next_x := mod (x * 75 + 74) 65537;
+    set_at buf i next_x;
+    fill_block buf (i + 1) next_x (left - 1)
+  )
+
+let heap_build_chunks : mut (vec u32) -> u32 -> u32 -> () / state, diverge :=
+  | _ _ 0 -> ()
+  | buf cur chunks -> (
+    heap_build_block buf cur 128;
+    heap_build_chunks buf (cur - 128) (chunks - 1)
+  )
+
+let heap_build_block : mut (vec u32) -> u32 -> u32 -> () / state, diverge :=
+  | _ _ 0 -> ()
+  | buf cur left -> (
+    let idx := cur - 1;
+    sift_down buf idx 8192;
+    heap_build_block buf idx (left - 1)
+  )
+
+let heap_extract_chunks : mut (vec u32) -> u32 -> u32 -> () / state, diverge :=
+  | _ _ 0 -> ()
+  | buf end chunks -> (
+    let next_end := heap_extract_block buf end 128;
+    heap_extract_chunks buf next_end (chunks - 1)
+  )
+
+let heap_extract_block : mut (vec u32) -> u32 -> u32 -> u32 / state, diverge :=
+  | _ end 0 -> end
+  | _ 0 _ -> 0
+  | buf end left -> (
+    let top := get_at buf 0;
+    let tail := get_at buf end;
+    set_at buf 0 tail;
+    set_at buf end top;
+    sift_down buf 0 end;
+    heap_extract_block buf (end - 1) (left - 1)
+  )
+
+let sift_down : mut (vec u32) -> u32 -> u32 -> () / state, diverge :=
+  | buf root limit -> (
+    let left := root * 2 + 1;
+    match left with
+      | _ when limit ≤ left -> ()
+      | _ -> (
+        let right := left + 1;
+        let left_val := get_at buf left;
+        let child := match right with
+          | _ when right < limit ∧ left_val < get_at buf right -> right
+          | _ -> left;
+        let root_val := get_at buf root;
+        let child_val := get_at buf child;
+        match root_val with
+          | _ when root_val < child_val -> (
+            set_at buf root child_val;
+            set_at buf child root_val;
+            sift_down buf child limit
+          )
+          | _ -> ()
+      )
+  )

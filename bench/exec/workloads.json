@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "warmupRuns": 2,
+  "sampleCount": 7,
+  "noop": {
+    "lyrenFile": "bench/exec/lyren/noop.lyr",
+    "mooncakesPackage": "bin_noop",
+    "expectedStdout": "ok\n"
+  },
+  "workloads": [
+    {
+      "id": "sha256-chain",
+      "name": "SHA-256 Hash Chain",
+      "category": "crypto-bitwise",
+      "algorithm": "FIPS 180-4 SHA-256 iterated chain h_{k+1} = SHA256(h_k)",
+      "inputDescription": "32-byte ASCII seed \"lmoon-bench-sha256-seed-v1-00000\" hashed 50,000 times",
+      "inputSize": 32,
+      "iterations": 50000,
+      "lyrenFile": "bench/exec/lyren/sha256_chain.lyr",
+      "mooncakesPackage": "bin_sha256",
+      "mooncakesRef": {
+        "module": "moonbitlang/x",
+        "package": "moonbitlang/x/crypto",
+        "version": "0.5.10",
+        "license": "Apache-2.0",
+        "url": "https://mooncakes.io/docs/moonbitlang/x"
+      },
+      "expectedStdout": "9ed190e131703bebff7444718d9d73f5280c6ec6aefff700956c7ac62851d3c7\n"
+    },
+    {
+      "id": "sort-u32",
+      "name": "Deterministic u32 Sort",
+      "category": "array-mutation",
+      "algorithm": "LCG x=(x*75+74) mod 65537 + ascending sort (Lyren/lmoon: in-place Heapsort; MoonBit core: Array::sort)",
+      "inputDescription": "8,192 u32 elements x 40 rounds (seed 12345 + round*17)",
+      "inputSize": 8192,
+      "iterations": 40,
+      "lyrenFile": "bench/exec/lyren/sort_u32.lyr",
+      "mooncakesPackage": "bin_sort",
+      "mooncakesRef": {
+        "module": "moonbitlang/core",
+        "package": "moonbitlang/core/builtin",
+        "version": "bundled",
+        "license": "Apache-2.0",
+        "url": "https://mooncakes.io/docs/moonbitlang/core"
+      },
+      "expectedStdout": "sorted=8192 rounds=40 first=1 mid=32335 last=65532 xor=64642\n"
+    }
+  ]
+}
